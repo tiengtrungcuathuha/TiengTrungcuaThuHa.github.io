@@ -1,9 +1,9 @@
 // Lưu app vào máy để mở được cả khi mất mạng. Đổi VERSION mỗi lần cập nhật bài.
-const VERSION='v3';
+const VERSION='v4';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','img/b1w2.jpg','img/b1w5.jpg','img/b1w8.jpg','img/b1w9.jpg','img/b2w10.jpg','img/b2w11.jpg','img/b2w3.jpg','img/b2w4.jpg','img/b2w5.jpg','img/b2w6.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Trang chính: ưu tiên bản mới trên mạng, mất mạng thì dùng bản đã lưu. Ảnh, phông chữ: dùng bản đã lưu cho nhanh.
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
-  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return res}).catch(()=>caches.match('index.html')));return}
+  if(r.mode==='navigate'){e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return res}).catch(()=>caches.match('index.html')));return}
   e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok&&(r.url.startsWith(self.location.origin)||/fonts\.(googleapis|gstatic)\.com/.test(r.url))){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})))});
