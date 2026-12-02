@@ -223,6 +223,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 </style>
 </head>
 <body>
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('crash');if(!d){d=document.createElement('div');d.id='crash';d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#D63B40;color:#fff;padding:12px 14px;border-radius:14px;font:600 15px/1.4 system-ui,sans-serif';document.body.appendChild(d)}d.textContent='App gặp lỗi, bấm vào đây để tải lại. Nếu vẫn lỗi, chụp màn hình gửi Tuấn Minh nhé. ('+(e.message||'lỗi')+')';d.onclick=function(){location.reload()}}catch(_){}});</script>
 <div id="app">
 
 <!-- HOME -->
@@ -491,7 +492,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
-const isHan=c=>/\p{Script=Han}/u.test(c);
+const isHan=c=>{const n=c.codePointAt(0);return (n>=0x4E00&&n<=0x9FFF)||(n>=0x3400&&n<=0x4DBF)||(n>=0xF900&&n<=0xFAFF)||(n>=0x20000&&n<=0x2FA1F)};
 const SPK='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
 const W={},SN={},DICT={};let MAXLEN=1;
@@ -534,11 +535,11 @@ function bookDue(){return Object.entries(S.book).filter(([k,b])=>b.last!==today(
 /* ================= PHÁT ÂM ================= */
 let zhVoice=null,voiceReady=false;
 const hasTTS='speechSynthesis' in window;
+const canListen=()=>hasTTS&&!!zhVoice;
 function pickVoice(){if(!hasTTS)return;const vs=speechSynthesis.getVoices();if(!vs.length)return;voiceReady=true;
   zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|TW|yue/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))||null;updateVoiceUI()}
-if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+if(hasTTS){speechSynthesis.onvoiceschanged=pickVoice}
 setTimeout(()=>{voiceReady=true;updateVoiceUI()},1800);
-const canListen=()=>hasTTS&&!!zhVoice;
 let curUtt=null,speakFails=0,unlocked=false;
 function speak(text){if(!hasTTS){showSoundHelp('notts');return}
   try{if(!zhVoice)pickVoice();speechSynthesis.cancel();if(speechSynthesis.paused)speechSynthesis.resume();
@@ -684,8 +685,8 @@ function renderHome(){
 $('#quickBtn').onclick=()=>startMode('quick');
 
 /* ================= TẠO LƯỢT HỌC ================= */
-const selWords=()=>LESSONS.filter(L=>S.settings.lessons.includes(L.id)).flatMap(L=>L.words);
-const selSents=()=>LESSONS.filter(L=>S.settings.lessons.includes(L.id)).flatMap(L=>L.sents);
+const selWords=()=>LESSONS.filter(L=>S.settings.lessons.includes(L.id)).reduce((a,L)=>a.concat(L.words),[]);
+const selSents=()=>LESSONS.filter(L=>S.settings.lessons.includes(L.id)).reduce((a,L)=>a.concat(L.sents),[]);
 const known=id=>(S.words[id]&&S.words[id].right)||0;
 function leastKnown(list,n,exclude=new Set()){return shuffle(list).filter(w=>!exclude.has(w.id)).sort((a,b)=>known(a.id)-known(b.id)).slice(0,n)}
 function bookItems(max){return shuffle(Object.keys(S.book)).slice(0,max).map(k=>{const [kind,id]=k.split(':');return kind==='w'?{k:'w',id}:{k:'s',id,dir:Math.random()<.5?'vz':'zv'}}).filter(it=>it.k==='w'?W[it.id]:SN[it.id])}
@@ -923,6 +924,7 @@ $('#resetBtn').onclick=()=>{$('#resetConfirm').hidden=false};
 $('#resetNo').onclick=()=>{$('#resetConfirm').hidden=true};
 $('#resetYes').onclick=()=>{S=clone(DEF);save();syncMine();$('#resetConfirm').hidden=true;toast('Đã xoá tiến độ');show('home')};
 
+try{pickVoice()}catch(e){}
 show('home');
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
