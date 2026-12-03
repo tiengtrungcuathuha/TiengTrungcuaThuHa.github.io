@@ -988,8 +988,8 @@ const dDiff=(a,b)=>Math.round((dParse(b)-dParse(a))/864e5);
 const dAdd=(s,n)=>{const d=dParse(s);d.setDate(d.getDate()+n);return fmt(d)};
 
 /* ---------- Bé dê Mie ---------- */
-// Khi có hình vẽ từ ChatGPT: thêm tên hành động vào MIE_IMG (ảnh ở img/mie/<tên>.png). Chưa có thì dùng hình vẽ tạm.
-const MIE_IMG={};
+// Khi có hình vẽ từ ChatGPT: thêm tên hành động vào MIE_IMG (ảnh ở img/mie/<tên>.webp). Chưa có thì dùng hình vẽ tạm.
+const MIE_IMG={bubinh:1,bo:1,gamco:1,docsach:1,giaykhen:1,nhay:1,lan:1,chay:1,nghe:1,ngu:1,cho:1,sinhnhat:1};
 const MIE_STAGES=[[0,'bubinh','Sơ sinh'],[300,'bo','Tập bò'],[1000,'gamco','Lớn rồi'],[3000,'docsach','Học trò'],[8000,'giaykhen','Tốt nghiệp']];
 const mieStage=()=>{let i=0;MIE_STAGES.forEach((s,k)=>{if(S.xp>=s[0])i=k});return i};
 const MIE_SVG=(function(){
@@ -1023,8 +1023,8 @@ const P={
  sinhnhat:()=>shadow(104,204,70)+limb(84,170,78,198)+limb(110,170,116,198)+body(98,162,40,30)+collar(98,132)+head(96,88,-8,'happy','open',2,`<path d="M-6 -44 l14 -40 l14 40z" fill="#FF8FB1" ${st(3)}/>`)+`<g transform="translate(168 168)"><rect x="-26" y="-6" width="52" height="34" rx="6" fill="#FFE3EC" ${st(3.5)}/><rect x="-3" y="-26" width="6" height="20" rx="2" fill="#7FB5FF" ${st(2.5)}/><path d="M0 -30 q-6 -8 0 -14 q6 6 0 14z" fill="#FFC531"/></g>`+limb(76,146,66,170)+limb(118,146,140,166),
 };
 return pose=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">${(P[pose]||P.nhay)()}</svg>`;})();
-function mieHTML(pose,cls){return MIE_IMG[pose]?`<img class="${cls||'mie-img'}" src="img/mie/${pose}.png" alt="Bé dê Mie">`:`<span class="${cls||'mie-img'}" role="img" aria-label="Bé dê Mie">${MIE_SVG(pose)}</span>`}
-function mieSrc(pose){return MIE_IMG[pose]?`img/mie/${pose}.png`:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MIE_SVG(pose))}
+function mieHTML(pose,cls){return MIE_IMG[pose]?`<img class="${cls||'mie-img'}" src="img/mie/${pose}.webp" alt="Bé dê Mie">`:`<span class="${cls||'mie-img'}" role="img" aria-label="Bé dê Mie">${MIE_SVG(pose)}</span>`}
+function mieSrc(pose){return MIE_IMG[pose]?`img/mie/${pose}.webp`:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MIE_SVG(pose))}
 
 /* Bé dê hiện lên chớp nhoáng (không chặn bấm) */
 function miePop(pose,text){const d=document.createElement('div');d.className='miepop';d.innerHTML=mieHTML(pose,'mp-img')+`<b>${esc(text)}</b>`;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('show'));setTimeout(()=>{d.classList.remove('show');setTimeout(()=>d.remove(),400)},1900)}
