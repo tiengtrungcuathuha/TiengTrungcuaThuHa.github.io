@@ -265,7 +265,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 </style>
 </head>
 <body>
-<script>window.__appVer='v5';window.addEventListener('load',function(){setTimeout(function(){if(window.__appOK)return;var d=document.getElementById('crash');if(d)return;d=document.createElement('div');d.id='crash';d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#D63B40;color:#fff;padding:12px 14px;border-radius:14px;font:600 15px/1.4 system-ui,sans-serif';d.textContent='App chưa chạy được (bản '+window.__appVer+'). Bấm vào đây để tải lại. Nếu vẫn vậy, chụp màn hình này gửi Tuấn Minh nhé. ['+navigator.userAgent+']';d.onclick=function(){location.reload()};document.body.appendChild(d)},2500)});</script>
+<script>window.__appVer='v6';window.addEventListener('load',function(){setTimeout(function(){if(window.__appOK)return;var d=document.getElementById('crash');if(d)return;d=document.createElement('div');d.id='crash';d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#D63B40;color:#fff;padding:12px 14px;border-radius:14px;font:600 15px/1.4 system-ui,sans-serif';d.textContent='App chưa chạy được (bản '+window.__appVer+'). Bấm vào đây để tải lại. Nếu vẫn vậy, chụp màn hình này gửi Tuấn Minh nhé. ['+navigator.userAgent+']';d.onclick=function(){location.reload()};document.body.appendChild(d)},2500)});</script>
 <script>window.addEventListener('error',function(e){try{var d=document.getElementById('crash');if(!d){d=document.createElement('div');d.id='crash';d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#D63B40;color:#fff;padding:12px 14px;border-radius:14px;font:600 15px/1.4 system-ui,sans-serif';document.body.appendChild(d)}d.textContent='App gặp lỗi, bấm vào đây để tải lại. Nếu vẫn lỗi, chụp màn hình gửi Tuấn Minh nhé. ('+(e.message||'lỗi')+' | '+window.__appVer+' | '+navigator.userAgent+')';d.onclick=function(){location.reload()}}catch(_){}});</script>
 <div id="app">
 
@@ -1170,7 +1170,7 @@ function renderTrophy(){const st=mieStage();
 
 
 /* ---------- Thông báo đẩy (máy chủ Cloudflare). Để trống PUSH_URL thì phần này ẩn hoàn toàn. ---------- */
-const PUSH_URL='';
+const PUSH_URL='https://ha-oi-thong-bao.tuanminh270522.workers.dev';
 const standalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 const pushOK=()=>!!PUSH_URL&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&standalone();
 const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
