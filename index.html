@@ -232,6 +232,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 .miebar i{display:block;height:100%;background:var(--jade);border-radius:5px}
 .mienote{border-radius:16px;padding:10px 14px;margin:-4px 0 12px;font-size:.92rem;background:var(--tone-bg)}
 .mienote.lost{background:var(--bad-bg)}
+.mienote.ask{background:var(--surface2)}
 .tk{font-size:.72rem;font-weight:700;color:var(--mand-deep);margin-top:2px}
 .evb{border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;color:#fff}
 .evb.soon{background:linear-gradient(135deg,#0B9A6A,#0E7C8C)}
@@ -1149,7 +1150,7 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
 function renderExtras(){try{processGap();evAward();
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
- mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;
+ mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
  tk.textContent=X.tickets?`${X.tickets} vé nghỉ`:`${X.studyDays}/3 ngày tới vé nghỉ`;
  evBox.innerHTML=eventBanner();
  const nb=Object.keys(X.badges).length;$('#trophyD').textContent=`${nb}/12 huy hiệu`+(X.certs.length?` · ${X.certs.length} giấy khen`:'');
@@ -1167,12 +1168,28 @@ function renderTrophy(){const st=mieStage();
  <div class="card"><h3>Vé nghỉ phép: ${X.tickets}/2</h3><p class="muted" style="margin:0">Học đủ 3 ngày được 1 vé nghỉ, giữ tối đa 2 vé. Hôm nào bận không học, Mie tự dùng vé để chuỗi ngày không bị đứt. Hết vé mà nghỉ thì Mie lỡ gặm mất nửa chuỗi ngày, nên nhớ ghé học nha.</p></div>`;
  $('#certName').onchange=e=>{X.name=e.target.value.trim()||'Thu Hà';saveX();toast('Đã lưu tên')}}
 
+
+/* ---------- Thông báo đẩy (máy chủ Cloudflare). Để trống PUSH_URL thì phần này ẩn hoàn toàn. ---------- */
+const PUSH_URL='';
+const standalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const pushOK=()=>!!PUSH_URL&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&standalone();
+const u8=b=>{const s=atob(b.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+let syncT=null;
+function syncPush(){if(!pushOK()||Notification.permission!=='granted')return;clearTimeout(syncT);syncT=setTimeout(async()=>{try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(!sub&&X.vapid)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(X.vapid)});if(!sub)return;
+ const t=fmt(NOW());await fetch(PUSH_URL+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),lastStudy:(S.lastDay===t&&todayXp()>0)?t:S.lastDay,events:EVENTS.map(e=>({name:e.name,start:e.start,end:e.end,demo:e.demo||3}))})})}catch(e){}},800)}
+function pushAskHTML(){if(!pushOK()||Notification.permission!=='default'||!X.vapid)return '';const t=fmt(NOW());if(X.pushLater&&dDiff(X.pushLater,t)<3)return '';
+ return `<div class="mienote ask"><b>Cho Mie nhắc Hà học mỗi tối nha?</b><br>Tối nào Hà quên, Mie nhắn một câu thôi, không làm phiền đâu.<div class="row" style="margin-top:8px"><button class="btn small grow" id="pushYes">Được nè</button><button class="btn ghost small" id="pushLater">Để sau</button></div></div>`}
+function bindPushAsk(){const y=$('#pushYes');if(!y)return;
+ y.onclick=()=>{try{Notification.requestPermission().then(p=>{if(p==='granted'){toast('Mie sẽ nhắc Hà mỗi tối nha!');syncPush()}else{X.pushLater=fmt(NOW());saveX()}renderExtras()})}catch(e){}};
+ $('#pushLater').onclick=()=>{X.pushLater=fmt(NOW());saveX();renderExtras()}}
+if(pushOK()){fetch(PUSH_URL+'/vapid').then(r=>r.json()).then(o=>{if(o&&o.publicKey&&o.publicKey!==X.vapid){X.vapid=o.publicKey;saveX()}renderExtras();syncPush()}).catch(()=>{})}
 /* ---------- Gắn vào app (bọc hàm cũ, không sửa logic học) ---------- */
 const _show=show;show=function(name){if(name==='home'){try{processGap()}catch(e){}}_show(name);try{if(name==='trophy')$('#s-trophy').hidden=false,renderTrophy();if(name==='home')renderExtras()}catch(e){}};
 const _addXp=addXp;addXp=function(n){let newDay=false,t;try{processGap();t=fmt(NOW());newDay=S.lastDay!==t}catch(e){}
  _addXp(n);
  try{const h=NOW().getHours();if(h<7)unlock('early');if(h>=22)unlock('night');
-  if(newDay){X.studyDays++;if(X.studyDays>=3){X.studyDays=0;if(X.tickets<2){X.tickets++;setTimeout(()=>miePop('nhay','Học đủ 3 ngày, Mie tặng Hà 1 vé nghỉ!'),900)}}if(X.back===t)X.back=null}
+  if(newDay){X.studyDays++;if(X.studyDays>=3){X.studyDays=0;if(X.tickets<2){X.tickets++;setTimeout(()=>miePop('nhay','Học đủ 3 ngày, Mie tặng Hà 1 vé nghỉ!'),900)}}if(X.back===t)X.back=null}syncPush();
   const s=S.streak;if(s>=3)unlock('s3');if(s>=7)unlock('s7');if(s>=30)unlock('s30');saveX()}catch(e){}};
 const _nextQ=nextQ;nextQ=function(){try{if(SES)SES.qStart=Date.now()}catch(e){}return _nextQ()};
 const _score=scoreAnswer;scoreAnswer=function(it,ok,tone){const r=_score(it,ok,tone);
