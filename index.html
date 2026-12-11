@@ -1653,7 +1653,28 @@ function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
 function fitT(x,txt,max,size,font){let s=size;do{x.font=font.replace('{s}',s);s-=2}while(x.measureText(txt).width>max&&s>20)}
 function star(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()}
 function flowerSeal(x,cx,cy,r,text){x.save();x.translate(cx,cy);x.rotate(-.15);x.fillStyle='rgba(214,59,64,.92)';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;x.moveTo(0,0);x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,r*.48,0,Math.PI*2)}x.fill();x.beginPath();x.arc(0,0,r*.72,0,Math.PI*2);x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(0,0,r*.62,0,Math.PI*2);x.stroke();x.fillStyle='#fff';x.font=`900 ${r*.5}px "Noto Serif SC","Noto Sans SC",serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,0,4);x.restore()}
-async function drawCert(cert){const bang=cert.kind==='bang';const o=bang?{bg:'#CFEFE3',frame:'#36B58A',paper:'#FFFCF2',ribbon:'#F4B63E',ribbon2:'#D9952A',acc:'#FF8FAB',acc2:'#F4B63E',ink:'#2F4A40',muted:'#5E8A7A',nameCol:'#0B9A6A',zh:'荣誉证书',title:'BẰNG KHEN',seal:'第一',pose:'giaykhen',bubble:'Số một luôn!'}
+async function drawCert(cert){const bang=cert.kind==='bang';
+ try{if(document.fonts&&document.fonts.load)await Promise.all(['900 44px "Noto Serif SC"','800 80px "Baloo 2"','700 100px "Dancing Script"','500 34px "Be Vietnam Pro"','700 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Giấy khen Bằng Hà 奖状荣誉证书优秀第一咩咩学堂')))}catch(e){}
+ const bg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/khung-'+(bang?'bangkhen':'giaykhen')+'.jpg'});
+ if(!bg)return drawCertCanvas(cert);
+ const name=X.name||'Thu Hà',W=1491,H=1055,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(bg,0,0,W,H);
+ const o=bang?{rib:225,ribTxt:'BẰNG KHEN',stroke:'#7A2BB0',ink:'#4A2A6A',muted:'#8A6AA8',name:'#B0308A',zh:'荣誉证书',zhc:'#B07A10',seal:[1245,762,66],sealT:'第一',top:340}
+  :{rib:192,ribTxt:'GIẤY KHEN',stroke:'#D2557A',ink:'#5A3A45',muted:'#A0707E',name:'#E0507A',zh:'奖  状',zhc:'#E0507A',seal:[1263,768,60],sealT:'优秀',top:330};
+ const fit=(t,max,size,font)=>{let z=size;do{x.font=font.replace('{s}',z);z-=2}while(x.measureText(t).width>max&&z>12)};
+ x.textAlign='center';x.textBaseline='middle';
+ fit(o.ribTxt,560,84,'800 {s}px "Baloo 2",sans-serif');x.lineJoin='round';x.lineWidth=10;x.strokeStyle=o.stroke;x.strokeText(o.ribTxt,745,o.rib+6);x.fillStyle='#fff';x.fillText(o.ribTxt,745,o.rib+6);
+ x.textBaseline='alphabetic';x.fillStyle=o.muted;x.font='700 26px "Be Vietnam Pro",sans-serif';x.fillText('咩咩学堂 · LỚP HỌC CỦA BÉ DÊ MIE',745,o.top);
+ x.fillStyle=o.zhc;x.font='900 42px "Noto Serif SC","Noto Sans SC",serif';x.fillText(o.zh,745,o.top+52);
+ x.fillStyle=o.ink;x.font='500 32px "Be Vietnam Pro",sans-serif';x.fillText('Thân tặng bạn nhỏ chăm học',745,o.top+108);
+ fit(name,600,104,'700 {s}px "Dancing Script",cursive');x.fillStyle=o.name;x.fillText(name,745,o.top+215);
+ x.strokeStyle=bang?'#E3B23C':'#F4B63E';x.lineWidth=4;x.beginPath();x.moveTo(545,o.top+240);x.quadraticCurveTo(745,o.top+262,945,o.top+240);x.stroke();
+ const L=bang?['Đã xuất sắc vượt qua sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Quá đỉnh luôn, Mie tự hào về Hà lắm!']:['Đã chăm chỉ hoàn thành sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Sắp nói tiếng Trung như gió rồi nha!'];
+ x.fillStyle=o.ink;x.textAlign='center';L.forEach((l,i)=>{fit(l,560,32,'500 {s}px "Be Vietnam Pro",sans-serif');x.fillText(l,775,o.top+305+i*46)});
+ const [yy,mm,dd]=cert.date.split('-');x.fillStyle=o.muted;x.font='500 25px "Be Vietnam Pro",sans-serif';x.fillText('Ngày '+(+dd)+' tháng '+(+mm)+' năm '+yy,775,o.top+448);
+ x.font='700 24px "Be Vietnam Pro",sans-serif';x.fillText('Thầy chủ nhiệm',880,o.top+492);x.fillStyle=o.ink;x.font='700 52px "Dancing Script",cursive';x.fillText('Tuấn Minh',880,o.top+548);
+ const [sx,sy,sz]=o.seal;x.save();x.translate(sx,sy);x.rotate(-.12);x.fillStyle='#fff';x.font='900 '+sz+'px "Noto Serif SC","Noto Sans SC",serif';x.textBaseline='middle';x.fillText(o.sealT,0,4);x.restore();
+ return cv}
+async function drawCertCanvas(cert){const bang=cert.kind==='bang';const o=bang?{bg:'#CFEFE3',frame:'#36B58A',paper:'#FFFCF2',ribbon:'#F4B63E',ribbon2:'#D9952A',acc:'#FF8FAB',acc2:'#F4B63E',ink:'#2F4A40',muted:'#5E8A7A',nameCol:'#0B9A6A',zh:'荣誉证书',title:'BẰNG KHEN',seal:'第一',pose:'giaykhen',bubble:'Số một luôn!'}
   :{bg:'#FFD6E0',frame:'#FF8FAB',paper:'#FFFBF6',ribbon:'#FF7F9F',ribbon2:'#E85C80',acc:'#FFC94A',acc2:'#7FD1C0',ink:'#5A3A45',muted:'#A0707E',nameCol:'#E0507A',zh:'奖  状',title:'GIẤY KHEN',seal:'优秀',pose:'docsach',bubble:'Hà giỏi quá!'};
  try{if(document.fonts&&document.fonts.load)await Promise.all(['900 46px "Noto Serif SC"','800 96px "Baloo 2"','700 64px "Dancing Script"','500 38px "Be Vietnam Pro"','700 38px "Be Vietnam Pro"','700 32px "Noto Sans SC"'].map(f=>document.fonts.load(f,'Giấy khen Hà 奖状荣誉证书优秀第一咩咩学堂')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=1600;cv.height=1132;const x=cv.getContext('2d'),W=1600,H=1132;
