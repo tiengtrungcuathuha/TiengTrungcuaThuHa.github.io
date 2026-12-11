@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.wbk{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 36%,rgba(60,45,100,.92),rgba(20,14,40,.95));animation:wbin .4s ease-out}
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.tfr{position:relative;width:88px;height:88px;margin:0 auto}.tfr-f{position:absolute;inset:0;width:100%;height:100%;display:block}.tfr-c{position:absolute;border-radius:50%;overflow:hidden;background:#FCF6EC;display:flex;align-items:center;justify-content:center}.tfr-c .tfr-mie,.tfr-c img{width:92%;height:92%;object-fit:contain}.bdg.off .tfr{filter:grayscale(1);opacity:.5}.upg{position:fixed;inset:0;z-index:121;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 34%,rgba(60,45,100,.93),rgba(18,12,36,.96));animation:wbin .4s ease-out;overflow:auto;padding:20px 0}.upg.out{opacity:0;transition:opacity .35s}.upg .ux{text-align:center;width:min(94vw,440px);padding:0 14px}.upg .ut{font:800 1.5rem var(--f-display);color:#FFD08A;margin:2px 0 4px;animation:wbf .5s ease-out .2s both}.upg .up{font-size:1rem;line-height:1.5;color:#EDE2FF;margin:0 0 16px;animation:wbf .5s ease-out .4s both}.upg .ug{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin-bottom:18px}.upg .ug .bdg b{color:#F3ECFF;font-size:.66rem}.upg .ug .bdg small{display:none}.upg .uok{animation:wbf .5s ease-out .6s both}.wbk{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 36%,rgba(60,45,100,.92),rgba(20,14,40,.95));animation:wbin .4s ease-out}
 @keyframes wbin{from{opacity:0}}.wbk.out{opacity:0;transition:opacity .35s}
 .wbk .wbx{position:relative;text-align:center;width:min(92vw,420px);padding:0 12px;z-index:2}
 .wbk .wbm{width:min(60vw,220px);margin:0 auto 4px;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:wbpop .7s cubic-bezier(.3,1.6,.5,1) both}
@@ -1578,21 +1578,27 @@ function welcomeBack(days){if(document.querySelector('.wbk'))return;const red=ma
  document.body.appendChild(o);
  if(!red){const N=days>=14?16:days>=7?11:7;for(let n=0;n<N;n++){const g=document.createElement('i');g.className='wbh';g.textContent=['💗','💛','🧡','💕','✨'][n%5];g.style.cssText=`left:${(6+Math.random()*88)|0}%;animation-delay:${(Math.random()*1.8).toFixed(2)}s;font-size:${16+(Math.random()*16|0)}px`;o.appendChild(g)}}
  o.querySelector('.wbok').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
+function trophyUpgrade(){if(document.querySelector('.upg'))return;const owned=BADGES.filter(b=>X.badges[b.id]);if(!owned.length){X.upg2=1;saveX();return}
+ const o=document.createElement('div');o.className='upg';o.setAttribute('role','dialog');o.setAttribute('aria-label','Tủ thành tích được nâng cấp');
+ o.innerHTML=`<div class="ux"><div class="ut">Tủ thành tích được nâng cấp! ✨</div><p class="up">Mie làm mới các huy hiệu của Hà thành khung theo hạng: 🥉 Đồng · 🥈 Bạc · 🥇 Vàng · 💎 Kim cương. Huy hiệu Hà đã có vẫn còn nguyên hết nha!</p><div class="ug">${owned.map(b=>badgeHTML(b,true)).join('')}</div><button class="btn uok">Xem tủ của Hà</button></div>`;
+ document.body.appendChild(o);
+ o.querySelector('.uok').onclick=()=>{o.classList.add('out');setTimeout(()=>{o.remove();try{show('trophy')}catch(e){}},350)};
+ X.upg2=1;saveX()}
 
 /* ---------- Huy hiệu (kiểu C: sticker bé dê + hình nhỏ ở góc) ---------- */
 const BADGES=[
- {id:'first',z:'始',n:'Ngày đầu tiên',d:'Học xong lượt đầu tiên',c:'#0B9A6A',pose:'bubinh',ic:'sprout'},
- {id:'s3',z:'三',n:'Ba ngày liền',d:'Chuỗi 3 ngày',c:'#0E7C8C',pose:'bo',ic:'n3'},
- {id:'s7',z:'七',n:'Một tuần chăm',d:'Chuỗi 7 ngày',c:'#2C6BC9',pose:'gamco',ic:'n7'},
- {id:'s30',z:'月',n:'Cả tháng luôn',d:'Chuỗi 30 ngày',c:'#6A4BC4',pose:'giaykhen',ic:'n30'},
- {id:'early',z:'早',n:'Chim dậy sớm',d:'Học trước 7 giờ sáng',c:'#E08A00',pose:'nhay',ic:'sun'},
- {id:'night',z:'夜',n:'Cú đêm',d:'Học sau 10 giờ tối',c:'#3B4A7A',pose:'ngu',ic:'moon'},
- {id:'combo',z:'连',n:'Combo 10',d:'Đúng 10 câu liên tiếp',c:'#FF8A1F',pose:'lan',ic:'fire'},
- {id:'ear',z:'声',n:'Tai thính',d:'Nghe chọn đúng 30 lần',c:'#0B9A6A',pose:'nghe',ic:'note'},
- {id:'tone',z:'调',n:'Chuẩn thanh điệu',d:'Gõ pinyin đúng thanh 20 lần',c:'#C8312B',pose:'docsach',ic:'pen'},
- {id:'clean',z:'净',n:'Sổ lỗi sạch trơn',d:'Ôn hết sổ lỗi sai',c:'#128A42',pose:'nhay',ic:'sparkle'},
- {id:'fast',z:'快',n:'Thần tốc',d:'Phản xạ đúng dưới 8 giây',c:'#D14E8A',pose:'chay',ic:'bolt'},
- {id:'event',z:'开',n:'Khởi động',d:'Tham gia sự kiện đầu tiên',c:'#B8860B',pose:'sinhnhat',ic:'flag'},
+ {id:'first',z:'始',n:'Ngày đầu tiên',d:'Học xong lượt đầu tiên',c:'#0B9A6A',pose:'bubinh',ic:'sprout',tier:'dong'},
+ {id:'s3',z:'三',n:'Ba ngày liền',d:'Chuỗi 3 ngày',c:'#0E7C8C',pose:'bo',ic:'n3',tier:'dong'},
+ {id:'s7',z:'七',n:'Một tuần chăm',d:'Chuỗi 7 ngày',c:'#2C6BC9',pose:'gamco',ic:'n7',tier:'bac'},
+ {id:'s30',z:'月',n:'Cả tháng luôn',d:'Chuỗi 30 ngày',c:'#6A4BC4',pose:'giaykhen',ic:'n30',tier:'kimcuong'},
+ {id:'early',z:'早',n:'Chim dậy sớm',d:'Học trước 7 giờ sáng',c:'#E08A00',pose:'nhay',ic:'sun',tier:'dong'},
+ {id:'night',z:'夜',n:'Cú đêm',d:'Học sau 10 giờ tối',c:'#3B4A7A',pose:'ngu',ic:'moon',tier:'dong'},
+ {id:'combo',z:'连',n:'Combo 10',d:'Đúng 10 câu liên tiếp',c:'#FF8A1F',pose:'lan',ic:'fire',tier:'bac'},
+ {id:'ear',z:'声',n:'Tai thính',d:'Nghe chọn đúng 30 lần',c:'#0B9A6A',pose:'nghe',ic:'note',tier:'bac'},
+ {id:'tone',z:'调',n:'Chuẩn thanh điệu',d:'Gõ pinyin đúng thanh 20 lần',c:'#C8312B',pose:'docsach',ic:'pen',tier:'vang'},
+ {id:'clean',z:'净',n:'Sổ lỗi sạch trơn',d:'Ôn hết sổ lỗi sai',c:'#128A42',pose:'nhay',ic:'sparkle',tier:'vang'},
+ {id:'fast',z:'快',n:'Thần tốc',d:'Phản xạ đúng dưới 8 giây',c:'#D14E8A',pose:'chay',ic:'bolt',tier:'bac'},
+ {id:'event',z:'开',n:'Khởi động',d:'Tham gia sự kiện đầu tiên',c:'#B8860B',pose:'sinhnhat',ic:'flag',tier:'dong'},
 ];
 const IC={
  sprout:'<path d="M50 72V50" stroke="#4A3426" stroke-width="5" stroke-linecap="round"/><path d="M50 54c-14 0-20-10-20-18 12 0 20 6 20 18zM50 48c0-12 8-20 22-20 0 12-8 20-22 20z" fill="#5CC46E" stroke="#4A3426" stroke-width="4" stroke-linejoin="round"/>',
@@ -1608,7 +1614,8 @@ const IC={
  bolt:'<path d="M56 20L32 54h16l-6 26 26-36H52z" fill="#FFC531" stroke="#4A3426" stroke-width="4" stroke-linejoin="round"/>',
  flag:'<path d="M36 76V24M36 26h30l-6 10 6 10H36" fill="#EF5A6A" stroke="#4A3426" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
 };
-function badgeHTML(b,on){return `<div class="bdg${on?'':' off'}"><div class="bdg-art" style="--bc:${on?b.c:'#9AA9A4'}">${mieHTML(b.pose,'bdg-mie')}<svg class="bdg-ic" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="${on?b.c:'#9AA9A4'}" stroke-width="7"/>${IC[b.ic]||''}</svg></div><b>${esc(b.n)}</b><small>${on?'Mở ngày '+X.badges[b.id].split('-').reverse().join('/'):esc(b.d)}</small></div>`}
+const TIERF={dong:{cx:.488,cy:.477,d:.665},bac:{cx:.486,cy:.503,d:.622},vang:{cx:.492,cy:.504,d:.51},kimcuong:{cx:.496,cy:.49,d:.443}};
+function badgeHTML(b,on){const t=b.tier||'dong',f=TIERF[t];return `<div class="bdg${on?'':' off'} tfr-wrap"><div class="tfr"><img class="tfr-f" src="img/khung-${t}.webp" alt=""><div class="tfr-c" style="left:${(f.cx-f.d/2)*100}%;top:${(f.cy-f.d/2)*100}%;width:${f.d*100}%;height:${f.d*100}%">${mieHTML(b.pose,'tfr-mie')}</div></div><b>${esc(b.n)}</b><small>${on?'Mở ngày '+X.badges[b.id].split('-').reverse().join('/'):esc(b.d)}</small></div>`}
 function unlock(id){if(X.badges[id])return false;const b=BADGES.find(x=>x.id===id);if(!b)return false;X.badges[id]=fmt(NOW());saveX();
  setTimeout(()=>{miePop(b.pose,'Huy hiệu mới: '+b.n+'!');try{sfx('win')}catch(e){}},700);return true}
 
@@ -1717,7 +1724,7 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
  return [MIE_STAGES[st][1],st===0?'Mie đói sữa rồi nè. Vô học 5 phút cho Mie bú bình nha!':'Hà ơi, Mie đói bụng rồi nè. Vô học 5 phút cho Mie ăn nha!']}
-function renderExtras(){try{processGap();evAward();if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
+function renderExtras(){try{processGap();evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
  mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
