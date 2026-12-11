@@ -1519,8 +1519,8 @@ const dAdd=(s,n)=>{const d=dParse(s);d.setDate(d.getDate()+n);return fmt(d)};
 
 /* ---------- Bé dê Mie ---------- */
 // Khi có hình vẽ từ ChatGPT: thêm tên hành động vào MIE_IMG (ảnh ở img/mie/<tên>.webp). Chưa có thì dùng hình vẽ tạm.
-const MIE_IMG={bubinh:1,bo:1,gamco:1,docsach:1,giaykhen:1,nhay:1,lan:1,chay:1,nghe:1,ngu:1,cho:1,sinhnhat:1};
-const MIE_STAGES=[[0,'bubinh','Sơ sinh'],[300,'bo','Tập bò'],[1000,'gamco','Lớn rồi'],[3000,'docsach','Học trò'],[8000,'giaykhen','Tốt nghiệp']];
+const MIE_IMG={bubinh:1,bo:1,gamco:1,docsach:1,giaykhen:1,nhay:1,lan:1,chay:1,nghe:1,ngu:1,cho:1,sinhnhat:1,'mie-daihoc':1,'mie-duhoc':1,'mie-letan':1,'mie-xuatsac':1,'mie-tooam':1,'mie-cogiao':1};
+const MIE_STAGES=[[0,'bubinh','Sơ sinh'],[300,'bo','Tập bò'],[1000,'gamco','Lớn rồi'],[3000,'docsach','Học trò'],[8000,'giaykhen','Tốt nghiệp'],[11000,'mie-daihoc','Sinh viên đại học'],[17000,'mie-duhoc','Du học Trung Quốc'],[25000,'mie-letan','Lễ tân sân golf'],[36000,'mie-xuatsac','Nhân viên xuất sắc'],[50000,'mie-tooam','Tổ ấm nhỏ'],[70000,'mie-cogiao','Cô giáo nhỏ']];
 const mieStage=()=>{let i=0;MIE_STAGES.forEach((s,k)=>{if(S.xp>=s[0])i=k});return i};
 const MIE_SVG=(function(){
 const c={fur:'#FFFFFF',belly:'#FFF4EA',ol:'#5B4636',horn:'#F4C977',inner:'#FFB8C8',hoof:'#A07E6A',collar:'#EF5A6A',bell:'#F6C343',tuft:'#FFFFFF',cheek:'#FF8FA6'};
