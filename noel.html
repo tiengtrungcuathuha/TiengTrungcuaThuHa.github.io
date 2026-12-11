@@ -637,14 +637,15 @@ function roomHTML(o){const t=o.time||'night',sk=o.sock,bg={night:'dem',eve:'chie
   <div class="rtree"><img src="img/mie/caythong-3.webp" alt="Cây thông trong nhà Hà">${sk?`<img class="rsk" src="img/mie/${sk}.webp" alt="Chiếc vớ của Hà">`:''}</div>
   <span class="rl">Nhà của Hà</span></div>`}
 function stepHTML(i,live){const a=ev(i.k).a,day=fmt(T),n=a.steps||0,need=dIdx(i)+1,pending=need-n,st=ev(i.k);
- const studied=['pack','quick','combo'].some(m=>st.done[m+'@'+day]);const todayCount=(a.sd||{})[day]||0;
+ const realStudied=(function(){try{var TT=LVrd('tt5p.v1')||{};return (TT.todayDay===day&&(TT.todayXp||0)>0)||TT.lastDay===day}catch(e){return false}})();
+ const studied=realStudied||['pack','quick','combo'].some(m=>st.done[m+'@'+day]);const todayCount=(a.sd||{})[day]||0;
  if(!live)return '<p>Hoạt động mở khi sự kiện bắt đầu.</p>';
  const fill=pending>1?`<button class="btn alt rv" style="margin:0 0 8px" data-fill="${need-1}">Demo: coi như Hà đã làm đủ ${need-1} ngày trước</button>`:'';
  let s=village(i)+(n>=9?roomHTML({time:dIdx(i)>=10?'morning':(night(i)?'night':'eve'),sock:n>=10&&dIdx(i)>=10?'vo-co-thu':'vo-co-giay',sleigh:night(i)&&n>=10?'loop':''}):'')+fill+`<div class="steps">${NOEL_STEPS.map((t,k)=>`<span class="${k<n?'ok':k<need?'due':''}" title="${esc(t)}">${k<n?'✓':k+1}</span>`).join('')}</div>`;
  if(pending<=0&&n===10&&dIdx(i)===9)return s+`<p>Phát quà xong rồi! Ông già Noel chỉ ghé cây thông của Hà khi Hà ngủ say thôi, nên tối nay Hà đi ngủ sớm nha. Sáng mai nhớ xem chiếc vớ!</p>`;
  if(pending<=0)return s+`<p>Hôm nay Mie làm xong việc rồi: <b>${esc(NOEL_STEPS[n-1])}</b>. Mai làm tiếp nha!</p>`+(n>=11?`<button class="btn alt" data-gift2>${a.wg?'Đọc lại thư ông già Noel':'Chiếc vớ của Hà'}</button>`:'');
  const next=NOEL_STEPS[n];
- if(!studied)return s+`<p>Việc tiếp theo: <b>${esc(next)}</b>. Mỗi chữ Hà học là một bông tuyết rơi xuống làng. Hà học xong 1 lượt ở trên là đủ tuyết để Mie bắt tay vào làm!</p>`;
+ if(!studied)return s+`<p>Việc tiếp theo: <b>${esc(next)}</b>. Mỗi chữ Hà học là một bông tuyết rơi xuống làng. Hà học xong 1 lượt là đủ tuyết để Mie bắt tay vào làm!</p><a class="btn full" href="index.html">Học 5 phút với Mie nào</a>`;
  if(todayCount>=2)return s+`<p>Hôm nay Mie làm 2 việc rồi, mệt xíu. Mai làm bù tiếp nha!</p>`;
  if(n===8)return s+`<p>${pending>1?'Làm bù: ':''}<b>${esc(next)}</b>. Mie đưa Hà một mảnh giấy nè. Hà ước gì nhất thì viết vào, rồi cuộn lại bỏ vào vớ, treo lên cây thông trong nhà Hà. Ông già Noel sẽ ghé đọc khi Hà ngủ say đó!</p><div class="wishbox"><div class="paper pimg" id="paper"><div class="pt">Điều ước Giáng Sinh của Dáng Xinh</div><textarea id="wgT" placeholder="Hà ước…" aria-label="Điều ước">${esc(a.wg||'')}</textarea><div class="ps">Thu Hà ✿</div></div><img class="stock" src="img/mie/vo-trong.webp" alt=""></div><button class="btn full" style="margin-top:10px" data-sock>Cuộn lại, bỏ vào vớ</button>`;
  if(n===9)return s+`<p>${pending>1?'Làm bù: ':''}<b>${esc(next)}</b>. Ông già Noel rủ Mie làm phụ tá đêm nay! Hà ở nhà giúp Mie nha: mỗi câu Hà trả lời đúng, Mie thả được một món quà xuống ống khói của một nhà trong làng.</p><div class="row-e hrow">${Array.from({length:8},(_,k)=>`<img src="img/mie/${k<(a.houses||0)?'nha-co-qua':'nha-dem'}.webp" alt="" style="opacity:${k<(a.houses||0)?1:.45}">`).join('')}</div><button class="btn" data-q="deliver">Giúp Mie phát quà</button>`;
@@ -1005,8 +1006,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
  if(!CUR)return;const i=CUR,a=ev(i.k).a,day=fmt(T);
  if('gift2' in ds){openGift(i);return}
  if('back' in ds){drawSheet();return}
- if('sock' in ds){const v=$('#wgT').value.trim();if(!v){toast('Hà viết điều ước vào mảnh giấy nha');return}a.wg=v;save();t.disabled=true;rollIn(()=>{doStep(i);drawSheet();toast('Điều ước đã nằm trong vớ rồi!')});return}
- if('wg' in ds){const v=$('#wgT').value.trim();if(!v){toast('Hà viết điều ước vào mảnh giấy nha');return}a.wg=v;save();t.disabled=true;rollIn(()=>openGift(i));return}
+ if('sock' in ds){const v=$('#wgT').value.trim();if(!v){toast('Hà viết điều ước vào mảnh giấy nha');return}a.wg=v;save();sendWish(a);t.disabled=true;rollIn(()=>{doStep(i);drawSheet();toast('Điều ước đã nằm trong vớ rồi!')});return}
+ if('wg' in ds){const v=$('#wgT').value.trim();if(!v){toast('Hà viết điều ước vào mảnh giấy nha');return}a.wg=v;save();sendWish(a);t.disabled=true;rollIn(()=>openGift(i));return}
  if(ds.rc){const k=+ds.rc;if(k===0)hit(i,'act');openRecap(i,k);$('#sheet').scrollTop=0;return}
  if(ds.fill){a.steps=Math.max(a.steps||0,+ds.fill);save();drawSheet();toast('Đã điền các ngày trước');return}
  if(ds.step){doStep(i);if((ev(i.k).a.steps||0)===11){drawSheet();openGift(i);return}drawSheet();return}
@@ -1033,6 +1034,29 @@ if(TI>=0)setTimeout(()=>tourGo(TI),50);
 $('#mode').onclick=()=>{HA=!HA;try{sessionStorage.setItem('ha.demo.mode',HA?'ha':'rv')}catch(e){}render()};
 $('#reset').onclick=()=>{D={ev:{},tk:1};save();render();toast('Đã xoá, chơi lại từ đầu nha')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CUR)close()});
+/* ====== CẦU NỐI DỮ LIỆU THẬT (dùng chung localStorage với app chính) ====== */
+var NOEL_ID='noel-2026';
+var PUSH_URL='https://ha-oi-thong-bao.tuanminh270522.workers.dev';
+function sendWish(a){if(!a||!a.wg||a.wgSent)return;a.wgSent=1;try{save()}catch(e){}
+  try{fetch(PUSH_URL+'/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:a.wg,name:'Hà'})}).catch(function(){a.wgSent=0;try{save()}catch(e){}})}catch(e){a.wgSent=0}}
+var LSTAGE=[[0,'bubinh','Sơ sinh'],[300,'bo','Tập bò'],[1000,'gamco','Lớn rồi'],[3000,'docsach','Học trò'],[8000,'giaykhen','Tốt nghiệp'],[11000,'mie-daihoc','Sinh viên đại học'],[17000,'mie-duhoc','Du học Trung Quốc'],[25000,'mie-letan','Lễ tân sân golf'],[36000,'mie-xuatsac','Nhân viên xuất sắc'],[50000,'mie-tooam','Tổ ấm nhỏ'],[70000,'mie-cogiao','Cô giáo nhỏ']];
+function LVrd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function LVstage(xp){var i=0;for(var k=0;k<LSTAGE.length;k++)if(xp>=LSTAGE[k][0])i=k;return i}
+function LVsyncStars(){try{var st=D&&D.ev&&D.ev[NOEL_ID];if(!st)return;var X=LVrd('ha.extras.v1')||{};X.ev=X.ev||{};X.ev[NOEL_ID]=X.ev[NOEL_ID]||{stars:0,done:{},award:null};X.ev[NOEL_ID].stars=st.stars||0;localStorage.setItem('ha.extras.v1',JSON.stringify(X))}catch(e){}}
+function applyLive(){try{
+  var TT=LVrd('tt5p.v1')||{}, X=LVrd('ha.extras.v1')||{};
+  var xp=TT.xp||0, streak=TT.streak||0, tk=(X.tickets!=null?X.tickets:(D?D.tk:0));
+  var el;
+  if(el=document.getElementById('sStreak'))el.textContent=streak;
+  if(el=document.getElementById('sXp'))el.textContent=(xp||0).toLocaleString('vi-VN');
+  if(el=document.getElementById('sTk'))el.textContent=tk;
+  var si=LVstage(xp),stg=LSTAGE[si];
+  var mb=document.querySelector('#mieBox .mie');
+  if(mb){var img=mb.querySelector('img');if(img)img.src='img/mie/'+stg[1]+'.webp';var b=mb.querySelector('b');if(b)b.textContent='Bé dê Mie · '+stg[2]}
+  LVsyncStars();
+}catch(e){}}
+render=(function(_r){return function(){_r.apply(this,arguments);applyLive()}})(render);
+
 render();
 }
 </script>
