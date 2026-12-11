@@ -12,7 +12,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}.wbk{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 36%,rgba(60,45,100,.92),rgba(20,14,40,.95));animation:wbin .4s ease-out}
+@keyframes wbin{from{opacity:0}}.wbk.out{opacity:0;transition:opacity .35s}
+.wbk .wbx{position:relative;text-align:center;width:min(92vw,420px);padding:0 12px;z-index:2}
+.wbk .wbm{width:min(60vw,220px);margin:0 auto 4px;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));animation:wbpop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes wbpop{from{opacity:0;transform:scale(.6) translateY(16px)}}
+.wbk .wbd{display:inline-block;margin-bottom:10px;padding:3px 13px;border-radius:20px;font-size:.82rem;font-weight:800;background:#FFD9B0;color:#9A5A1E;animation:wbf .5s ease-out .3s both}
+.wbk .wbt{font:800 1.5rem var(--f-display);color:#FFD08A;margin:4px 0 2px;animation:wbf .5s ease-out .3s both}
+.wbk .wbp{font-size:1.05rem;line-height:1.5;color:#EDE2FF;margin:4px 0 18px;animation:wbf .5s ease-out .5s both}
+.wbk .wbok{animation:wbf .5s ease-out .7s both}
+@keyframes wbf{from{opacity:0;transform:translateY(8px)}}
+.wbk .wbh{position:absolute;bottom:-20px;font-style:normal;animation:wbheart 3s ease-in forwards;pointer-events:none;z-index:1}
+@keyframes wbheart{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:.95}100%{opacity:0;transform:translateY(-105vh) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.wbk .wbm,.wbk .wbt,.wbk .wbp,.wbk .wbd,.wbk .wbok{animation:none}.wbk .wbh{display:none}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Dancing+Script:wght@700&display=swap">
 <style>
@@ -1558,6 +1571,13 @@ function mieSrc(pose){return MIE_IMG[pose]?`img/mie/${pose}.webp`:'data:image/sv
 
 /* Bé dê hiện lên chớp nhoáng (không chặn bấm) */
 function miePop(pose,text){const d=document.createElement('div');d.className='miepop';d.innerHTML=mieHTML(pose,'mp-img')+`<b>${esc(text)}</b>`;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('show'));setTimeout(()=>{d.classList.remove('show');setTimeout(()=>d.remove(),400)},1900)}
+function welcomeBack(days){if(document.querySelector('.wbk'))return;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const M=days>=14?['Lâu ghê mới gặp Hà!','Mie nhớ Hà lắm lắm luôn 💗 Mừng Hà quay lại học tiếp với Mie nha!']:days>=7?['Mie đợi Hà hoài luôn 🥺','Hà đi đâu mà lâu vậy, thấy Hà vô là Mie mừng húm! Mình học tiếp nha.']:['Mie nhớ Hà quá à! 🥰','Hà nghỉ mấy bữa, Mie ngồi chờ hoài. Mừng Hà quay lại nè!'];
+ const o=document.createElement('div');o.className='wbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mie đón Hà quay lại');
+ o.innerHTML=`<div class="wbx"><span class="wbd">Hà nghỉ ${days} ngày</span><img class="wbm" src="img/mie/cho.webp" alt="Bé dê Mie ngồi chờ"><div class="wbt">${M[0]}</div><p class="wbp">${M[1]}</p><button class="btn wbok">Mình học tiếp nha!</button></div>`;
+ document.body.appendChild(o);
+ if(!red){const N=days>=14?16:days>=7?11:7;for(let n=0;n<N;n++){const g=document.createElement('i');g.className='wbh';g.textContent=['💗','💛','🧡','💕','✨'][n%5];g.style.cssText=`left:${(6+Math.random()*88)|0}%;animation-delay:${(Math.random()*1.8).toFixed(2)}s;font-size:${16+(Math.random()*16|0)}px`;o.appendChild(g)}}
+ o.querySelector('.wbok').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
 
 /* ---------- Huy hiệu (kiểu C: sticker bé dê + hình nhỏ ở góc) ---------- */
 const BADGES=[
@@ -1601,7 +1621,7 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
   else{const old=S.streak;X.tickets=0;S.streak=Math.max(1,Math.floor(old/2));S.lastDay=yd;
    activeEvents(t).forEach(e=>{const st=evState(e.id);st.stars=Math.max(0,st.stars-20)});
    X.note={day:t,kind:'lost',text:`Ơ, Hà biến đâu mất mấy hôm. Mie lỡ gặm mất nửa chuỗi ngày rồi (${old} còn ${S.streak}). Học một lượt là kéo lại liền!`}}
-  if(missed>=3)X.back=t;
+  if(missed>=3){X.back=t;X.backN=missed;}
   save()}
  saveX()}
 
@@ -1676,7 +1696,7 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
  return [MIE_STAGES[st][1],st===0?'Mie đói sữa rồi nè. Vô học 5 phút cho Mie bú bình nha!':'Hà ơi, Mie đói bụng rồi nè. Vô học 5 phút cho Mie ăn nha!']}
-function renderExtras(){try{processGap();evAward();
+function renderExtras(){try{processGap();evAward();if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
  mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
