@@ -1608,7 +1608,7 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
 /* ---------- Sự kiện ----------
    Lịch chốt sau khi có bài học thật. Mỗi sự kiện: id, name, zh, start, end (YYYY-MM-DD), demo (số ngày báo trước),
    missions: [{id, text, pts, need}] với need là 'round' | 'combo10' | 'review' | 'tone8' | 'quick'. */
-const EVENTS=[];
+const EVENTS=[{id:'noel-2026',name:'Mùa Giáng Sinh của Mie',zh:'圣诞快乐',start:'2026-12-15',end:'2026-12-25',demo:5,missions:[],noel:'noel.html'}];
 if(PREVIEW){const t=fmt(NOW());EVENTS.push({id:'thu',name:'Sự kiện chơi thử',zh:'试一试',start:dAdd(t,-1),end:dAdd(t,1),demo:3,missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'},{id:'rev',text:'Ôn lỗi sai 1 lượt',pts:30,need:'review'},{id:'tone',text:'Gõ đúng thanh điệu 8 câu',pts:40,need:'tone8'}]},
  {id:'sap',name:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',start:dAdd(t,2),end:dAdd(t,4),demo:3,missions:[]})}
 const TIERS=[[400,'bang','Bằng khen'],[250,'giay','Giấy khen'],[100,'badge','Huy hiệu sự kiện']];
@@ -1620,10 +1620,10 @@ function evAward(){const t=fmt(NOW());EVENTS.forEach(e=>{if(t<=e.end)return;cons
 function eventBanner(){const t=fmt(NOW());
  const live=activeEvents(t)[0];if(live){const st=evState(live.id);const next=TIERS.slice().reverse().find(x=>st.stars<x[0]);
   const ms=(live.missions||[]).map(m=>{const ok=st.done[m.id+'@'+t];return `<div class="evm${ok?' ok':''}"><span class="grow">${esc(m.text)}</span><b>+${m.pts} sao</b></div>`}).join('');
-  return `<div class="evb live"><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small><div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${ms}<small>Nhiệm vụ làm mới mỗi ngày, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
+  const noelBtn=live.noel?`<a class="evbtn" href="${live.noel}">Vào sự kiện Giáng Sinh 🎄</a>`:'';return `<div class="evb live"><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small><div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${noelBtn}${ms}<small>${live.noel?'Vào trang sự kiện để cùng Mie làm nhiệm vụ mỗi ngày.':'Nhiệm vụ làm mới mỗi ngày'}, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
  const soon=EVENTS.find(e=>t<e.start&&dDiff(t,e.start)<=(e.demo||3));
  if(soon){const ms=dParse(soon.start)-NOW();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-  return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>Còn ít ngày nữa thôi. Hà chơi thử một vòng cho quen tay nha!</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div><button class="evbtn" data-mode="quick">Chơi thử</button></div>`}
+  const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>Sắp tới rồi! Hà ngó thử cho quen nha.</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
  const c=X.certs.find(x=>!x.seen);if(c){return `<div class="evb done"><b>Hà ơi, có ${c.kind==='bang'?'bằng khen':'giấy khen'} nè!</b><small>${c.stars} sao, giỏi quá trời. Đã cất vào Tủ thành tích.</small><button class="evbtn" data-cert="${X.certs.indexOf(c)}">Mở ra xem</button></div>`}
  return ''}
 
