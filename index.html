@@ -289,7 +289,6 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
   <div class="top">
     <div class="brand">
       <h1>Học thôi <b>Hà ơi</b></h1>
-      <span><span class="tag">Bản demo · dữ liệu mẫu</span></span>
     </div>
     <button class="iconbtn" data-go="settings" aria-label="Cài đặt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
@@ -1626,8 +1625,7 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
  if(S.lastDay&&S.lastDay!==t&&S.lastDay!==yd&&S.streak>0){const missed=dDiff(S.lastDay,t)-1;
   if(missed<=X.tickets){X.tickets-=missed;S.lastDay=yd;X.note={day:t,kind:'ticket',text:missed===1?`Hôm qua Hà bận hả? Không sao, Mie dùng 1 vé nghỉ rồi, chuỗi ${S.streak} ngày vẫn còn y nguyên nhé.`:`Hà đi đâu mấy hôm vậy? Mie dùng ${missed} vé nghỉ rồi, chuỗi ${S.streak} ngày vẫn còn nguyên nè.`}}
   else{const old=S.streak;X.tickets=0;S.streak=Math.max(1,Math.floor(old/2));S.lastDay=yd;
-   activeEvents(t).forEach(e=>{const st=evState(e.id);st.stars=Math.max(0,st.stars-20)});
-   X.note={day:t,kind:'lost',text:`Ơ, Hà biến đâu mất mấy hôm. Mie lỡ gặm mất nửa chuỗi ngày rồi (${old} còn ${S.streak}). Học một lượt là kéo lại liền!`}}
+      X.note={day:t,kind:'lost',text:`Mừng Hà quay lại nè! Chuỗi ngày giờ là ${S.streak} ngày (trước là ${old}). Học một lượt là nối dài tiếp liền!`}}
   if(missed>=3){X.back=t;X.backN=missed;}
   save()}
  saveX()}
@@ -1647,7 +1645,7 @@ function evAward(){const t=fmt(NOW());EVENTS.forEach(e=>{if(t<=e.end)return;cons
 function eventBanner(){const t=fmt(NOW());
  const live=activeEvents(t)[0];if(live){const st=evState(live.id);const next=TIERS.slice().reverse().find(x=>st.stars<x[0]);
   const ms=(live.missions||[]).map(m=>{const ok=st.done[m.id+'@'+t];return `<div class="evm${ok?' ok':''}"><span class="grow">${esc(m.text)}</span><b>+${m.pts} sao</b></div>`}).join('');
-  const noelBtn=live.noel?`<a class="evbtn" href="${live.noel}">Vào sự kiện Giáng Sinh 🎄</a>`:'';return `<div class="evb live"><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small><div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${noelBtn}${ms}<small>${live.noel?'Vào trang sự kiện để cùng Mie làm nhiệm vụ mỗi ngày.':'Nhiệm vụ làm mới mỗi ngày'}, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
+  const noelBtn=live.noel?`<a class="evbtn" href="${live.noel}">Vào sự kiện Giáng Sinh 🎄</a>`:'';return `<div class="evb live"><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small><div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${noelBtn}${ms}<small>${live.noel?'Vào trang sự kiện để cùng Mie làm nhiệm vụ mỗi ngày':'Nhiệm vụ làm mới mỗi ngày'}, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
  const soon=EVENTS.find(e=>t<e.start&&dDiff(t,e.start)<=(e.demo||3));
  if(soon){const ms=dParse(soon.start)-NOW();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
   const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>Sắp tới rồi! Hà ngó thử cho quen nha.</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
@@ -1723,7 +1721,7 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(X.back===t&&!studied)return ['cho','Mie nhớ Hà quá à! Học với Mie một lượt nha.'];
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
- return [MIE_STAGES[st][1],st===0?'Mie đói sữa rồi nè. Vô học 5 phút cho Mie bú bình nha!':'Hà ơi, Mie đói bụng rồi nè. Vô học 5 phút cho Mie ăn nha!']}
+ return [MIE_STAGES[st][1],st===0?'Mie chờ Hà nè. Vô học 5 phút cùng Mie nha!':'Hà ơi, Mie chờ Hà học cùng nè. Vô học 5 phút với Mie nha!']}
 function renderExtras(){try{processGap();evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
@@ -1742,7 +1740,7 @@ function renderTrophy(){const st=mieStage();
  <div class="card"><h3>Huy hiệu (${Object.keys(X.badges).length}/12)</h3><div class="bdgs">${BADGES.map(b=>badgeHTML(b,!!X.badges[b.id])).join('')}</div></div>
  <div class="card"><h3>Giấy khen, bằng khen</h3>${X.certs.length?X.certs.map((c,i)=>`<div class="row"><div class="grow"><b>${c.kind==='bang'?'Bằng khen':'Giấy khen'}</b><div class="hint">${esc(c.ev)} · ${c.stars} sao · ${c.date.split('-').reverse().join('/')}</div></div><button class="btn small" data-cert="${i}">Xem</button></div>`).join(''):'<p class="muted" style="margin:0">Chưa có tấm nào. Tham gia sự kiện, gom đủ 250 sao là có giấy khen, 400 sao là có bằng khen nha!</p>'}
  <div class="field"><label for="certName">Tên in trên giấy khen</label><input id="certName" value="${esc(X.name)}" maxlength="28" autocomplete="off"></div></div>
- <div class="card"><h3>Vé nghỉ phép: ${X.tickets}/2</h3><p class="muted" style="margin:0">Học đủ 3 ngày được 1 vé nghỉ, giữ tối đa 2 vé. Hôm nào bận không học, Mie tự dùng vé để chuỗi ngày không bị đứt. Hết vé mà nghỉ thì Mie lỡ gặm mất nửa chuỗi ngày, nên nhớ ghé học nha.</p></div>`;
+ <div class="card"><h3>Vé nghỉ phép: ${X.tickets}/2</h3><p class="muted" style="margin:0">Học đủ 3 ngày được 1 vé nghỉ, giữ tối đa 2 vé. Hôm nào bận không học, Mie tự dùng vé để chuỗi ngày không bị đứt. Hết vé mà nghỉ thì chuỗi ngày còn một nửa, Hà học lại là nối tiếp ngay.</p></div>`;
  $('#certName').onchange=e=>{X.name=e.target.value.trim()||'Thu Hà';saveX();toast('Đã lưu tên')}}
 
 

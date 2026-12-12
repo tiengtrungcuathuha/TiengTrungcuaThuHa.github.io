@@ -1052,7 +1052,7 @@ function applyLive(){try{
   if(el=document.getElementById('sTk'))el.textContent=tk;
   var si=LVstage(xp),stg=LSTAGE[si];
   var mb=document.querySelector('#mieBox .mie');
-  if(mb){var img=mb.querySelector('img');if(img)img.src='img/mie/'+stg[1]+'.webp';var b=mb.querySelector('b');if(b)b.textContent='Bé dê Mie · '+stg[2]}
+  if(mb){var img=mb.querySelector('img');if(img)img.src='img/mie/'+stg[1]+'.webp';var b=mb.querySelector('b');if(b)b.textContent='Bé dê Mie · '+stg[2];var pp=mb.querySelector('p');if(pp){var td=fmt(T);var did=(TT.todayDay===td&&(TT.todayXp||0)>0)||TT.lastDay===td;if(did)pp.textContent='Hôm nay Hà học rồi, Mie vui quá! Vào làm việc cùng Mie nha.'}}
   LVsyncStars();
 }catch(e){}}
 render=(function(_r){return function(){_r.apply(this,arguments);applyLive()}})(render);
