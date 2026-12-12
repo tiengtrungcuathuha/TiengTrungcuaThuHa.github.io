@@ -36,6 +36,41 @@ export default {
         const n = await sendAll(env, () => ({ title: 'Bé dê Mie', body: b.text || 'Mie chào Hà nè! Thông báo chạy ngon lành rồi đó.' }));
         return json({ sent: n });
       }
+      // --- Điều ước Giáng Sinh: Hà gửi, thầy nhận ---
+      // Thầy (Tuấn Minh) đăng ký thiết bị nhận điều ước, lưu riêng với prefix 'teacher:'.
+      if (url.pathname === '/teacher-join' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!b || !b.sub || !b.sub.endpoint || !b.sub.keys) return json({ ok: false }, 400);
+        const id = await hash(b.sub.endpoint);
+        await env.SUBS.put('teacher:' + id, JSON.stringify({ sub: b.sub, at: Date.now() }));
+        return json({ ok: true, id });
+      }
+      // App của Hà gọi khi Hà bỏ điều ước vào vớ. Lưu lại và đẩy thông báo cho thầy.
+      if (url.pathname === '/wish' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        const text = b && typeof b.text === 'string' ? b.text.trim().slice(0, 800) : '';
+        if (!text) return json({ ok: false }, 400);
+        const name = (b && b.name ? String(b.name) : 'Hà').slice(0, 40);
+        const at = Date.now();
+        await env.SUBS.put('wish:' + at + ':' + Math.random().toString(36).slice(2, 8),
+          JSON.stringify({ text, name, at }), { expirationTtl: 60 * 60 * 24 * 180 });
+        const n = await sendTeachers(env, { title: '🎄 Điều ước của ' + name + ' đã tới!', body: text.slice(0, 140) });
+        return json({ ok: true, pushed: n });
+      }
+      // Trang riêng của thầy đọc danh sách điều ước. Phải là thiết bị đã đăng ký (có id hợp lệ).
+      if (url.pathname === '/wishes' && req.method === 'GET') {
+        const id = url.searchParams.get('id') || '';
+        if (!id || !(await env.SUBS.get('teacher:' + id))) return json({ ok: false }, 403);
+        const out = [];
+        let cursor;
+        do {
+          const list = await env.SUBS.list({ prefix: 'wish:', cursor });
+          for (const item of list.keys) { const d = JSON.parse((await env.SUBS.get(item.name)) || 'null'); if (d) out.push(d); }
+          cursor = list.list_complete ? null : list.cursor;
+        } while (cursor);
+        out.sort((a, b) => b.at - a.at);
+        return json({ ok: true, wishes: out });
+      }
       return new Response('Học thôi Hà ơi: máy chủ thông báo đang chạy.', { headers: CORS });
     } catch (e) {
       return json({ ok: false, error: String(e) }, 500);
@@ -72,6 +107,23 @@ async function sendAll(env, pick) {
       if (!d) continue;
       const msg = pick(d);
       if (!msg) continue;
+      const res = await push(d.sub, JSON.stringify(msg), k);
+      if (res.status === 404 || res.status === 410) await env.SUBS.delete(item.name);
+      else if (res.ok) sent++;
+    }
+    cursor = list.list_complete ? null : list.cursor;
+  } while (cursor);
+  return sent;
+}
+
+async function sendTeachers(env, msg) {
+  const k = await vapidKeys(env);
+  let sent = 0, cursor;
+  do {
+    const list = await env.SUBS.list({ prefix: 'teacher:', cursor });
+    for (const item of list.keys) {
+      const d = JSON.parse((await env.SUBS.get(item.name)) || 'null');
+      if (!d) continue;
       const res = await push(d.sub, JSON.stringify(msg), k);
       if (res.status === 404 || res.status === 410) await env.SUBS.delete(item.name);
       else if (res.ok) sent++;
