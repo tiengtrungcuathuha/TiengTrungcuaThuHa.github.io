@@ -42,6 +42,7 @@
 
   <div class="card">
     <button class="alt" id="refreshBtn">Tải lại danh sách</button>
+    <button class="alt" id="testBtn">Gửi thử một điều ước</button>
     <span class="muted" id="status" style="margin-left:10px"></span>
   </div>
 
@@ -90,6 +91,7 @@ function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>
 
 $('#joinBtn').onclick=join;
 $('#refreshBtn').onclick=fetchWishes;
+$('#testBtn').onclick=async function(){if(!T.id){$('#status').innerHTML='<span class="err">Bật nhận điều ước trước đã nha.</span>';return}$('#status').textContent='Đang gửi thử…';try{const r=await fetch(PUSH_URL+'/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'Tin thử: nếu máy anh hiện thông báo này thì phần điều ước đã chạy ngon rồi!',name:'Thử'})}).then(r=>r.json());if(r&&r.ok){$('#status').innerHTML='<span class="ok">Đã gửi thử. Máy anh sẽ hiện thông báo trong vài giây (đã gửi tới '+(r.pushed||0)+' máy).</span>';fetchWishes()}else $('#status').innerHTML='<span class="err">Gửi thử chưa được, thử lại nha.</span>'}catch(e){$('#status').innerHTML='<span class="err">Lỗi mạng: '+e.message+'</span>'}};
 if(T.id){$('#setup').innerHTML='<p class="ok">✓ Đã bật nhận điều ước trên máy này.</p>';fetchWishes()}
 </script>
 </body>
