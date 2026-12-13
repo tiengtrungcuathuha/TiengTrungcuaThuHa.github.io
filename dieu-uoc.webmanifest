@@ -1,0 +1,14 @@
+{
+ "name": "Điều ước của Hà",
+ "short_name": "Điều ước",
+ "start_url": "dieu-uoc-cua-ha-29f517a607.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFF4E8",
+ "theme_color": "#C0392B",
+ "lang": "vi",
+ "icons": [
+  {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ]
+}
