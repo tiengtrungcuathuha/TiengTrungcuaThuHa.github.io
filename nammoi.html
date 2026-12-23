@@ -163,7 +163,7 @@ function home(){shut();render()}
 function heroHTML(){const t=today(),n=left();
  const bg=ART.sky?`<img class="bgi" src="${ART.sky}" alt="">`:'';const m=`<img class="mie" src="${mie('newyear')}" alt="Bé dê Mie cầm pháo bông">`;
  if(t===DAY)return `<div class="hero">${bg}<div class="lab">1/1/2027</div><div class="num zh">新年快乐</div><div class="sub">Năm mới rồi, ${esc(heroName())} ơi!<small>xīnnián kuàilè</small></div>${m}</div>`;
- if(t===EVE)return `<div class="hero">${bg}<div class="lab">Đêm nay giao thừa!</div><div class="num clk" id="clk">--:--:--</div><div class="sub">nữa là tới 2027<small><span class="zh">倒计时</span> dàojìshí · đếm ngược</small></div>${m}</div>`;
+ if(t===EVE)return `<div class="hero">${bg}<div class="lab">${new Date().getHours()<18?"Ngày cuối cùng của 2026!":"Đêm nay giao thừa!"}</div><div class="num clk" id="clk">--:--:--</div><div class="sub">nữa là tới 2027<small><span class="zh">倒计时</span> dàojìshí · đếm ngược</small></div>${m}</div>`;
  return `<div class="hero">${bg}<div class="lab">Còn</div><div class="num">${n}</div><div class="sub">ngày nữa là 2027<small><span class="zh">倒计时</span> dàojìshí · đếm ngược</small></div>${m}</div>`}
 function stripHTML(){const n=left();return `<div class="strip">${[6,5,4,3,2,1,0].map(k=>`<span class="${k===n?'now':k>n?'past':''}">${k||'🎆'}<small>${k?(32-k)+'/12':'1/1'}</small></span>`).join('')}</div>`}
 const blocks={
