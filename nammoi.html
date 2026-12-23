@@ -168,7 +168,7 @@ function heroHTML(){const t=today(),n=left();
 function stripHTML(){const n=left();return `<div class="strip">${[6,5,4,3,2,1,0].map(k=>`<span class="${k===n?'now':k>n?'past':''}">${k||'🎆'}<small>${k?(32-k)+'/12':'1/1'}</small></span>`).join('')}</div>`}
 const blocks={
  recap(){const r=st().a.recap;if(!r)return '';const seen=st().done['recap@once'];return `<div class="card"><div class="act"><img src="${mie('docsach')}" alt=""><div><h2>Năm 2026 của Hà</h2><p>Mie đếm hết rồi nè: bao nhiêu từ, chữ nào làm khó Hà nhất…</p></div></div><button class="btn${seen?' alt':''}" data-do="recap">${seen?'Xem lại':'Xem ngay'}</button></div>`},
- fire(){const t=today();if(t<EVE)return `<div class="card lock"><span>🎆</span><div><b>Bắn pháo hoa</b><small>Đêm 31/12 mở. Pháo của Mie nổ ra chữ luôn đó!</small></div></div>`;
+ fire(){const t=today();if(t<DAY)return `<div class="card lock"><span>🎆</span><div><b>Bắn pháo hoa</b><small>${t===EVE?'Đúng 0 giờ đêm nay':'Đúng 0 giờ ngày 1/1'} mở. Pháo của Mie nổ ra chữ luôn đó!</small></div></div>`;
   const d=st().done['fire@'+t];return `<div class="card"><div class="act"><img src="${mie('newyear')}" alt=""><div><h2>Bắn pháo hoa với Mie</h2><p>Mỗi câu đúng, pháo nổ ra đúng chữ Hà vừa chọn. Đủ 8 chùm là cả bầu trời có bất ngờ!</p></div></div><button class="btn${d?' alt':''}" data-do="fire">${d?'Bắn thêm lần nữa':'Bắn pháo hoa'} 🎆</button></div>`},
  luck(){const t=today(),l=st().a.luck;if(t<DAY)return `<div class="card lock"><span>🎋</span><div><b>Ống xăm của Mie</b><small>Sáng 1/1 Hà rút một chữ may mắn cho cả năm 2027.</small></div></div>`;
   if(l==null)return `<div class="card"><div class="act"><img src="${ART.tube||mie('nhay')}" alt=""><div><h2>Rút chữ may mắn 2027</h2><p>Mie ôm ống xăm chờ Hà từ sớm. Chữ rút được là chữ của Hà cả năm nay!</p></div></div><button class="btn" data-do="luck">Rút thẻ</button></div>`;
@@ -181,11 +181,13 @@ const wordHTML=(w,c='')=>`<button class="w ${c}" data-say="${esc(w[0])}" aria-la
 let shown='';
 function render(){const t=today();shown=t;const top=`<div class="top"><a class="ib" href="index.html" aria-label="Về màn hình chính">‹</a><h1>Năm mới 2027 🎆</h1></div>`;
  if(!live()){const has=st().a.luck!=null;$('#app').innerHTML=top+(t<START?`<div class="card"><h2>Sắp mở rồi!</h2><p>Mie đang chuẩn bị pháo hoa. Ngày 26/12 Hà ghé nha.</p></div>`:(has?blocks.luck():'')+blocks.recap()+(has||st().a.recap?'':`<div class="card"><h2>Năm mới vui vẻ nha Hà!</h2><p>Sự kiện khép lại rồi, hẹn Hà dịp lễ tới.</p></div>`))+`<a class="btn alt" href="index.html">Về học tiếp với Mie</a>`;return}
- const hi=t===DAY?`新年快乐! Chúc ${esc(heroName())} năm mới học vèo vèo, nói tiếng Trung như gió!`:t===EVE?'Tối nay Hà đi chơi đâu cũng nhớ ghé Mie một xíu, mình bắn pháo hoa đón 2027 nha!':'Sắp hết năm rồi! Mình cùng nhìn lại một năm học tiếng Trung, rồi đêm 31 bắn pháo hoa nha.';
- const ord=t===DAY?['luck','fire','recap']:t===EVE?['fire','recap','luck']:['recap','fire','luck'];
+ const hi=t===DAY?`新年快乐! Chúc ${esc(heroName())} năm mới học vèo vèo, nói tiếng Trung như gió!`:t===EVE?'Đồng hồ chạy rồi đó! Đúng 0 giờ đêm nay, Hà mở app là pháo hoa bắn liền. Hà ngủ sớm thì sáng mai mở cũng có nha!':'Sắp hết năm rồi! Mình cùng nhìn lại một năm học tiếng Trung, rồi qua 0 giờ ngày 1/1 bắn pháo hoa nha.';
+ const ord=t===DAY?['luck','fire','recap']:t===EVE?['recap','fire','luck']:['recap','fire','luck'];
  $('#app').innerHTML=top+heroHTML()+stripHTML()+`<div class="say"><b>Mie:</b> ${hi}</div>`+ord.map(k=>blocks[k]()).join('')+starsHTML()+`<div class="card"><h2>Chữ năm mới</h2><p>Bấm vào chữ để nghe.</p><div class="words">${PACK.map(w=>wordHTML(w)).join('')}${wordHTML(['祝你新年快乐！','Zhù nǐ xīnnián kuàilè!','Chúc bạn năm mới vui vẻ!'],'wide')}</div></div>`;
  tick();setTimeout(coachCheck,500)}
-function tick(){if(today()!==shown&&!OV){render();return}const c=$('#clk');if(!c)return;let s=Math.max(0,Math.floor((new Date(2027,0,1)-new Date())/1000));const p=n=>String(n).padStart(2,'0');c.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
+function tick(){if(!OV&&today()===EVE&&new Date(2027,0,1)-new Date()<=10500){newYear();return}
+ if(!OV&&today()===DAY&&!st().a.show){newYear();return}
+ if(today()!==shown&&!OV){render();return}const c=$('#clk');if(!c)return;let s=Math.max(0,Math.floor((new Date(2027,0,1)-new Date())/1000));const p=n=>String(n).padStart(2,'0');c.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
 setInterval(tick,1000);
 
 /* ---------- Hướng dẫn: 2 ngày đầu, mỗi bước chỉ hiện 1 lần ---------- */
@@ -205,7 +207,7 @@ function slides(){const r=st().a.recap||{},S=[{big:'2026',t:'Năm 2026 của Hà
  if(r.hard)S.push({big:r.hard[0],zh:1,t:`${r.hard[1]} · ${r.hard[2]}`,d:r.hard[3]?'Chữ này từng làm khó Hà nhất, giờ Hà thuộc rồi!':'Chữ này lì nhất năm. Năm sau Mie với Hà xử đẹp nó nha!',img:'gamco'});
  if(r.xp)S.push({big:r.xp.toLocaleString('vi-VN'),t:`XP, nuôi Mie tới "${r.stage[1]}"`,d:'Mie lớn được vầy là nhờ Hà hết đó!',img:r.stage[0]});
  if(r.badges)S.push({big:r.badges,t:'huy hiệu trong Tủ thành tích',d:'Năm sau mình gom thêm nữa nha!',img:'giaykhen'});
- S.push({big:'新年快乐',zh:1,t:'Chào 2027!',d:today()<EVE?'Đêm 31 nhớ ghé bắn pháo hoa với Mie nha!':'Năm mới Mie vẫn ở đây học cùng Hà!',img:'newyear',end:1});return S}
+ S.push({big:'新年快乐',zh:1,t:'Chào 2027!',d:today()<DAY?'Qua 0 giờ ngày 1/1 nhớ ghé bắn pháo hoa với Mie nha!':'Năm mới Mie vẫn ở đây học cùng Hà!',img:'newyear',end:1});return S}
 function recap(k){const S=slides(),s=S[k];overlay('recap',`<div class="in"><div class="top"><div class="dots">${S.map((_,n)=>`<i class="${n<=k?'on':''}"></i>`).join('')}</div><button class="ib" data-do="home" aria-label="Đóng">✕</button></div>
  <div class="rcp"><img src="${mie(s.img)}" alt="Bé dê Mie"><div class="big${s.zh?' zh':''}">${esc(s.big)}</div><div class="t">${esc(s.t)}</div><p>${esc(s.d)}</p></div>
  <button class="btn" ${s.end?'data-do="recapEnd"':`data-rc="${k+1}"`}>${s.end?'Cảm ơn Mie!':'Tiếp nè'}</button></div>`);if(s.zh)say(s.big);if(s.end)confetti()}
@@ -246,15 +248,20 @@ function answer(b){if(!Q||b.disabled)return;const q=Q,it=q.list.shift(),ok=b.dat
  if(ok){audio();$('#fc').textContent=`🎆 ${q.ok}/8`;const n=[...it.w[0]].length,cy=skyMid(),px=Math.min(FW.W*.84/n,FW.W*.5,cy*1.25);FW.shoot(FW.W/2,cy,()=>{boom();FW.glyph(it.w[0],FW.W/2,cy,px);FW.burst(FW.W/2,cy,FW.COL[q.ok%6],40,px*.9)})}
  else $('#fm').textContent='Quả này hơi ẩm, lát Mie đưa lại cho Hà bắn nha!';
  setTimeout(()=>{if(Q!==q)return;q.list.length?drawFire():finale(q)},ok?2300:1700)}
-async function finale(q){$('#fq').innerHTML='<div class="q"><div class="vi">Đủ 8 chùm rồi! Hà nhìn lên trời nha…</div></div>';hit('fire',30,'bắn pháo hoa');
- const alive=()=>Q===q&&OV;await wait(900);
- if(today()===EVE){for(const n of [3,2,1]){if(!alive())return;const d=document.createElement('div');d.className='n321';d.innerHTML=`<span>${n}</span>`;OV.appendChild(d);await wait(850);d.remove()}}
- if(!alive())return;$('#fire .pn').style.visibility='hidden';FW.ambient(3.5);
+async function finale(q){$('#fq').innerHTML='<div class="q"><div class="vi">Đủ 8 chùm rồi! Hà nhìn lên trời nha…</div></div>';hit('fire',30,'bắn pháo hoa');await wait(900);celebrate(()=>Q===q&&OV)}
+/* Bầu trời đầy pháo hoa, hiện 新年快乐 và tên Hà */
+async function celebrate(alive){if(!alive())return;$('#fire .pn').style.visibility='hidden';FW.ambient(3.5);
  const show=()=>{if(!alive())return;const W=FW.W,H=FW.H,px=Math.min(W*.4,H*.2),y=H*.2;boom();say('新年快乐');
   FW.glyph('新年',W/2,y,px,{col:'#FFD54A',hold:4.2});FW.glyph('快乐',W/2,y+px*1.12,px,{col:'#FFD54A',hold:4.2});
   setTimeout(()=>{if(!alive())return;boom();FW.glyph(heroName(),W/2,y+px*2.3,px*.95,{col:'#FF7FB0',hold:3.5,font:"'Baloo 2','Be Vietnam Pro',sans-serif"})},900)};
  FW.shoot(FW.W/2,FW.H*.3,show);const loop=setInterval(()=>{if(!alive())return clearInterval(loop);show()},7600);
- await wait(4200);if(!alive())return;const p=$('#fire .pn');$('#fq').innerHTML=`<div class="q"><div class="vi" style="margin:4px 0 10px">Chúc mừng năm mới, ${esc(heroName())}!</div><button class="btn" data-do="${today()===DAY&&st().a.luck==null?'luck':'home'}">${today()===DAY&&st().a.luck==null?'Rút chữ may mắn nè':'Đẹp quá, cảm ơn Mie!'}</button></div>`;p.style.visibility=''}
+ await wait(4200);if(!alive())return;const p=$('#fire .pn'),l=st().a.luck==null;$('#fq').innerHTML=`<div class="q"><div class="vi" style="margin:4px 0 10px">Chúc mừng năm mới, ${esc(heroName())}!</div><button class="btn" data-do="${l?'luck':'home'}">${l?'Rút chữ may mắn nè':'Đẹp quá, cảm ơn Mie!'}</button></div>`;p.style.visibility=''}
+/* Khoảnh khắc sang năm: 10 giây cuối đếm to, đúng 0 giờ thì bắn. Mở app lần đầu trong ngày 1/1 thì bắn luôn. */
+async function newYear(){const o=overlay('fire',`${ART.sky?`<img class="bgi" src="${ART.sky}" alt="">`:''}<canvas aria-hidden="true"></canvas><div class="hd"><button class="ib" data-do="home" aria-label="Đóng">✕</button></div><div class="sky"></div><div class="pn" style="visibility:hidden"><img class="mie" src="${mie('newyear')}" alt="Bé dê Mie"><div id="fq"></div></div>`),alive=()=>OV===o;
+ FW.start($('canvas',o));const fonts=Promise.all([["700 60px 'Noto Sans SC'",'新年快乐'],["700 60px 'Baloo 2'",heroName()]].map(f=>document.fonts.load(...f))).catch(()=>{});
+ if(today()===EVE){const d=document.createElement('div');d.className='n321';o.appendChild(d);let last=0;while(alive()&&today()===EVE){const s=Math.ceil((new Date(2027,0,1)-new Date())/1000);if(s!==last&&s>0){last=s;d.innerHTML=`<span>${s}</span>`}await wait(80)}d.remove()}
+ else await Promise.race([fonts,wait(1500)]);
+ if(!alive()||today()!==DAY)return;edit(e=>{e.a.show=1});celebrate(alive)}
 
 /* ---------- Ống xăm: lắc 3 cái, một thẻ bay ra ---------- */
 let shakes=0,busy=false;
@@ -289,7 +296,7 @@ const DO={home,recap:()=>recap(0),recapEnd(){home();hit('recap',30,'xem Năm 202
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do],[data-say],[data-rc],[data-ans]');if(!b)return;const d=b.dataset;if(d.ans!=null)answer(b);else if(d.say)say(d.say);else if(d.rc)recap(+d.rc);else DO[d.do]()});
 addEventListener('pageshow',e=>{if(e.persisted)render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!OV)render()});
-render();if(/[?&]the=1/.test(location.search)&&st().a.luck!=null)luck();
+render();tick();if(!OV&&/[?&]the=1/.test(location.search)&&st().a.luck!=null)luck();
 }
 </script>
 </body>
