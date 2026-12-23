@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <script>/* Cấu hình bản thật: luôn xem như Hà, ngày thật (hoặc ?d=YYYY-MM-DD để thử). */
-try{sessionStorage.setItem('ha.demo.mode','ha');var _q=new URLSearchParams(location.search);var _d=_q.get('d');if(_d)sessionStorage.setItem('ha.demo.day',_d);else sessionStorage.removeItem('ha.demo.day');sessionStorage.removeItem('ha.demo.tour');}catch(e){}</script>
+try{sessionStorage.setItem('ha.demo.mode','ha');var _q=new URLSearchParams(location.search);var _d=_q.get('d');var _n=new Date();if(!_d&&_n>=new Date(2026,11,26)&&_n<new Date(2027,0,2))location.replace('nammoi.html');if(_d)sessionStorage.setItem('ha.demo.day',_d);else sessionStorage.removeItem('ha.demo.day');sessionStorage.removeItem('ha.demo.tour');}catch(e){}</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
