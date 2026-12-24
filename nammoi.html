@@ -186,8 +186,10 @@ function render(){const t=today();shown=t;const top=`<div class="top"><a class="
  const ord=t===DAY?['luck','fire','recap']:t===EVE?['recap','fire','luck']:['recap','fire','luck'];
  $('#app').innerHTML=top+heroHTML()+stripHTML()+`<div class="say"><b>Mie:</b> ${hi}</div>`+ord.map(k=>blocks[k]()).join('')+starsHTML()+`<div class="card"><h2>Chữ năm mới</h2><p>Bấm vào chữ để nghe.</p><div class="words">${PACK.map(w=>wordHTML(w)).join('')}${wordHTML(['祝你新年快乐！','Zhù nǐ xīnnián kuàilè!','Chúc bạn năm mới vui vẻ!'],'wide')}</div></div>`;
  tick();setTimeout(coachCheck,500)}
+/* 1 = lượt giao thừa (trước 5 giờ sáng 1/1), 2 = lượt ban ngày 1/1 */
+const showNo=()=>new Date().getHours()<5?1:2;
 function tick(){if(!OV&&today()===EVE&&new Date(2027,0,1)-new Date()<=10500){newYear();return}
- if(!OV&&today()===DAY&&!st().a.show){newYear();return}
+ if(!OV&&today()===DAY&&(st().a.show||0)<showNo()){newYear();return}
  if(today()!==shown&&!OV){render();return}const c=$('#clk');if(!c)return;let s=Math.max(0,Math.floor((new Date(2027,0,1)-new Date())/1000));const p=n=>String(n).padStart(2,'0');c.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
 setInterval(tick,1000);
 
@@ -262,7 +264,7 @@ async function newYear(){const o=overlay('fire',`${ART.sky?`<img class="bgi" src
  FW.start($('canvas',o));const fonts=Promise.all([["700 60px 'Noto Sans SC'",'新年快乐'],["700 60px 'Baloo 2'",heroName()]].map(f=>document.fonts.load(...f))).catch(()=>{});
  if(today()===EVE){const d=document.createElement('div');d.className='n321';o.appendChild(d);let last=0;while(alive()&&today()===EVE){const s=Math.ceil((new Date(2027,0,1)-new Date())/1000);if(s!==last&&s>0){last=s;d.innerHTML=`<span>${s}</span>`}await wait(80)}d.remove()}
  else await Promise.race([fonts,wait(1500)]);
- if(!alive()||today()!==DAY)return;edit(e=>{e.a.show=1});celebrate(alive)}
+ if(!alive()||today()!==DAY)return;edit(e=>{e.a.show=showNo()});celebrate(alive)}
 
 /* ---------- Ống xăm: lắc 3 cái, một thẻ bay ra ---------- */
 let shakes=0,busy=false;
