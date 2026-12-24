@@ -242,7 +242,7 @@ const choices=w=>shuffle(shuffle(Q.W.filter(o=>o!==w&&o[2]!==w[2])).slice(0,3).c
 function drawPack(){const it=Q.list[0],keep=Q;overlay('pack','');Q=keep;OV.innerHTML=`<div class="in"><div class="top"><button class="ib" data-do="home" aria-label="Thoát">✕</button><h1>Chữ năm mới</h1><span class="cnt">${Q.ok}/${Q.W.length}</span></div><div class="q" style="margin:auto 0">${it.rev?`<div>Chữ nào là</div><div class="vi">${esc(it.w[2])}</div>`:`<div class="h">${esc(it.w[0])}</div><div class="p">${esc(it.w[1])}</div>`}<div class="opts">${choices(it.w).map(o=>`<button class="opt${it.rev?' zh':''}" data-ans="${esc(o[0])}">${esc(it.rev?o[0]:o[2])}</button>`).join('')}</div></div></div>`;if(!it.rev)say(it.w[0])}
 async function startFire(){const W=fireWords(),o=overlay('fire',`${ART.sky?`<img class="bgi" src="${ART.sky}" alt="">`:''}<canvas aria-hidden="true"></canvas><div class="hd"><button class="ib" data-do="home" aria-label="Thoát">✕</button><span class="cnt" id="fc">🎆 0/8</span></div><div class="sky"></div><div class="pn"><img class="mie" src="${mie('newyear')}" alt=""><div id="fq"></div></div>`);
  Q={mode:'fire',W,list:W.map(w=>({w})),ok:0};FW.start($('canvas',o));drawFire();
- try{document.fonts.load("700 60px 'Noto Sans SC'",W.map(w=>w[0]).join(''));document.fonts.load("700 60px 'Baloo 2'",skyScenes().flat().map(x=>x[0]).join(''))}catch(e){}}
+ try{document.fonts.load("700 60px 'Noto Sans SC'",W.map(w=>w[0]).join(''));document.fonts.load("700 60px 'Baloo 2'",skyLines().map(x=>x[0]).join(''))}catch(e){}}
 function drawFire(){const it=Q.list[0];$('#fc').textContent=`🎆 ${Q.ok}/8`;$('#fq').innerHTML=`<div class="q"><div class="h">${esc(it.w[0])}</div><div class="p">${esc(it.w[1])}</div><div class="opts">${choices(it.w).map(o=>`<button class="opt" data-ans="${esc(o[0])}">${esc(o[2])}</button>`).join('')}</div></div><div class="msg" id="fm" aria-live="polite"></div>`}
 const skyMid=()=>{const p=$('#fire .pn'),b=p?p.getBoundingClientRect().top:FW.H*.6;return Math.max(110,b*.47)};
 function answer(b){if(!Q||b.disabled)return;const q=Q,it=q.list.shift(),ok=b.dataset.ans===it.w[0];OV.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.ans===it.w[0])o.classList.add('right')});say(it.w[0]);
@@ -252,17 +252,17 @@ function answer(b){if(!Q||b.disabled)return;const q=Q,it=q.list.shift(),ok=b.dat
  else $('#fm').textContent='Quả này hơi ẩm, lát Mie đưa lại cho Hà bắn nha!';
  setTimeout(()=>{if(Q!==q)return;q.list.length?drawFire():finale(q)},ok?2300:1700)}
 async function finale(q){$('#fq').innerHTML='<div class="q"><div class="vi">Đủ 8 chùm rồi! Hà nhìn lên trời nha…</div></div>';hit('fire',30,'bắn pháo hoa');await wait(900);celebrate(()=>Q===q&&OV)}
-/* Bầu trời đầy pháo hoa: Happy New Year + Bé Hà, rồi tới câu chúc, luân phiên */
-const skyScenes=()=>[[['Happy','#FFD54A'],['New Year','#FFD54A'],['Bé '+heroName(),'#FF7FB0']],[['Luôn vui','#6FE3FF'],['luôn xinh','#FF7FB0'],['luôn bình an','#7CFF9B']]];
+/* Bầu trời đầy pháo hoa: Happy New Year + Bé Hà */
+const skyLines=()=>[['Happy','#FFD54A'],['New Year','#FFD54A'],['Bé '+heroName(),'#FF7FB0']];
 async function celebrate(alive){if(!alive())return;$('#fire .pn').style.visibility='hidden';FW.ambient(3.5);
  const font="'Baloo 2','Be Vietnam Pro',sans-serif",m=document.createElement('canvas').getContext('2d');let n=0;
- const show=()=>{if(!alive())return;const W=FW.W,H=FW.H,S=skyScenes()[n++%2];if(n===1)say('Happy New Year!','en-US');
+ const show=()=>{if(!alive())return;const W=FW.W,H=FW.H,S=skyLines();if(!n++)say('Happy New Year!','en-US');
   S.forEach(([t,col],k)=>setTimeout(()=>{if(!alive())return;m.font=`700 100px ${font}`;const px=Math.min(H*.15,W*(k?.88:.66)/m.measureText(t).width*100);if(k!==1)boom();FW.glyph(t,W/2,H*(.14+k*.155),px,{col,hold:4.6-k*.6,font})},k*600))};
  FW.shoot(FW.W/2,FW.H*.3,show);const loop=setInterval(()=>{if(!alive())return clearInterval(loop);show()},7200);
  await wait(4200);if(!alive())return;const p=$('#fire .pn'),l=st().a.luck==null;$('#fq').innerHTML=`<div class="q"><div class="vi" style="margin:4px 0 10px">Chúc mừng năm mới, Bé ${esc(heroName())}!</div><p style="margin:0 0 12px">Năm 2027 cứ cười thật nhiều nha, chuyện khó để Mie lo cùng!</p><button class="btn" data-do="${l?'luck':'home'}">${l?'Rút chữ may mắn nè':'Đẹp quá, cảm ơn Mie!'}</button></div>`;p.style.visibility=''}
 /* Khoảnh khắc sang năm: 10 giây cuối đếm to, đúng 0 giờ thì bắn. Mở app lần đầu trong ngày 1/1 thì bắn luôn. */
 async function newYear(){const o=overlay('fire',`${ART.sky?`<img class="bgi" src="${ART.sky}" alt="">`:''}<canvas aria-hidden="true"></canvas><div class="hd"><button class="ib" data-do="home" aria-label="Đóng">✕</button></div><div class="sky"></div><div class="pn" style="visibility:hidden"><img class="mie" src="${mie('newyear')}" alt="Bé dê Mie"><div id="fq"></div></div>`),alive=()=>OV===o;
- FW.start($('canvas',o));const fonts=Promise.all([["700 60px 'Baloo 2'",skyScenes().flat().map(x=>x[0]).join('')]].map(f=>document.fonts.load(...f))).catch(()=>{});
+ FW.start($('canvas',o));const fonts=Promise.all([["700 60px 'Baloo 2'",skyLines().map(x=>x[0]).join('')]].map(f=>document.fonts.load(...f))).catch(()=>{});
  if(today()===EVE){const d=document.createElement('div');d.className='n321';o.appendChild(d);let last=0;while(alive()&&today()===EVE){const s=Math.ceil((new Date(2027,0,1)-new Date())/1000);if(s!==last&&s>0){last=s;d.innerHTML=`<span>${s}</span>`}await wait(80)}d.remove()}
  else await Promise.race([fonts,wait(1500)]);
  if(!alive()||today()!==DAY)return;edit(e=>{e.a.show=showNo()});celebrate(alive)}
