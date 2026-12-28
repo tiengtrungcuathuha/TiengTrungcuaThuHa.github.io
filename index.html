@@ -1804,19 +1804,18 @@ if(PREVIEW&&!X.certs.length){X.certs.push({kind:'giay',ev:'Giáng Sinh nói ti�
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- AI: thẻ Chơi với Mie, màn Mie khoe chức năng mới, cộng XP kiếm được ở mie.html ---------- */
 const AIKEY='ha.ai.v1',aiSt=()=>{try{return JSON.parse(localStorage.getItem(AIKEY)||'null')||{}}catch(e){return{}}},aiEdit=f=>{try{const s=aiSt();f(s);localStorage.setItem(AIKEY,JSON.stringify(s))}catch(e){}};
-const AIG=[['Khách tới quầy','mie-letan','guest'],['Mie nhắn tin','nghe','chat'],['Chụp là biết','nhay','photo']];
-// Mỗi tuần 2 ngày bất ngờ trong khoảng thứ 2 tới thứ 6, không sát nhau. Tuần có sự kiện thì nghỉ. Trả về số trò, hoặc -1.
-const MIE_DAYS=[[0,2],[1,4],[0,3],[2,4],[1,3],[0,4]];
-function mieGame(t){const w=(dParse(t).getDay()+6)%7,mon=dAdd(t,-w),sun=dAdd(mon,6);if(EVENTS.some(e=>e.start<=sun&&e.end>=mon))return -1;
- const n=Math.round((dParse(mon)-new Date(2026,11,28))/6048e5),k=MIE_DAYS[(Math.imul(n+11,2654435761)>>>9)%6].indexOf(w);return k<0?-1:(((n*2+k)%3)+3)%3}
-function aiXp(){const n=+aiSt().xp||0;if(n>0){aiEdit(s=>{s.xp=0});addXp(n)}}
+const AIG=[['Khách tới quầy','mie-letan'],['Mie nhắn tin','nghe'],['Chụp là biết','nhay']];
+// Mỗi ngày một trò ngẫu nhiên, không trùng hôm trước. n = số ngày từ 28/12/2026. Giống hệt mieGame trong mie.html, sửa thì sửa cả hai.
+const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)&1))%3}return g};
+// XP từ trò chơi chỉ cộng vào tổng: không tính là đã học, không giữ chuỗi ngày, không tính mục tiêu hôm nay
+function aiXp(){const n=+aiSt().xp||0;if(n>0){aiEdit(s=>{s.xp=0});S.xp+=n;save()}}
 function aiIntro(){if(document.querySelector('.wbk,.upg')||$('#s-home').hidden){setTimeout(aiIntro,2500);return}aiEdit(s=>{s.intro=1}); // màn khác đang mở thì chờ
  const o=document.createElement('div');o.className='wbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mie khoe trò mới');
- o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, giờ Mie có ba trò mới: tiếp khách ở quầy, nhắn tin với Mie, chụp hình học chữ. Lâu lâu Mie ghé rủ Hà chơi một trò, chừng 2 phút thôi!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
+ o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, giờ Mie có ba trò mới: tiếp khách ở quầy, nhắn tin với Mie, chụp hình học chữ. Mỗi ngày Mie rủ một trò bất ngờ, chừng 2 phút. Hôm nào thích thì chơi, chơi là có thêm XP!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
  document.body.appendChild(o);o.querySelector('a').onclick=()=>aiEdit(s=>{s.opened=1});o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
 async function initAI(){aiXp();let o;try{o=await (await fetch(AI_SERVER)).json()}catch(e){return}if(!o||!o.on)return;
  AI_URL=AI_SERVER;$('#aiNote').textContent='Đang bật. Ở phần Trung → Việt, câu nào Hà gõ khác đáp án mẫu thì AI chấm theo ý. Câu trả lời chỉ gửi đi để chấm, app không lưu lại. Mất mạng thì Hà tự chấm như cũ.';
- const t=fmt(NOW()),k=mieGame(t);if(k<0)return;const g=AIG[k];aiEdit(s=>{s.now={day:t,g:g[2]}});const c=$('#aiCard');
+ const g=AIG[mieGame(dDiff('2026-12-28',fmt(NOW())))];const c=$('#aiCard');
  c.querySelector('img').src='img/mie/'+g[1]+'.webp';c.querySelector('b').textContent=g[0];$('#aiNew').hidden=!!aiSt().opened;c.hidden=false;c.onclick=()=>aiEdit(s=>{s.opened=1});
  if(!aiSt().intro)setTimeout(aiIntro,1200)}
 initAI();

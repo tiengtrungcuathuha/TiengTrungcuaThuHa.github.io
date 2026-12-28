@@ -98,8 +98,8 @@ const GAMES={
  chat:{t:'Mie nhắn tin',d:'Mie nhắn Hà đúng một câu. Trả lời một câu là xong!',s:'Trả lời Mie một câu',img:'nghe',b:'Đọc tin của Mie'},
  photo:{t:'Chụp là biết',d:'Chụp đồ vật quanh Hà, Mie nói tiếng Trung gọi là gì.',s:'Chụp đồ vật, học từ',img:'nhay',b:'Chụp một tấm'}};
 const ORDER=['guest','chat','photo'];
-// Trò của hôm nay do trang chính chọn (mieGame trong index.html) rồi ghi lại ở đây
-const todayGame=()=>{const n=st().now;return n&&n.day===today()&&ORDER.includes(n.g)?n.g:ORDER[mod(dayNo(),3)]};
+// Mỗi ngày một trò ngẫu nhiên, không trùng hôm trước. Giống hệt mieGame trong index.html, sửa thì sửa cả hai.
+const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)&1))%3}return g},todayGame=()=>ORDER[mieGame(dayNo())];
 const GUESTS=[
  {id:'wang',av:'👨‍💼',name:'王先生',who:'Khách VIP hơi khó tính',ctx:'Ông Vương, khách VIP hơi khó tính nhưng dễ vui khi được tiếp lịch sự. Đã đặt trước lúc 8 giờ.',open:['你好！我有预约。','Nǐ hǎo! Wǒ yǒu yùyuē.','Chào cô! Tôi có đặt trước.'],goals:['Chào khách','Hỏi khách họ gì','Mời khách chờ hoặc ngồi'],hint:['欢迎光临！您贵姓？','Huānyíng guānglín! Nín guìxìng?','Chào mừng quý khách! Quý khách họ gì ạ?']},
  {id:'li',av:'👩‍🦱',name:'李女士',who:'Quên mang giày',ctx:'Chị Lý, vui tính, hay quên, hôm nay quên giày golf. Đi giày cỡ 38. Sân cho thuê giày.',open:['你好！我没有带鞋。','Nǐ hǎo! Wǒ méiyǒu dài xié.','Chào em! Chị không mang giày.'],goals:['Đề nghị giúp khách','Hỏi cỡ giày','Nói giá thuê'],hint:['我帮您。您要几号的鞋？','Wǒ bāng nín. Nín yào jǐ hào de xié?','Để em giúp chị. Chị đi giày cỡ mấy?']},
@@ -157,7 +157,7 @@ let G=null;
 function home(){G=null;if(rec){MIC.stop();rec=false}try{speechSynthesis.cancel()}catch(e){}const s=st(),k=todayGame(),g=GAMES[k],done=(s.played[today()]||{})[k];
  $('#app').innerHTML=`<div class="top"><a class="ib" href="index.html" aria-label="Về màn hình chính">‹</a><h1>Chơi với Mie</h1></div>
  <section class="today"><span class="lab">${done?'Hôm nay xong rồi ✓':'Trò của hôm nay'}</span><h2>${g.t}</h2><p>${g.d}</p><img src="${mie(g.img)}" alt="Bé dê Mie"><button class="btn" data-go="${k}">${done?'Chơi thêm lần nữa':g.b}</button></section>
- <p style="text-align:center;color:var(--muted)">Bữa sau Mie rủ chơi trò khác, bất ngờ nha!</p>
+ <p style="text-align:center;color:var(--muted)">Mai chơi trò gì, Mie giữ bí mật nha!</p>
  <div class="sec">Thích thì chơi thêm</div><div class="row2">${ORDER.filter(o=>o!==k).map(o=>`<button class="mini" data-go="${o}"><img src="${mie(GAMES[o].img)}" alt=""><b>${GAMES[o].t}</b><small>${GAMES[o].s}</small></button>`).join('')}</div>
  ${s.tip?`<div class="jar"><span style="font-size:2rem">💰</span><div><b>${s.tip} 万越南盾</b>Tiền tip khách cho Hà (chơi thôi nha)</div></div>`:''}
  ${s.pics.length?`<div class="sec">Bộ sưu tập của Hà (${s.pics.length})</div><div class="pics">${s.pics.map(p=>`<button class="pic" data-say="${esc(p.zh)}"><img src="${esc(p.img)}" alt=""><span class="zh">${esc(p.zh)}</span><small>${esc(p.py)}<br>${esc(p.vi)}</small></button>`).join('')}</div>`:''}
