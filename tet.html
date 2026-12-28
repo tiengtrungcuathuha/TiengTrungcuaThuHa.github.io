@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFE3E0">
+<title>Về quê ăn Tết · Hà ơi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&display=swap">
+<style>
+/* Màu lấy từ cảnh Tết quê: hồng đào làm nền, xanh lá dong cho nút, vàng quả quất làm điểm nhấn. */
+:root{color-scheme:light;--bg:#FFE3E0;--card:#FFFBF8;--soft:#FFEFEA;--line:#F3C9C2;--ink:#33231F;--muted:#77574F;--leaf:#2E6B3C;--leaf-d:#1D4A28;--kum:#FFC238;--red:#C4262C;
+ --fd:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;--fb:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;--fz:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--fs:'Noto Serif SC','Songti SC','PingFang SC',serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{font-family:var(--fd);line-height:1.15;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.zh{font-family:var(--fz)}
+#app{max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top h1{font-size:1.45rem;flex:1}
+.ib{width:46px;height:46px;border-radius:14px;border:0;background:var(--card);display:grid;place-items:center;flex:none;color:var(--ink);text-decoration:none;font-size:1.3rem}
+.btn{display:block;width:100%;border:0;border-radius:16px;min-height:52px;padding:12px 16px;font-weight:700;background:var(--leaf);color:#fff;text-align:center;text-decoration:none;box-shadow:0 4px 0 var(--leaf-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--leaf-d)}
+.btn.alt{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+/* Sân nhà ông bà */
+.yard{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.12;margin-bottom:12px;background:#9FB7D8;display:block;width:100%;border:0;padding:0;text-align:left}
+.yard .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.yard .s{position:absolute;filter:drop-shadow(0 6px 4px #0003)}.yard.night .s{filter:brightness(.88) drop-shadow(0 6px 5px #0006)}
+.yard .lab{position:absolute;left:12px;top:12px;background:#FFFBF8F2;border-radius:16px;padding:7px 14px;line-height:1.25}.yard .lab b{font:800 1.12rem/1.2 var(--fd);display:block}.yard .lab small{color:var(--muted);font-size:.82rem}
+.yard .clk{position:absolute;right:12px;top:12px;background:var(--red);color:#fff;border-radius:16px;padding:7px 14px;text-align:center;font:800 1.2rem/1.2 var(--fd);font-variant-numeric:tabular-nums}.yard .clk small{display:block;font:500 .74rem var(--fb)}
+.leaf{position:absolute;width:26px;height:16px;border-radius:0 80% 0 80%;background:#D98A2B;box-shadow:inset -4px -3px 0 #B5661B}
+.fu{position:absolute;transform:rotate(45deg);background:var(--red);border:2px solid var(--kum);overflow:hidden;display:block}.fu img{width:142%;margin:-21%;transform:rotate(-45deg);display:block}
+.say{background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.card{background:var(--card);border-radius:22px;padding:14px;margin-bottom:12px}
+.card h2{font-size:1.25rem}.card p{color:var(--muted);font-size:.94rem;margin:4px 0 12px}
+.act{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin-bottom:8px}.act img{width:84px;height:84px;object-fit:contain}.act p{margin-bottom:0}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.days span{background:var(--soft);border-radius:14px;padding:6px 2px;text-align:center;font-weight:700;font-size:.8rem;line-height:1.2}.days img{display:block;width:34px;height:34px;object-fit:contain;margin:0 auto 3px;filter:grayscale(1);opacity:.4}.days .ok img{filter:none;opacity:1}.days .now{background:var(--kum)}.days .ok::after{content:'✓';color:var(--leaf);margin-left:3px}
+.bar{height:12px;border-radius:7px;background:var(--soft);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--kum);border-radius:7px;transition:width .5s}
+.tiers{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.m{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;min-height:50px}.m span{flex:1}.m small{display:block;color:var(--muted);font-size:.82rem}.m b{color:#8A5200;white-space:nowrap}.m.ok b{color:var(--leaf)}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.w{background:var(--soft);border:0;border-radius:16px;padding:10px;text-align:center;min-height:92px}.w .h{font:700 1.5rem var(--fz)}.w .p{color:var(--red);font-size:.94rem;font-weight:500}.w .v{font-size:.88rem;color:var(--muted)}
+/* Màn làm việc: cảnh ở trên, lời kể và nút ở dưới */
+.ov{position:fixed;inset:0;z-index:40;background:#F6CFC9}
+.ov>.in{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--card)}
+.st{position:relative;flex:1;overflow:hidden;min-height:150px;background:#9FB7D8}.st>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.st .s{position:absolute;filter:drop-shadow(0 6px 4px #0003);transition:left .7s,top .7s,bottom .7s,width .7s,opacity .5s,transform .7s}
+.st .x{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5}
+.st .cnt{position:absolute;right:12px;top:calc(16px + env(safe-area-inset-top,0px));z-index:5;background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700}
+.pn{position:relative;border-radius:26px 26px 0 0;margin-top:-22px;background:var(--card);padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));min-height:252px;display:flex;flex-direction:column;justify-content:center;gap:12px;max-height:66%;overflow:auto}
+.pn .who{font:800 1.05rem var(--fd);color:var(--red)}.pn .t{font-size:1.04rem}.pn .btn{flex:none}
+.q{text-align:center}.q .h{font:700 2.5rem/1.2 var(--fz)}.q .p{color:var(--red);font-weight:700}.q .vi{font:800 1.4rem/1.3 var(--fd)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.opt{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--soft);padding:8px 5px;font-weight:700;line-height:1.25}.opt.zh{font-size:1.3rem}.opt img{width:100%;height:74px;object-fit:contain;display:block}
+.opt.right{background:#CDEBC9;border-color:var(--leaf)}.opt.wrong{opacity:.4}
+.msg{min-height:1.5em;text-align:center;color:var(--muted);font-size:.92rem}
+.pop{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.swim{animation:swim 6s linear infinite}@keyframes swim{0%{transform:translateX(90px)}48%{transform:translateX(-90px)}50%{transform:translateX(-90px) scaleX(-1)}98%{transform:translateX(90px) scaleX(-1)}100%{transform:translateX(90px)}}
+.fly{animation:fly 2.6s ease-in forwards}@keyframes fly{30%{transform:translateY(-30px) rotate(20deg)}100%{transform:translate(40px,-125vh) rotate(50deg)}}
+.dust{position:absolute;border:0;padding:0;border-radius:50%;background:radial-gradient(closest-side,#8D8378E6,#A79C8FB0 55%,#A79C8F00);transition:opacity .25s,transform .25s;touch-action:none}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#FFB62ECC,#FF7A1E66 50%,#FF7A1E00);mix-blend-mode:screen;animation:flick .5s ease-in-out infinite alternate;transition:width .6s,height .6s,left .6s,top .6s;pointer-events:none}@keyframes flick{to{opacity:.72}}
+.smoke{position:absolute;width:26px;height:26px;border-radius:50%;background:#fffc;filter:blur(7px);animation:smoke 3s ease-out infinite;pointer-events:none}@keyframes smoke{0%{transform:none;opacity:0}20%{opacity:.8}100%{transform:translate(14px,-150px) scale(3);opacity:0}}
+.log{position:absolute;width:62px;height:17px;border-radius:9px;background:linear-gradient(#B9783F,#8A5226);border:2px solid #4A2A14;transition:all .7s ease-in}
+.st .paper{position:absolute;left:50%;top:50%;width:min(74%,52vh);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;border-radius:14px;box-shadow:0 10px 24px #0005}
+.photo{width:100%;border-radius:14px;display:block}
+.flash{position:absolute;inset:0;background:#fff;z-index:9;animation:flash .9s ease-out forwards;pointer-events:none}@keyframes flash{to{opacity:0}}
+/* Pháo hoa ngoài sân */
+#fire .st{background:#050A35}#fire .st>.bg{object-position:50% 100%}#fire canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fire .fam{position:absolute;left:50%;bottom:3%;width:78%;transform:translateX(-50%)}
+#fire .pn{position:absolute;left:0;right:0;bottom:0;margin:0;min-height:0;animation:up .6s ease-out}@keyframes up{from{transform:translateY(100%)}}
+.n321{position:absolute;inset:0;display:grid;place-items:center;font:800 9rem var(--fd);color:#fff;text-shadow:0 0 40px var(--kum);pointer-events:none}.n321 span{animation:pop .5s ease-out}
+.conf{position:fixed;width:11px;height:11px;border-radius:70% 0 70% 60%;z-index:80;pointer-events:none;animation:conf 1.5s ease-out forwards}@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--leaf-d);color:#fff;font-weight:700;border-radius:16px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;z-index:90;max-width:88vw;width:max-content;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+/* Hướng dẫn 2 ngày đầu */
+#coach{position:fixed;inset:0;z-index:60}#coach .hole{position:fixed;border-radius:20px;box-shadow:0 0 0 9999px #33150FC9;border:3px solid var(--kum)}#coach .hand{position:fixed;font-size:2.6rem;animation:bob 1s ease-in-out infinite;pointer-events:none}
+#coach .tip{position:fixed;left:16px;right:16px;max-width:448px;margin:auto;background:#fff;border-radius:18px;padding:14px;text-align:center}#coach .tip button{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ===== Sự kiện Về quê ăn Tết: 30/1/2027 (23 tháng Chạp) tới 8/2/2027 (mùng 3) =====
+   Lưu ở ha.extras.v1 > ev['tet-2027'] {stars, done, a}. a.d = {số ngày: 1} việc đã làm, a.cu = ngày đã làm bù,
+   a.show = lượt pháo hoa đã xem, a.lx = bao lì xì đã rút, a.phuc = chữ Hà viết (ảnh nhỏ).
+   tt5p.v1 (tiến độ học) CHỈ ĐỌC, trang này không bao giờ ghi vào. */
+const ID='tet-2027',XKEY='ha.extras.v1',START='2027-01-30',EVE='2027-02-05',DAY='2027-02-06',END='2027-02-08';
+const MID=()=>new Date(2027,1,6);
+const $=(s,r=document)=>r.querySelector(s),im=n=>`img/tet/${n}.webp`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Ngày thứ mấy của sự kiện: 1..10 */
+const dayNo=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2027,0,30))/864e5)+1};
+
+/* ---------- Dữ liệu ---------- */
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const study=()=>rd('tt5p.v1')||{};
+const studied=()=>{const s=study(),t=today();return s.lastDay===t||(s.todayDay===t&&s.todayXp>0)};
+function st(){const e=((rd(XKEY)||{}).ev||{})[ID]||{};return {stars:e.stars||0,done:e.done||{},a:Object.assign({d:{}},e.a)}}
+/* Luôn đọc bản mới nhất rồi mới sửa, để không đè lên phần khác của app */
+function edit(f){try{const X=rd(XKEY)||{};X.ev=X.ev||{};const e=X.ev[ID]=Object.assign({stars:0,done:{},award:null},X.ev[ID]);e.a=e.a||{};e.a.d=e.a.d||{};f(e);localStorage.setItem(XKEY,JSON.stringify(X))}catch(e){}}
+const live=()=>{const t=today();return t>=START&&t<=END};
+const mul=()=>today()===DAY?2:1;
+function hit(id,pts,text){if(!live()||st().done[id])return;const p=pts*mul();edit(e=>{e.done[id]=1;e.stars+=p});toast(`+${p} sao: ${text}`)}
+const heroName=()=>((rd(XKEY)||{}).name||'Thu Hà').trim().split(/\s+/).pop();
+
+/* Mỗi ngày: âm lịch, tên việc, hình, lời rủ, hai từ mới */
+const DAYS=[
+ {l:'23 tháng Chạp',t:'Về tới nhà, tiễn ông Táo',i:'ca-chep',d:'Ông bà đứng đợi ngoài sân rồi. Cúng ông Công ông Táo xong, mình ra ao thả cá chép nhé.',w:[['回家','huí jiā','về nhà'],['鱼','yú','con cá']]},
+ {l:'24 tháng Chạp',t:'Dọn nhà đón Tết',i:'co-be-don-nha',d:'Bà lau bàn thờ, Hà với Mie phủi bụi rồi quét sân. Nhà sạch thì Tết mới vào!',w:[['打扫','dǎsǎo','quét dọn'],['干净','gānjìng','sạch sẽ']]},
+ {l:'25 tháng Chạp',t:'Đi chợ hoa',i:'dao',d:'Đi chợ hoa với bà, chọn một cành đào thật ưng và một chậu quất sai quả.',w:[['花','huā','hoa'],['桃花','táohuā','hoa đào']]},
+ {l:'26 tháng Chạp',t:'Đi chợ quê sắm Tết',i:'lan',d:'Bà đọc tên món bằng tiếng Trung, Hà nhặt đúng món bỏ vào làn. Bà giỏi chưa!',w:[['市场','shìchǎng','chợ'],['水果','shuǐguǒ','trái cây']]},
+ {l:'27 tháng Chạp',t:'Gói bánh chưng',i:'banh-chung',d:'Lá dong rửa rồi, gạo đỗ ngâm rồi. Chỉ còn đợi Hà vào gói!',w:[['粽子','zòngzi','bánh gói lá (bánh chưng)'],['包','bāo','gói']]},
+ {l:'28 tháng Chạp',t:'Trông nồi bánh đêm',i:'nen-bep-lua',d:'Đêm nay ngồi quanh bếp lửa sân sau. Cứ mỗi câu đúng, Hà thêm cho bếp một thanh củi.',w:[['火','huǒ','lửa'],['等','děng','đợi']]},
+ {l:'29 Tết · Giao thừa',t:'Bày mâm cúng giao thừa',i:'ngu-qua',d:'Bày mâm ngũ quả, mâm cỗ rồi thắp hương. Đúng 0 giờ cả nhà ra sân xem pháo hoa.',w:[['除夕','chúxī','đêm giao thừa'],['全家','quánjiā','cả nhà']]},
+ {l:'Mùng 1 Tết',t:'Xông đất, chúc Tết ông bà',i:'li-xi',d:'Năm Mùi, mời bé dê Mie xông đất! Hà mặc áo dài vào chúc Tết ông bà nào.',w:[['拜年','bàinián','chúc Tết'],['红包','hóngbāo','bao lì xì']]},
+ {l:'Mùng 2 Tết',t:'Khai bút đầu xuân',i:'co-be-chuc-tet',d:'Ông trải giấy đỏ sẵn rồi. Hà viết một chữ thật đẹp để treo trước nhà cả năm.',w:[['写','xiě','viết'],['福','fú','phúc lành']]},
+ {l:'Mùng 3 Tết',t:'Hoá vàng, chụp ảnh cả nhà',i:'anh-ca-nha',d:'Hoá vàng xong, cả nhà ngồi lại chụp một tấm ảnh. Bà còn gói bánh cho Hà mang đi nữa.',w:[['团圆','tuányuán','sum họp'],['照片','zhàopiàn','tấm ảnh']]},
+];
+/* Nghĩa quen trong bài đầu, chỉ dùng làm đáp án nhiễu những ngày Hà mới có ít từ */
+const FILL=[['谢谢','','cảm ơn'],['水','','nước'],['老师','','giáo viên'],['今天','','hôm nay']];
+const WISH=[['Ông chúc Hà','Năm mới mạnh khoẻ, đi đâu cũng gặp người tốt.'],['Bà chúc Hà','Ăn ngon ngủ yên, lúc nào cũng cười tươi như hôm nay.'],['Ông chúc Hà','Học một biết mười, nói tiếng Trung khách nào cũng khen.'],['Bà chúc Hà','Công việc thuận lợi, bận mấy cũng nhớ ăn cơm đúng bữa.'],['Ông bà chúc Hà','Cả năm bình an. Mệt thì cứ về đây, nhà lúc nào cũng có cơm.']];
+
+/* ---------- Âm thanh ---------- */
+function say(t,lang='zh-CN'){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.85;const v=s.getVoices().find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase());if(v)u.voice=v;s.speak(u)}catch(e){}}
+let AC=null;
+function audio(){if((study().settings||{}).sound===false)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function boom(){const c=audio();if(!c)return;try{const n=c.sampleRate*.5,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+ const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.22;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}catch(e){}}
+function ding(){const c=audio();if(!c)return;try{[660,880].forEach((f,k)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+k*.09;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+
+/* ---------- Tiện ích hiển thị ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2400)}
+/* Cánh đào rơi */
+function petals(){if(calm)return;const c=['#FF9DB5','#FFC1CF','#F77F9E','#FFC238'];for(let n=0;n<30;n++){const d=document.createElement('i');d.className='conf';d.style.cssText=`left:50%;top:40%;background:${c[n%4]};--dx:${(Math.random()-.5)*380}px;--dy:${(Math.random()-.45)*460}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),1550)}}
+let OV=null;
+function overlay(id,html){shut();OV=document.createElement('div');OV.className='ov';OV.id=id;OV.setAttribute('role','dialog');OV.setAttribute('aria-modal','true');OV.innerHTML=html;document.body.appendChild(OV);document.body.style.overflow='hidden';return OV}
+function shut(){FW.stop();if(OV){OV.remove();OV=null;document.body.style.overflow=''}}
+function home(){shut();render()}
+
+/* ---------- Màn chính: sân nhà thay đổi theo việc đã làm ---------- */
+const CHAT=['Mie: Mùi bánh chưng ở đâu thơm thế nhỉ!','Bà: Cháu ăn thêm miếng nữa đi, gầy quá.','Ông: Hà về là nhà vui hẳn.','Mie: Sân nhà ông bà rộng, chạy thích ghê!','Bà: Học ít một thôi, mà ngày nào cũng học là giỏi.','Ông: Cái cây kia trồng lâu lắm rồi đấy.'];
+let chat=0;
+const sp=(n,css,c='')=>`<img class="s ${c}" src="${im(n)}" alt="" style="${css}">`;
+function yardHTML(){const s=st(),D=s.a.d,n=Math.min(10,Math.max(1,dayNo())),h=new Date().getHours(),night=h>=18||h<5,t=today();
+ const me=D[8]||t>=DAY?'co-be-chuc-tet':n===2&&!D[2]?'co-be-don-nha':D[3]&&n===3?'co-be-sam-hoa':'co-be';let o='';
+ if(!D[2])o+=[[12,20],[30,8],[46,24],[60,5],[76,18],[88,9],[22,33],[68,31]].map((p,k)=>`<i class="leaf" style="left:${p[0]}%;bottom:${p[1]}%;transform:rotate(${k*47}deg)"></i>`).join('');
+ if(D[9]&&s.a.phuc)o+=`<span class="fu" style="left:5%;top:48%;width:11%"><img src="${s.a.phuc}" alt="Chữ phúc Hà viết"></span>`;
+ if(D[3])o+=sp('dao','left:-3%;bottom:30%;width:25%')+sp('quat','right:-3%;bottom:30%;width:24%');
+ o+=sp('ong-ba','left:15%;bottom:9%;width:37%')+sp(me,'right:9%;bottom:6%;width:40%');
+ if(D[4])o+=sp('lan','left:2%;bottom:3%;width:19%');
+ if(D[5])o+=sp('banh-chung','left:40%;bottom:2%;width:14%')+(D[6]?sp('banh-chung','left:49%;bottom:1%;width:14%')+sp('banh-chung','left:44.5%;bottom:7%;width:14%'):'');
+ return `<button class="yard${night?' night':''}" data-do="chat" aria-label="Sân nhà ông bà, bấm để nghe mọi người nói chuyện"><img class="bg" src="${im(night?'nen-giao-thua':'nen-san-nha')}" alt="">${o}<span class="lab"><b>Ngày thứ ${n}</b><small>${DAYS[n-1].l}</small></span>${t===EVE?'<span class="clk"><small>Còn tới giao thừa</small><span id="clk">--:--:--</span></span>':''}</button>`}
+/* Việc đang chờ: việc hôm nay trước, xong rồi mới tới một việc bỏ lỡ (mỗi ngày bù tối đa một việc) */
+function job(){const s=st(),n=dayNo();if(!s.a.d[n])return {n};if(s.a.cu===today())return null;for(let k=1;k<n;k++)if(!s.a.d[k])return {n:k,cu:1};return null}
+function jobHTML(){const j=job();if(!j){const n=dayNo();return `<div class="card"><h2>Việc hôm nay xong rồi!</h2><p style="margin-bottom:0">${n<10?`Mai là ${DAYS[n].l.toLowerCase()}: ${DAYS[n].t.toLowerCase()}. Hà nhớ về nhé!`:'Cái Tết này có Hà về, ông bà vui lắm.'}</p></div>`}
+ const d=DAYS[j.n-1],ok=studied();return `<div class="card"><div class="act"><img src="${im(d.i)}" alt=""><div>${j.cu?'<small>Việc hôm trước Hà bận, giờ làm bù nhé</small>':''}<h2>${d.t}</h2><p>${d.d}</p></div></div>${ok?`<button class="btn" data-job="${j.n}">Vào làm cùng ông bà</button>`:'<a class="btn" href="index.html" id="goStudy">Học 5 phút trước đã nhé</a><p style="margin:8px 0 0;text-align:center">Học xong một lượt là vào việc được ngay.</p>'}</div>`}
+const wordHTML=w=>`<button class="w" data-say="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}"><div class="h">${esc(w[0])}</div><div class="p">${esc(w[1])}</div><div class="v">${esc(w[2])}</div></button>`;
+function starsHTML(){const s=st(),t=today(),n=dayNo(),x=mul(),M=[['Làm việc nhà hôm nay','',30,s.a.d[n]],['Học nhanh 5 phút','Mie tự đánh dấu',20,s.done['quick@'+t]],['Đúng 10 câu liên tiếp','Học ở đâu trong app cũng được',10,s.done['combo@'+t]]];
+ return `<div class="card"><h2>Gom sao ngày Tết</h2><div class="bar"><i style="width:${Math.min(100,s.stars/4)}%"></i></div><div class="tiers"><b>${s.stars} sao</b><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${x>1?'<p style="color:var(--red);font-weight:700">Mùng 1 sao nhân đôi!</p>':''}${M.map(m=>`<div class="m${m[3]?' ok':''}"><span>${m[0]}${m[1]?`<small>${m[1]}</small>`:''}</span><b>${m[3]?'✓ ':''}+${m[2]*x}</b></div>`).join('')}</div>`}
+const daysHTML=()=>{const D=st().a.d,n=dayNo();return `<div class="card"><h2>Chuyện Tết nhà mình</h2><div class="days">${DAYS.map((d,k)=>`<span class="${D[k+1]?'ok':''}${k+1===n?' now':''}"><img src="${im(d.i)}" alt="">${k<7?(23+k)+' Chạp':'Mùng '+(k-6)}</span>`).join('')}</div></div>`};
+const keepHTML=()=>{const s=st();return (today()>=DAY?`<div class="card"><div class="act"><img src="${im('xem-phao-hoa')}" alt=""><div><h2>Pháo hoa giao thừa</h2><p>Cả nhà mình đứng ngoài sân ngắm.</p></div></div><button class="btn alt" data-do="again">Xem lại pháo hoa</button></div>`:'')+(s.a.lx!=null?`<div class="card"><div class="act"><img src="${im('li-xi')}" alt=""><div><h2>${WISH[s.a.lx][0]}</h2><p>${WISH[s.a.lx][1]}</p></div></div></div>`:'')+(s.a.d[10]?`<div class="card"><div class="act"><img src="${im('anh-ca-nha')}" alt=""><div><h2>Ảnh Tết cả nhà</h2><p>Lưu về máy, khi nào nhớ nhà thì mở ra xem.</p></div></div><button class="btn alt" data-do="photo">Mở ảnh</button></div>`:'')};
+let shown='';
+function render(){const t=today();shown=t;const top='<div class="top"><a class="ib" href="index.html" aria-label="Về màn hình chính">‹</a><h1>Về quê ăn Tết</h1></div>',back='<a class="btn alt" href="index.html">Về học tiếp với Mie</a>';
+ if(!live()){$('#app').innerHTML=top+(t<START?`<div class="card"><h2>Bà vừa gọi điện!</h2><p>Bà hỏi bao giờ Hà về. Ngày 30/1 mình bắt xe về quê nhé.</p></div>`:yardAfter()+keepHTML())+back;return}
+ const s=st(),W=DAYS.filter((_,k)=>s.a.d[k+1]).flatMap(d=>d.w);
+ const hi=t===DAY?`<b>Ông bà:</b> Chúc mừng năm mới, ${esc(heroName())} của ông bà!`:t===EVE?'<b>Bà:</b> Đêm nay giao thừa rồi. Đúng 0 giờ mở app ra sân xem pháo hoa. Buồn ngủ thì cứ ngủ, sáng mai xem cũng được cháu ạ!':dayNo()===1&&!s.a.d[1]?'<b>Bà:</b> Hà về đấy à? Vào đây cháu, đi đường có mệt không?':'<b>Bà:</b> '+['Có cháu về phụ, bà nhàn hẳn.','Tết năm nay đông đủ, thích quá.','Mie ngoan, cũng biết giúp việc đấy.'][dayNo()%3];
+ $('#app').innerHTML=top+yardHTML()+`<div class="say" id="chat" aria-live="polite">${hi}</div>`+jobHTML()+keepHTML()+daysHTML()+starsHTML()+(W.length?`<div class="card"><h2>Từ Hà nhặt được ở quê</h2><p style="margin-bottom:0">Bấm vào chữ để nghe.</p><div class="words">${W.map(wordHTML).join('')}</div></div>`:'')+back;
+ tick();setTimeout(coachCheck,500)}
+const yardAfter=()=>`<div class="card"><h2>Hết Tết rồi, nhớ nhà ghê</h2><p style="margin-bottom:0">Bà dặn Hà giữ sức khoẻ, rảnh lại về. Sự kiện khép lại, hẹn Hà dịp sau.</p></div>`;
+/* 1 = lượt giao thừa (trước 5 giờ sáng mùng 1), 2 = lượt ban ngày mùng 1 */
+const showNo=()=>new Date().getHours()<5?1:2;
+function tick(){if(!OV&&((today()===EVE&&MID()-new Date()<=10500)||(today()===DAY&&(st().a.show||0)<showNo()))){newYear();return}
+ if(today()!==shown&&!OV){render();return}const c=$('#clk');if(!c)return;const s=Math.max(0,Math.floor((MID()-new Date())/1000)),p=n=>String(n).padStart(2,'0');c.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}
+setInterval(tick,1000);
+
+/* ---------- Hướng dẫn: 2 ngày đầu, mỗi bước chỉ hiện 1 lần một ngày ---------- */
+function coachCheck(){if(OV||$('#coach')||dayNo()>2)return;const s=st(),seen=s.a.coach||{},t=today();
+ const step=!studied()?['study','#goStudy','Hà bấm vào đây học một lượt trước nhé, ông bà đợi được mà!']:job()?['job','[data-job]','Học xong rồi! Bấm vào đây để vào việc cùng ông bà với Mie.']:null;if(!step||seen[step[0]+t])return;
+ const el=$(step[1]);if(!el)return;el.scrollIntoView({block:'center'});edit(e=>{e.a.coach=Object.assign({},e.a.coach,{[step[0]+t]:1})});
+ const r=el.getBoundingClientRect(),c=document.createElement('div');c.id='coach';c.setAttribute('role','dialog');
+ c.innerHTML=`<div class="hole" style="left:${r.left-7}px;top:${r.top-7}px;width:${r.width+14}px;height:${r.height+14}px"></div><span class="hand" style="left:${r.left+r.width*.7}px;top:${r.bottom-12}px">👆</span><div class="tip" style="${r.top>260?`bottom:${innerHeight-r.top+24}px`:`top:${r.bottom+60}px`}"><b>${step[2]}</b><br><button>Mình biết rồi</button></div>`;
+ document.body.appendChild(c);const off=()=>{c.remove();removeEventListener('scroll',off)};setTimeout(()=>addEventListener('scroll',off,{passive:true}),300);
+ c.onclick=e=>{const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(inside){off();el.click()}else if(e.target.closest('button'))off()}}
+
+/* ---------- Pháo hoa: hạt sáng bay ra xếp thành chữ ---------- */
+const FW=(()=>{let cv,x,W=0,H=0,D=1,raf=0,P=[],R=[],amb=0,last=0;const COL=['#FFD54A','#FF7FB0','#6FE3FF','#B98CFF','#7CFF9B','#FFA54A'],SP={};
+ function sprite(c){if(SP[c])return SP[c];const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.28,c);r.addColorStop(.5,c+'66');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,32,32);return SP[c]=s}
+ function size(){if(!cv)return;const b=cv.getBoundingClientRect();D=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*D;cv.height=H*D}
+ /* Lấy các điểm nằm trong nét chữ */
+ function pts(txt,px,font){const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});const f=`${px}px ${font}`;g.font='700 '+f;const w=Math.ceil(g.measureText(txt).width)+8,h=Math.ceil(px*1.5);c.width=w;c.height=h;g.font='700 '+f;g.textBaseline='middle';g.textAlign='center';g.fillText(txt,w/2,h/2);
+  const d=g.getImageData(0,0,w,h).data,step=Math.max(2.3,px/30),o=[];for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step)if(d[(Math.floor(j)*w+Math.floor(i))*4+3]>120)o.push([i-w/2,j-h/2]);return {o,step}}
+ function burst(cx,cy,col,n=46,r=70){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=r*(.55+Math.random()*.6);P.push({x:cx,y:cy,cx,cy,tx:cx+Math.cos(a)*v,ty:cy+Math.sin(a)*v,c:sprite(col),s:5+Math.random()*4,t:0,g:.5,h:.15,f:.8})}}
+ function glyph(txt,cx,cy,px,o={}){const {o:pp,step}=pts(txt,px,o.font||"'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif");const col=o.col||COL[Math.floor(Math.random()*COL.length)],s=sprite(col),w=sprite('#FFF3C4');
+  pp.forEach(p=>P.push({x:cx,y:cy,cx,cy,tx:cx+p[0]+(Math.random()-.5)*step*.8,ty:cy+p[1]+(Math.random()-.5)*step*.8,c:Math.random()<.18?w:s,s:step*2.3,t:-Math.random()*.08,g:calm?.01:.5,h:o.hold||1.5,f:.9,tw:1}))}
+ function shoot(cx,cy,done){if(calm){done();return}const [gx,gy]=gate();R.push({x:gx+(Math.random()-.5)*14,y:gy,cx,cy,t:0,done})}
+ function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  if(amb&&!calm&&Math.random()<dt*amb)burst(W*(.1+Math.random()*.8),H*(.08+Math.random()*.42),COL[Math.floor(Math.random()*COL.length)],34,40+Math.random()*50);
+  R=R.filter(r=>{r.t+=dt/.75;const e=1-(1-Math.min(1,r.t))**2,px=r.x+(r.cx-r.x)*e,py=r.y+(r.cy-r.y)*e,s=sprite('#FFD54A');for(let k=0;k<7;k++){x.globalAlpha=1-k/7;x.drawImage(s,px-6+k*.3,py-6+k*7,12-k,12-k)}if(r.t>=1){r.done();return false}return true});
+  P=P.filter(p=>{p.t+=dt;if(p.t<0)return true;const e=1-(1-Math.min(1,p.t/p.g))**3,q=p.t-p.g-p.h;let a=1,dy=0;if(q>0){a=1-q/p.f;dy=q*q*46;if(a<=0)return false}if(p.tw&&!calm)a*=.72+.28*Math.sin(p.t*14+p.tx);x.globalAlpha=Math.max(0,a);x.drawImage(p.c,p.cx+(p.tx-p.cx)*e-p.s/2,p.cy+(p.ty-p.cy)*e-p.s/2+dy,p.s,p.s);return true});x.globalAlpha=1}
+ return {start(c){cv=c;x=cv.getContext('2d');P=[];R=[];amb=0;size();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf);raf=0;cv=null;P=[];R=[]},size,
+  get W(){return W},get H(){return H},glyph,burst,shoot,ambient(v){amb=v},COL}})();
+addEventListener('resize',()=>FW.size());
+
+/* ---------- Dàn cảnh cho việc mỗi ngày ----------
+   Mỗi việc là một hàm async đọc từ trên xuống như kịch bản. Hà bấm đóng giữa chừng thì các bước sau
+   không bao giờ chạy tiếp, vì step() chỉ trả lời khi màn hình đó còn mở. */
+const alive=o=>OV===o;
+const step=(o,ms)=>new Promise(r=>setTimeout(()=>{if(alive(o))r()},ms));
+const put=(o,html)=>{const t=document.createElement('template');t.innerHTML=html.trim();const el=t.content.firstChild;$('.st',o).appendChild(el);return el};
+const sprite=(o,n,css,c='')=>put(o,`<img class="s ${c}" src="${im(n)}" alt="" style="${css}">`);
+const scene=(o,bg,pos='50% 70%')=>{$('.st',o).querySelectorAll('.s,.dust,.leaf,.glow,.smoke,.log,.paper').forEach(e=>e.remove());const b=$('.bg',o);b.src=im(bg);b.style.objectPosition=pos};
+const count=(o,t)=>{const c=$('.cnt',o);c.hidden=!t;c.textContent=t};
+const panel=(o,h)=>{const p=$('.pn',o);p.innerHTML=h;p.scrollTop=0;return p};
+const tell=(o,who,t,btn='Tiếp nào')=>new Promise(r=>{panel(o,`<div>${who?`<div class="who">${who}</div>`:''}<div class="t">${t}</div></div><button class="btn">${btn}</button>`).querySelector('.btn').onclick=()=>r()});
+const learn=(o,ws)=>new Promise(r=>{say(ws[0][0]);panel(o,`<div class="who" style="text-align:center">Hai từ hôm nay, bấm để nghe</div><div class="words" style="margin:0">${ws.map(wordHTML).join('')}</div><button class="btn">Nhớ rồi</button>`).querySelector('.btn').onclick=()=>r()});
+/* Từ được hỏi: chỉ từ Hà đã gặp trong sự kiện. Từ mới hôm nay hỏi trước. */
+const known=n=>DAYS.filter((_,k)=>k+1!==n&&st().a.d[k+1]).flatMap(d=>d.w);
+const deck=(n,c)=>{const a=shuffle(DAYS[n-1].w.slice()),b=shuffle(known(n));const l=a.concat(b).slice(0,c);while(l.length<c)l.push(a[l.length%a.length]);return l};
+/* Một câu hỏi, trả lời khi Hà chọn đúng; chọn nhầm thì được chọn lại */
+const pick=(o,q,opts,good,hint='Gần đúng rồi, Hà thử lại nhé!')=>new Promise(r=>{const p=panel(o,`<div class="q">${q}</div><div class="opts">${opts.map(x=>`<button class="opt ${x.zh?'zh':''}" data-k="${esc(x.k)}" aria-label="${esc(x.a||x.k)}">${x.h}</button>`).join('')}</div><div class="msg" aria-live="polite"></div>`);
+ p.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{if(b.dataset.k!==good){b.classList.add('wrong');b.disabled=true;$('.msg',p).textContent=hint;return}p.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('right');ding();await step(o,650);r()})});
+const ask=(o,w,n)=>{const rev=Math.random()<.4,all=shuffle(known(n).concat(DAYS[n-1].w)).concat(FILL).filter(x=>x[0]!==w[0]&&!(w[0].includes(x[0])||x[0].includes(w[0]))),op=shuffle([w].concat(all.slice(0,2)));say(rev?'':w[0]);
+ return pick(o,rev?`<div>Chữ nào là</div><div class="vi">${esc(w[2])}</div>`:`<div class="h">${esc(w[0])}</div><div class="p">${esc(w[1])}</div>`,op.map(x=>({k:x[0],zh:rev,h:esc(rev?x[0]:x[2])})),w[0]).then(()=>{if(rev)say(w[0])})};
+async function asks(o,n,c,fx){const L=deck(n,c);for(let i=0;i<c;i++){count(o,`${i}/${c}`);await ask(o,L[i],n);count(o,`${i+1}/${c}`);await fx(i);await step(o,350)}}
+const PIC={dao:'hoa đào','ca-chep':'cá chép',quat:'cây quất','ngu-qua':'trái cây',lan:'cái làn',thit:'thịt',gao:'gạo nếp','la-dong':'lá dong','do-xanh':'đỗ xanh','li-xi':'bao lì xì','banh-chung':'bánh chưng'};
+const pics=(o,q,good,bad,hint)=>pick(o,q,shuffle([good,...bad]).map(k=>({k,a:PIC[k],h:`<img src="${im(k)}" alt="">`})),good,hint);
+
+const PLAY={
+ async 1(o){sprite(o,'ong-ba','left:6%;bottom:12%;width:46%');const me=sprite(o,'co-be','left:100%;bottom:9%;width:48%');await step(o,60);me.style.left='50%';
+  await tell(o,'Bà','Hà về rồi đấy à! Ông bà ngóng từ sáng. Cả Mie cũng về cùng cơ à, vào đây hai đứa!','Cháu chào ông bà ạ!');await learn(o,DAYS[0].w);
+  scene(o,'nen-ao-lang','50% 100%');const F=[12,40,66].map((x,k)=>sprite(o,'ca-chep',`left:${x}%;top:49%;width:22%;transform:rotate(${k*8-8}deg)`));
+  await tell(o,'Ông','Hôm nay 23 tháng Chạp, cúng ông Công ông Táo xong rồi. Giờ thả ba con cá chép xuống ao, để ông Táo cưỡi về trời.','Thả cá thôi!');
+  await asks(o,1,3,async i=>{F[i].style.top=70+i*5+'%';F[i].style.transform='none';await step(o,700);F[i].classList.add('swim');F[i].style.opacity=.92});
+  count(o,'');panel(o,'<div class="q"><div class="vi">Cá chép hoá rồng rồi kìa!</div></div>');await step(o,700);F.forEach((f,k)=>{f.classList.remove('swim');f.style.animationDelay=k*.35+'s';f.classList.add('fly')});petals();await step(o,2900);
+  await tell(o,'Bà','Ông Táo lên trời, thế nào cũng kể là nhà này có cháu ngoan về ăn Tết.','Vào nhà thôi bà ơi')},
+ async 2(o){scene(o,'nen-gian-tho','50% 40%');await tell(o,'Bà','Cả năm mới có một lần dọn thật kỹ. Hà phủi bụi bàn ghế với bà nhé.','Để cháu!');await learn(o,DAYS[1].w);
+  const P=[[34,30,24],[60,24,22],[74,34,22],[44,46,26],[66,52,24],[4,60,26],[42,68,28]];
+  await new Promise(r=>{let left=P.length;panel(o,'<div class="q"><div class="vi">Lấy ngón tay xoa cho hết bụi</div></div><div class="msg"></div>');
+   P.forEach(p=>{const d=put(o,`<button class="dust" aria-label="Phủi bụi" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;aspect-ratio:1.5"></button>`);let hp=3;const rub=()=>{if(hp<=0)return;hp--;d.style.opacity=hp/3+.1;d.style.transform=`scale(${.7+hp*.1})`;if(!hp){d.remove();ding();if(!--left)r()}};d._rub=rub;d.onclick=()=>{hp=1;rub()}});
+   let last=0;$('.st',o).onpointermove=e=>{if(!e.buttons||e.timeStamp-last<70)return;last=e.timeStamp;const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el._rub)el._rub()}});
+  $('.st',o).onpointermove=null;await step(o,300);await tell(o,'Bà','Sáng bóng lên rồi! Còn cái sân đầy lá kia, hai đứa quét nốt nhé.','Ra sân nào');
+  scene(o,'nen-san-nha','50% 100%');sprite(o,'co-be-don-nha','right:4%;bottom:10%;width:56%');const L=[...Array(15)].map((_,k)=>put(o,`<i class="leaf s" style="left:${4+(k*37)%84}%;bottom:${8+(k*13)%24}%;transform:rotate(${k*53}deg)"></i>`));
+  await asks(o,2,3,async i=>{L.slice(i*5,i*5+5).forEach(l=>{l.style.left='-20%';l.style.transform='rotate(500deg)'});await step(o,500);L.slice(i*5,i*5+5).forEach(l=>l.remove())});
+  count(o,'');petals();await tell(o,'Mie','干净! Sân sạch tới mức Mie soi gương được luôn!','Nghỉ tay thôi')},
+ async 3(o){scene(o,'nen-cho-tet','50% 70%');const me=sprite(o,'co-be','left:4%;bottom:7%;width:44%');await tell(o,'Bà','Chợ hoa phiên cuối năm đông vui nhất đấy. Đi theo bà kẻo lạc nhé.','Cháu theo sau bà');await learn(o,DAYS[2].w);
+  say('桃花');await pics(o,'<div>Bà bảo mua</div><div class="h">桃花</div><div class="p">táohuā</div>','dao',['ca-chep','li-xi']);sprite(o,'dao','left:62%;bottom:12%;width:26%','pop');
+  await new Promise(r=>{const A=[['Cành nhiều nụ','Khéo chọn! Cành nhiều nụ thì đúng mùng 1 nở rộ.'],['Cành nở sẵn','Đẹp ngay từ hôm nay, cả nhà được ngắm sớm.'],['Cành dáng xoè','Dáng xoè đặt giữa nhà là sang nhất đấy!']];const p=panel(o,`<div class="q"><div class="vi">Hà ưng cành nào nhất?</div></div><div class="opts">${A.map((a,k)=>`<button class="opt" data-k="${k}">${a[0]}</button>`).join('')}</div>`);p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>tell(o,'Bà',A[b.dataset.k][1],'Lấy cành này ạ').then(r))});
+  await asks(o,3,2,async i=>{if(i===0)sprite(o,'quat','left:80%;bottom:5%;width:22%;margin-left:-6%','pop')});count(o,'');
+  scene(o,'nen-cho-tet','50% 70%');sprite(o,'co-be-sam-hoa','left:50%;bottom:7%;width:70%;margin-left:-35%','pop');petals();await tell(o,'Bà','Đào đây, quất đây, thế là Tết về tới cổng rồi. Mie cõng quất khéo chưa kìa!','Mang về trồng trước hiên')},
+ async 4(o){scene(o,'nen-cho-tet','50% 70%');const bag=sprite(o,'lan','left:50%;bottom:8%;width:46%;margin-left:-23%');await tell(o,'Bà','Hôm nay bà thử tài cháu: bà đọc tiếng Trung, cháu nhặt đúng món bỏ vào làn cho bà.','Bà đọc đi ạ!');await learn(o,DAYS[3].w);
+  const R=[['水果','shuǐguǒ','ngu-qua',['thit','gao']],['鱼','yú','ca-chep',['do-xanh','la-dong']],['桃花','táohuā','dao',['ngu-qua','ca-chep']],['水果','','ngu-qua',['ca-chep','dao']]];
+  for(let i=0;i<R.length;i++){const [z,p,g,b]=R[i];count(o,`${i}/4`);say(z);await pics(o,p?`<div>Bà cần</div><div class="h">${z}</div><div class="p">${p}</div>`:`<div class="vi">Lần này chỉ nghe thôi nhé</div><button class="ib" data-say="${z}" style="margin:6px auto 0;width:auto;padding:0 18px;background:var(--soft)" aria-label="Nghe lại">🔊 Nghe lại</button>`,g,b,'Món này để lần sau, Hà tìm lại món bà vừa đọc nhé!');
+   const f=sprite(o,g,'left:38%;top:12%;width:24%','');await step(o,60);f.style.top='62%';f.style.transform='scale(.4)';f.style.opacity=0;await step(o,600);f.remove();bag.classList.remove('pop');void bag.offsetWidth;bag.classList.add('pop');count(o,`${i+1}/4`)}
+  await step(o,400);await ask(o,DAYS[3].w[0],4);count(o,'');petals();await tell(o,'Bà','Đầy làn rồi! Cháu bà nghe tiếng Trung giỏi thế, bà đọc cái là nhặt trúng ngay.','Xách làn về thôi')},
+ async 5(o){scene(o,'nen-san-nha','50% 100%');sprite(o,'ong-ba','left:3%;bottom:12%;width:38%');await tell(o,'Bà','Gói bánh phải đúng thứ tự: lá dong trải dưới, rồi gạo, đỗ, thịt, phủ thêm gạo đỗ, cuối cùng buộc lạt.','Cháu nhớ rồi ạ');await learn(o,DAYS[4].w);
+  const lat='<svg viewBox="0 0 80 60" width="100%" height="74" aria-hidden="true"><g fill="none" stroke="#5B3A17" stroke-width="7" stroke-linecap="round"><path d="M8 14q30 18 64 4M8 28q32 16 64 4M8 42q30 16 64 4"/></g><g fill="none" stroke="#EBCB84" stroke-width="4" stroke-linecap="round"><path d="M8 14q30 18 64 4M8 28q32 16 64 4M8 42q30 16 64 4"/></g></svg>';
+  const O=[['la-dong','Trải lá dong'],['gao','Đổ gạo nếp'],['do-xanh','Rải đỗ xanh'],['thit','Xếp thịt'],['lat','Buộc lạt']],pos=[[44,8,42],[46,17,28],[68,17,28],[57,9,30]],T=shuffle(O.slice());
+  await new Promise(r=>{let i=0;const p=panel(o,`<div class="q"><div class="vi">Bước đầu tiên là gì nhỉ?</div></div><div class="opts" style="grid-template-columns:repeat(5,1fr)">${T.map(x=>`<button class="opt" data-k="${x[0]}" aria-label="${x[1]}">${x[0]==='lat'?lat:`<img src="${im(x[0])}" alt="">`}</button>`).join('')}</div><div class="msg" aria-live="polite"></div>`);
+   p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k!==O[i][0]){$('.msg',p).textContent='Khoan đã, món này chưa tới lượt!';return}b.disabled=true;b.classList.add('right');ding();if(pos[i])sprite(o,O[i][0],`left:${pos[i][0]}%;bottom:${pos[i][1]}%;width:${pos[i][2]}%`,'pop');$('.vi',p).textContent=O[i][1]+' ✓';$('.msg',p).textContent=['Rồi gì nữa?','Tiếp theo?','Rồi tới nhân bánh!','Còn bước cuối thôi!',''][i];if(++i===5)step(o,700).then(r)})});
+  scene(o,'nen-san-nha','50% 100%');sprite(o,'co-be-goi-banh','left:50%;bottom:7%;width:74%;margin-left:-37%','pop');await asks(o,5,3,async i=>{sprite(o,'banh-chung',`left:${8+i*29}%;top:${12+i%2*4}%;width:24%`,'pop')});
+  count(o,'');petals();await tell(o,'Ông','Vuông thành sắc cạnh, khéo lắm! Chiếc này để dành cho Hà mang đi.','Cháu cảm ơn ông')},
+ async 6(o){scene(o,'nen-bep-lua','40% 70%');const g=put(o,'<i class="glow" style="left:18%;top:53%;width:36%;aspect-ratio:1"></i>');[34,40,46].forEach((x,k)=>put(o,`<i class="smoke" style="left:${x}%;top:42%;animation-delay:${k}s"></i>`));
+  await tell(o,'Ông','Bánh phải luộc xuyên đêm mới rền. Hà ngồi đây với ông, trông cho lửa đừng tắt.','Cháu trông cùng ông');await learn(o,DAYS[5].w);
+  await asks(o,6,5,async i=>{const l=put(o,'<i class="log" style="left:4%;top:56%"></i>');await step(o,60);Object.assign(l.style,{left:30+i*2+'%',top:'67%',transform:`rotate(${i*24-48}deg)`});await step(o,650);l.remove();const w=38+i*7;Object.assign(g.style,{width:w+'%',left:36-w/2+'%',top:66-w*.36+'%'})});
+  count(o,'');panel(o,'<div class="q"><div class="vi">Bánh chín rồi, ông vớt bánh đây!</div></div>');for(let k=0;k<3;k++){const b=sprite(o,'banh-chung','left:28%;top:48%;width:16%;opacity:0');await step(o,60);Object.assign(b.style,{opacity:1,top:'14%',left:12+k*27+'%',width:'25%'});await step(o,650)}
+  petals();await tell(o,'Ông','Thơm chưa! Chiếc bé này bóc luôn, bà với Hà với Mie ăn cho nóng.','Cháu mời ông ạ')},
+ async 7(o){scene(o,'nen-gian-tho','50% 40%');await tell(o,'Bà','Chiều cuối năm rồi. Hà giúp bà bày mâm cúng, nhà mình đón tổ tiên về ăn Tết.','Vâng ạ');await learn(o,DAYS[6].w);
+  const A=[['ngu-qua','left:46%;top:29%;width:26%'],['mam-cung','left:41%;top:55%;width:36%'],['dao','left:4%;top:44%;width:30%']];await asks(o,7,3,async i=>{sprite(o,A[i][0],A[i][1],'pop')});count(o,'');
+  await tell(o,'Bà','Đủ gà, xôi, giò, tôm, bánh chưng cả rồi. Giờ Hà thắp hương cùng ông bà nhé.','Thắp hương');put(o,'<i class="glow" style="left:46%;top:16%;width:27%;aspect-ratio:1"></i>');[57,60,63].forEach((x,k)=>put(o,`<i class="smoke" style="left:${x}%;top:22%;animation-delay:${k*.8}s"></i>`));
+  await tell(o,'Bà',today()===EVE?'Ấm cúng quá. Đúng 0 giờ đêm nay cả nhà ra sân, ngoài cổng có bắn pháo hoa đấy!':'Ấm cúng quá. Có cháu ở nhà, năm nào cũng như năm nay là bà vui.','全家! Cả nhà mình')},
+ async 8(o){scene(o,'nen-san-nha','50% 100%');sprite(o,'co-be-chuc-tet','left:50%;bottom:9%;width:62%;margin-left:-31%','pop');await tell(o,'Mie','Be be! Năm nay năm Mùi, Mie bước chân vào nhà đầu tiên. Cả nhà may mắn quanh năm nha!','Mời Mie vào nhà');await learn(o,DAYS[7].w);
+  scene(o,'nen-gian-tho','50% 60%');sprite(o,'ong-ba','left:3%;bottom:8%;width:46%');sprite(o,'co-be-chuc-tet','right:2%;bottom:7%;width:46%');await asks(o,8,3,async()=>{});count(o,'');
+  say('新年快乐');await pick(o,'<div class="vi">Hà chúc ông bà thế nào nhỉ?</div>',[{k:'新年快乐',zh:1,h:'新年快乐'},{k:'再见',zh:1,h:'再见'},{k:'买单',zh:1,h:'买单'}].sort(()=>Math.random()-.5),'新年快乐','Câu này để lúc khác, Hà chọn lại nhé!');petals();
+  await new Promise(r=>{const p=panel(o,`<div class="q"><div class="vi">Ông bà mừng tuổi, Hà chọn một bao nào</div></div><div class="opts">${[1,2,3].map(k=>`<button class="opt" aria-label="Bao lì xì ${k}"><img src="${im('li-xi')}" alt="" style="height:92px"></button>`).join('')}</div>`);p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>r())});
+  if(st().a.lx==null)edit(e=>{e.a.lx=Math.floor(Math.random()*WISH.length)});const w=WISH[st().a.lx??0];ding();sprite(o,'li-xi','left:50%;top:10%;width:34%;margin-left:-17%','pop');await tell(o,w[0],w[1],'Cháu cảm ơn ông bà ạ!')},
+ async 9(o){scene(o,'nen-gian-tho','50% 60%');sprite(o,'ong-ba','left:3%;bottom:8%;width:46%');sprite(o,'co-be-chuc-tet','right:2%;bottom:7%;width:46%');await tell(o,'Ông','Đầu năm khai bút lấy may. Ông mài mực sẵn rồi, Hà viết chữ gì thật tốt lành nhé.','Cháu viết chữ 福');await learn(o,DAYS[8].w);await asks(o,9,2,async()=>{});count(o,'');
+  try{await Promise.race([document.fonts.load("900 200px 'Noto Serif SC'",'福'),wait(2500)])}catch(e){}if(!alive(o))return;
+  scene(o,'nen-gian-tho','50% 60%');const cv=put(o,'<canvas class="paper" width="600" height="600" aria-label="Giấy đỏ để viết chữ phúc"></canvas>'),x=cv.getContext('2d');let ink=0,p0=null;
+  const paper=g=>{x.globalAlpha=1;x.fillStyle='#C4262C';x.fillRect(0,0,600,600);x.strokeStyle='#FFC238';x.lineWidth=10;x.strokeRect(22,22,556,556);if(g){x.fillStyle='#E66A5E';x.font="900 440px 'Noto Serif SC','Songti SC','PingFang SC',serif";x.textAlign='center';x.textBaseline='middle';x.fillText('福',300,312)}};
+  let S=[];const seg=(a,b)=>{const v=Math.hypot(b[0]-a[0],b[1]-a[1]);x.strokeStyle='#1E1210';x.lineCap='round';x.lineWidth=Math.max(17,34-v*.35);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();return v};paper(1);
+  const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*600]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);p0=at(e);S.push([p0,p0]);seg(p0,p0)};cv.onpointermove=e=>{if(!p0)return;const p=at(e);S.push([p0,p]);ink+=seg(p0,p);p0=p};cv.onpointerup=cv.onpointercancel=()=>{p0=null};
+  await new Promise(r=>{const p=panel(o,'<div class="q"><div class="vi">Lấy ngón tay tô theo chữ 福</div></div><button class="btn" id="ok">Xong rồi, đưa ông xem</button><button class="btn alt" id="re">Viết lại</button><div class="msg" aria-live="polite"></div>');
+   $('#re',p).onclick=()=>{ink=0;S=[];paper(1)};$('#ok',p).onclick=()=>{if(ink<900){$('.msg',p).textContent='Còn thiếu vài nét, Hà tô thêm chút nữa nhé!';return}r()}});
+  paper(0);S.forEach(a=>seg(...a));cv.style.pointerEvents='none';const m=document.createElement('canvas');m.width=m.height=220;m.getContext('2d').drawImage(cv,0,0,220,220);const url=m.toDataURL('image/jpeg',.8);edit(e=>{e.a.phuc=url});
+  say('福');petals();await tell(o,'Ông','Chữ có thần lắm! Treo ngay trước hiên cho khách tới chơi ai cũng thấy.','Treo lên thôi')},
+ async 10(o){scene(o,'nen-san-nha','50% 100%');sprite(o,'ong-ba','left:5%;bottom:10%;width:44%');sprite(o,'co-be-chuc-tet','right:4%;bottom:8%;width:46%');await tell(o,'Bà','Hoá vàng tiễn tổ tiên xong rồi. Đông đủ thế này, cả nhà ngồi lại chụp một tấm nhé!','Để cháu gọi Mie');await learn(o,DAYS[9].w);
+  await asks(o,10,4,async()=>{});count(o,'');scene(o,'anh-ca-nha','50% 50%');for(const n of ['Ba…','Hai…','Một…']){panel(o,`<div class="q"><div class="vi" style="font-size:2.4rem">${n}</div></div>`);await step(o,800)}
+  put(o,'<i class="flash"></i>');ding();edit(e=>{e.a.d[10]=1});await step(o,900);await tell(o,'Bà','Bánh chưng bà gói sẵn cho mang đi rồi đấy. Đi đường cẩn thận, rảnh lại về với ông bà.','Cháu thương ông bà nhiều');return 'photo'},
+};
+async function work(n){const o=overlay('work',`<div class="in"><div class="st"><img class="bg" src="${im('nen-san-nha')}" alt="" style="object-position:50% 100%"><button class="ib x" data-do="home" aria-label="Đóng, lúc khác làm tiếp">✕</button><span class="cnt" hidden></span></div><div class="pn"></div></div>`);
+ const cu=n!==dayNo(),r=await PLAY[n](o);if(!alive(o))return;edit(e=>{e.a.d[n]=1;if(cu)e.a.cu=today()});home();hit('day'+n,30,DAYS[n-1].t.toLowerCase());render();scrollTo(0,0);petals();if(r==='photo')photo()}
+
+/* ---------- Ảnh Tết: vẽ thành tấm ảnh có chữ để lưu về máy ---------- */
+const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function photo(){const o=overlay('photo',`<div class="in" style="justify-content:center;gap:14px;padding:16px;overflow:auto"><button class="ib" data-do="home" aria-label="Đóng" style="background:var(--soft)">✕</button><div id="ph"><p>Đang rửa ảnh…</p></div></div>`);
+ try{await Promise.race([Promise.all([document.fonts.load("800 60px 'Baloo 2'",'Tết Đinh Mùi'),document.fonts.load("700 40px 'Noto Sans SC'",'全家团圆')]),wait(3000)]);const b=await img(im('anh-ca-nha'));if(!alive(o)||!b)throw 0;
+  const c=document.createElement('canvas');c.width=1350;c.height=1130;const x=c.getContext('2d');x.fillStyle='#FFFBF8';x.fillRect(0,0,1350,1130);x.drawImage(b,45,45,1260,840);x.textAlign='center';x.fillStyle='#C4262C';x.font="800 86px 'Baloo 2','Be Vietnam Pro',sans-serif";x.fillText('Tết Đinh Mùi 2027',675,995);x.fillStyle='#33231F';x.font="700 46px 'Noto Sans SC','PingFang SC',sans-serif";x.fillText('全家团圆 · cả nhà sum họp',675,1072);
+  $('#ph').innerHTML=`<img class="photo" src="${c.toDataURL('image/jpeg',.9)}" alt="Ảnh Tết cả nhà: ông bà, Hà và Mie"><button class="btn" id="sv" style="margin-top:14px">Lưu ảnh về máy</button><p style="color:var(--muted);text-align:center;margin-top:12px">Nhấn giữ vào ảnh cũng lưu được nhé.</p>`;
+  c.toBlob(q=>{const s=$('#sv');if(!s)return;const f=q&&new File([q],'tet-dinh-mui-2027.jpg',{type:'image/jpeg'});s.onclick=()=>{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else toast('Hà nhấn giữ vào ảnh để lưu nhé')}},'image/jpeg',.92)}
+ catch(e){if(alive(o))$('#ph').innerHTML='<p>Ảnh chưa hiện được, Hà đóng ra rồi mở lại giúp Mie nhé.</p>'}}
+
+/* ---------- Giao thừa: 10 giây cuối đếm to, 0 giờ pháo hoa bắn lên từ phía cổng ---------- */
+const skyLines=()=>[['Chúc Mừng','#FFD54A'],['Năm Mới','#FFD54A'],['Bé '+heroName(),'#FF7FB0']];
+/* Vị trí cái cổng trên hình nền (900x1350, phủ kín, neo đáy) đổi ra toạ độ màn hình */
+function gate(){const W=FW.W,H=FW.H,k=Math.max(W/900,H/1350);return [W/2+(690-450)*k,H-(1350-760)*k]}
+async function newYear(replay){const o=overlay('fire',`<div class="in"><div class="st"><img class="bg" src="${im('nen-giao-thua')}" alt=""><canvas aria-hidden="true"></canvas><img class="fam" src="${im('xem-phao-hoa')}" alt="Hà, ông bà và Mie đứng giữa sân xem pháo hoa"><button class="ib x" data-do="home" aria-label="Đóng">✕</button></div></div>`);
+ FW.start($('canvas',o));const fonts=document.fonts.load("700 60px 'Baloo 2'",skyLines().map(x=>x[0]).join('')).catch(()=>{});
+ if(!replay&&today()===EVE){const d=put(o,'<div class="n321"></div>');let last=0;while(alive(o)&&today()===EVE){const s=Math.ceil((MID()-new Date())/1000);if(s!==last&&s>0){last=s;d.innerHTML=`<span>${s}</span>`}await wait(80)}d.remove()}
+ else await Promise.race([fonts,wait(1500)]);
+ if(!alive(o)||(!replay&&today()!==DAY))return;if(!replay)edit(e=>{e.a.show=showNo()});
+ const font="'Baloo 2','Be Vietnam Pro',sans-serif",m=document.createElement('canvas').getContext('2d');
+ const show=()=>{if(!alive(o))return;const W=FW.W,H=FW.H;skyLines().forEach(([t,col],k)=>setTimeout(()=>{if(!alive(o))return;m.font=`700 100px ${font}`;const px=Math.min(H*.12,W*(k===2?.62:.86)/m.measureText(t).width*100),y=H*(.12+k*.135);if(k!==1)boom();FW.glyph(t,W/2,y,px,{col,hold:4.6-k*.6,font})},k*600))};
+ FW.shoot(FW.W/2,FW.H*.2,show);const T=[setInterval(()=>alive(o)?show():T.forEach(clearInterval),7400),setInterval(()=>{if(!alive(o))return T.forEach(clearInterval);if(document.hidden||calm)return;const x=FW.W*(.12+Math.random()*.76),y=FW.H*(.08+Math.random()*.34),c=FW.COL[Math.floor(Math.random()*6)];FW.shoot(x,y,()=>FW.burst(x,y,c,40,44+Math.random()*44))},520)];
+ await step(o,5200);const p=document.createElement('div');p.className='pn';p.innerHTML=`<div><div class="who">Ông bà và Mie</div><div class="t">Chúc mừng năm mới, Bé ${esc(heroName())}! Năm nay cứ khoẻ mạnh, vui vẻ là cả nhà mừng rồi.</div></div><button class="btn" data-do="home">Cháu chúc cả nhà năm mới vui vẻ!</button>`;$('.in',o).appendChild(p);$('.fam',o).style.bottom=p.offsetHeight-14+'px'}
+
+/* ---------- Bấm ---------- */
+const DO={home,photo,again:()=>newYear(true),chat(){$('#chat').innerHTML=CHAT[chat++%CHAT.length].replace(/^([^:]+:)/,'<b>$1</b>')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do],[data-say],[data-job]');if(!b)return;const d=b.dataset;if(d.job)work(+d.job);else if(d.say)say(d.say);else DO[d.do]()});
+addEventListener('pageshow',e=>{if(e.persisted)render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!OV)render()});
+render();
+}
+</script>
+</body>
+</html>

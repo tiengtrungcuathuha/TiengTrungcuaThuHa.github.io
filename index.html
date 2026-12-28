@@ -256,6 +256,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 .evb b{font-family:var(--f-display);font-size:1.15rem;line-height:1.2}
 .evb small{font-size:.86rem;line-height:1.4;opacity:.95}
 .evcd{display:flex;gap:6px}.evcd span{flex:1;background:rgba(255,255,255,.22);border-radius:10px;padding:4px 0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.evcd i{display:block;font-style:normal;font-size:.65rem;font-weight:500}
+a.evbtn{text-align:center;text-decoration:none}
 .evbtn{border:0;border-radius:12px;padding:10px;font:inherit;font-weight:700;background:#fff;color:#14302A;min-height:44px}
 .evbar{height:10px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden}.evbar i{display:block;height:100%;background:#fff;border-radius:6px}
 .evtiers{display:flex;justify-content:space-between;font-size:.7rem;opacity:.9}
@@ -1635,7 +1636,9 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
    missions: [{id, text, pts, need}] với need là 'round' | 'combo10' | 'review' | 'tone8' | 'quick'. */
 const EVENTS=[{id:'noel-2026',name:'Mùa Giáng Sinh của Mie',zh:'圣诞快乐',start:'2026-12-15',end:'2026-12-25',demo:5,missions:[],noel:'noel.html'},
  {id:'newyear-2027',name:'Chào năm mới 2027',zh:'新年快乐',start:'2026-12-26',end:'2027-01-01',demo:3,x2:'2027-01-01',count:'2027-01-01',page:'nammoi.html',btn:'Đón năm mới với Mie 🎆',bg:'linear-gradient(135deg,#2B1E78,#B03A8C)',
-  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]}];
+  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]},
+ {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Bà gọi điện hỏi bao giờ Hà về ăn Tết đấy!',page:'tet.html',btn:'Về nhà ông bà 🌸',bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
+  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:20,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:10,need:'combo10'}]}];
 if(PREVIEW){const t=fmt(NOW());EVENTS.push({id:'thu',name:'Sự kiện chơi thử',zh:'试一试',start:dAdd(t,-1),end:dAdd(t,1),demo:3,missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'},{id:'rev',text:'Ôn lỗi sai 1 lượt',pts:30,need:'review'},{id:'tone',text:'Gõ đúng thanh điệu 8 câu',pts:40,need:'tone8'}]},
  {id:'sap',name:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',start:dAdd(t,2),end:dAdd(t,4),demo:3,missions:[]})}
 const TIERS=[[400,'bang','Bằng khen'],[250,'giay','Giấy khen'],[100,'badge','Huy hiệu sự kiện']];
@@ -1658,14 +1661,16 @@ function nyClock(){const s=Math.max(0,Math.floor((new Date(2027,0,1)-NOW())/1000
 /* Vài giây trước giao thừa, hoặc lần đầu vào app trong ngày 1/1: sang trang Năm mới để pháo hoa tự bắn. Chỉ 1 lần, không cắt ngang lúc đang học. */
 /* a.show: 1 = đã xem lúc giao thừa (trước 5 giờ sáng), 2 = đã xem khi mở app ban ngày 1/1. Xem lúc giao thừa rồi thì sáng ra vẫn bắn thêm một lần. */
 function nyGo(){try{const l=new Date(2027,0,1)-NOW(),k=l<=-18e6?2:1;if(home.hidden||l>12000||l<=-864e5||(((X.ev['newyear-2027']||{}).a||{}).show||0)>=k||+sessionStorage.getItem('nyGo')>=k)return false;sessionStorage.setItem('nyGo',k);location.href='nammoi.html';return true}catch(e){return false}}
-setInterval(()=>{if(nyGo())return;const c=document.getElementById('nyClk');if(!c)return;if(fmt(NOW())>='2027-01-01')evBox.innerHTML=eventBanner();else c.innerHTML=nyClock()},1000);
+/* Giao thừa Tết: sát 0 giờ hoặc lần đầu mở app sáng mùng 1 thì tự vào trang xem pháo hoa */
+function tetGo(){try{const l=new Date(2027,1,6)-NOW(),k=l<=-18e6?2:1;if(home.hidden||l>12000||l<=-864e5||(((X.ev['tet-2027']||{}).a||{}).show||0)>=k||+sessionStorage.getItem('tetGo')>=k)return false;sessionStorage.setItem('tetGo',k);location.href='tet.html';return true}catch(e){return false}}
+setInterval(()=>{if(nyGo()||tetGo())return;const c=document.getElementById('nyClk');if(!c)return;if(fmt(NOW())>='2027-01-01')evBox.innerHTML=eventBanner();else c.innerHTML=nyClock()},1000);
 function eventCard(){const t=fmt(NOW());
  const live=activeEvents(t)[0];if(live){const st=evState(live.id);const next=TIERS.slice().reverse().find(x=>st.stars<x[0]);
   const ms=(live.missions||[]).map(m=>{const ok=st.done[m.id+'@'+t];return `<div class="evm${ok?' ok':''}"><span class="grow">${esc(m.text)}</span><b>+${m.pts*(live.x2===t?2:1)} sao</b></div>`}).join('');
   const pg=live.noel||live.page,pgBtn=pg?`<a class="evbtn" href="${pg}">${live.btn||'Vào sự kiện Giáng Sinh 🎄'}</a>`:'';const cd=live.count?dDiff(t,live.count):-1;const cdT=cd>1?`Còn ${cd} ngày nữa là tới năm mới! `:cd===1?'Đồng hồ đang chạy tới 2027 nè, đúng 0 giờ có pháo hoa! ':cd===0?'Năm mới tới rồi, hôm nay sao nhân đôi! ':'';return `<div class="evb live"${live.bg?` style="background:${live.bg}"`:''}><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>${cdT}Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small>${cd===1?`<div class="evcd" id="nyClk">${nyClock()}</div>`:''}<div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${pgBtn}${ms}<small>${pg?'Vào trang sự kiện để cùng Mie làm nhiệm vụ mỗi ngày':'Nhiệm vụ làm mới mỗi ngày'}, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
  const soon=EVENTS.find(e=>t<e.start&&dDiff(t,e.start)<=(e.demo||3));
  if(soon){const ms=dParse(soon.start)-NOW();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-  const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:soon.page?'':`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>Sắp tới rồi! Hà ngó thử cho quen nha.</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
+  const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:soon.page?'':`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>${soon.tease||'Sắp tới rồi! Hà ngó thử cho quen nha.'}</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
  return ''}
 
 /* ---------- Giấy khen, bằng khen: vẽ thành ảnh PNG ---------- */
@@ -1738,7 +1743,7 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
  return [MIE_STAGES[st][1],st===0?'Mie chờ Hà nè. Vô học 5 phút cùng Mie nha!':'Hà ơi, Mie chờ Hà học cùng nè. Vô học 5 phút với Mie nha!']}
-function renderExtras(){try{processGap();newYearRecap();if(nyGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
+function renderExtras(){try{processGap();newYearRecap();if(nyGo()||tetGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
  mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
