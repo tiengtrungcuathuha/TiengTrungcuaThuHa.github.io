@@ -1804,7 +1804,7 @@ if(PREVIEW&&!X.certs.length){X.certs.push({kind:'giay',ev:'Giáng Sinh nói ti�
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- AI: thẻ Chơi với Mie, màn Mie khoe chức năng mới, cộng XP kiếm được ở mie.html ---------- */
 const AIKEY='ha.ai.v1',aiSt=()=>{try{return JSON.parse(localStorage.getItem(AIKEY)||'null')||{}}catch(e){return{}}},aiEdit=f=>{try{const s=aiSt();f(s);localStorage.setItem(AIKEY,JSON.stringify(s))}catch(e){}};
-const AIG=[['Khách tới quầy','mie-letan'],['Mie nhắn tin','nghe'],['Chụp là biết','nhay']];
+const AIG=[['Khách tới quầy','mie-letan'],['Mie nhắn tin','mie-nhantin'],['Chụp là biết','mie-chuphinh']];
 // Mỗi ngày một trò ngẫu nhiên, không trùng hôm trước. n = số ngày từ 28/12/2026. Giống hệt mieGame trong mie.html, sửa thì sửa cả hai.
 const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)&1))%3}return g};
 // XP từ trò chơi chỉ cộng vào tổng: không tính là đã học, không giữ chuỗi ngày, không tính mục tiêu hôm nay
