@@ -1813,7 +1813,9 @@ function aiIntro(){if(document.querySelector('.wbk,.upg')||$('#s-home').hidden){
  const o=document.createElement('div');o.className='wbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mie khoe trò mới');
  o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, giờ Mie có ba trò mới: tiếp khách ở quầy, nhắn tin với Mie, chụp hình học chữ. Mỗi ngày Mie rủ một trò bất ngờ, chừng 2 phút. Hôm nào thích thì chơi, chơi là có thêm XP!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
  document.body.appendChild(o);o.querySelector('a').onclick=()=>aiEdit(s=>{s.opened=1});o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
-async function initAI(){aiXp();let o;try{o=await (await fetch(AI_SERVER)).json()}catch(e){return}if(!o||!o.on)return;
+// Chưa mở cho Hà: chỉ link có ?thu-ai=1 mới thấy AI. Thử trên iPhone xong thì đổi thành true.
+const AI_OPEN=false;
+async function initAI(){aiXp();if(!AI_OPEN&&!/[?&]thu-ai=1/.test(location.search))return;let o;try{o=await (await fetch(AI_SERVER)).json()}catch(e){return}if(!o||!o.on)return;
  AI_URL=AI_SERVER;$('#aiNote').textContent='Đang bật. Ở phần Trung → Việt, câu nào Hà gõ khác đáp án mẫu thì AI chấm theo ý. Câu trả lời chỉ gửi đi để chấm, app không lưu lại. Mất mạng thì Hà tự chấm như cũ.';
  const g=AIG[mieGame(dDiff('2026-12-28',fmt(NOW())))];const c=$('#aiCard');
  c.querySelector('img').src='img/mie/'+g[1]+'.webp';c.querySelector('b').textContent=g[0];$('#aiNew').hidden=!!aiSt().opened;c.hidden=false;c.onclick=()=>aiEdit(s=>{s.opened=1});
