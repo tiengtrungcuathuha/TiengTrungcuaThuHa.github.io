@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B9A6A">
+<title>Chơi với Mie · Hà ơi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+/* Ba trò chơi với AI. Cùng màu với app chính, một cột, nút to, bấm một tay. */
+:root{color-scheme:light;--bg:#EEF6F2;--surface:#fff;--soft:#E1EFE8;--ink:#14302A;--muted:#4F6A63;--line:#CBE0D6;--jade:#0B9A6A;--jade-d:#06714D;--on:#fff;--mand:#FF8A1F;--mand-d:#C96404;--mand-ink:#3A1A00;--ok:#DBF5E4;--tip:#FFEFD2;--tip-ink:#7A4A00;
+ --fd:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;--fb:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;--fz:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0D1916;--surface:#15241F;--soft:#1D3029;--ink:#E3F1EB;--muted:#9DB5AD;--line:#2A4239;--jade:#25C98F;--jade-d:#13895F;--on:#04201A;--mand:#FF9D42;--mand-d:#B5600F;--mand-ink:#2B1300;--ok:#153826;--tip:#3A2B11;--tip-ink:#FFD28A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0D1916;--surface:#15241F;--soft:#1D3029;--ink:#E3F1EB;--muted:#9DB5AD;--line:#2A4239;--jade:#25C98F;--jade-d:#13895F;--on:#04201A;--mand:#FF9D42;--mand-d:#B5600F;--mand-ink:#2B1300;--ok:#153826;--tip:#3A2B11;--tip-ink:#FFD28A}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--fd);line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mand);outline-offset:2px}
+.zh{font-family:var(--fz)}
+#app{max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top h1{flex:1;font-size:1.4rem}
+.ib{width:46px;height:46px;border-radius:14px;border:0;background:var(--soft);display:grid;place-items:center;flex:none;text-decoration:none;color:var(--ink);font-size:1.35rem}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;padding:12px 16px;font-weight:700;text-align:center;text-decoration:none;background:var(--mand);color:var(--mand-ink);box-shadow:0 4px 0 var(--mand-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mand-d)}
+.btn.alt{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn[disabled]{opacity:.55}
+.today{position:relative;overflow:hidden;border-radius:26px;padding:18px;background:linear-gradient(180deg,#BFE9FF 0 46%,#8ED27B 46% 62%,#5FB85A 62%);color:#12352B;margin-bottom:14px}
+.today .lab{display:inline-block;background:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:.85rem}
+.today h2{font-size:1.9rem;margin:10px 0 2px;max-width:62%}.today p{font-weight:500;max-width:60%;min-height:5.4em}
+.today img{position:absolute;right:2px;top:26px;width:150px;height:170px;object-fit:contain}
+.today .btn{position:relative;margin-top:14px}
+.sec{font-weight:700;color:var(--muted);margin:18px 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--surface);border-radius:20px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.mini img{width:64px;height:64px;object-fit:contain}.mini b{line-height:1.25}.mini small{color:var(--muted)}
+.jar{display:flex;gap:10px;align-items:center;background:var(--tip);color:var(--tip-ink);border-radius:18px;padding:12px 14px;margin-top:14px}.jar b{font:800 1.35rem/1.1 var(--fd);display:block}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pic{border:0;padding:0;background:var(--surface);border-radius:16px;overflow:hidden;text-align:center}.pic img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.pic span{display:block;font-size:1.1rem;font-weight:700;padding-top:4px}.pic small{display:block;color:var(--muted);padding:0 4px 7px;line-height:1.3}
+.note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:18px}
+/* Trò chuyện */
+#talk{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column}
+#talk>*{width:100%;max-width:480px;margin:0 auto;padding-inline:16px}
+#talk .hd{padding-top:calc(10px + env(safe-area-inset-top,0px))}#talk .hd .top{margin-bottom:8px}#talk .hd small{display:block;color:var(--muted);font:500 .8rem var(--fb)}
+.goals{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}.goals span{border-radius:99px;padding:4px 11px;font-size:.84rem;font-weight:700;background:var(--soft);color:var(--muted)}.goals .on{background:var(--jade);color:var(--on)}
+#log{flex:1;overflow-y:auto;padding-block:6px 12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.b{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:end;max-width:94%}.b .av{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:2rem;overflow:hidden}.b .av img{width:100%;height:100%;object-fit:contain}
+.bx{background:var(--surface);border-radius:20px 20px 20px 6px;padding:10px 14px}.bx .z{font:700 1.35rem/1.35 var(--fz)}.bx .y{color:var(--jade);font-weight:500}.bx .v{color:var(--muted)}
+.acts{display:flex;gap:6px;margin-top:6px}.acts button{border:0;background:var(--soft);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;font-size:.88rem}
+.me{align-self:flex-end;max-width:84%;background:var(--jade);color:var(--on);border-radius:20px 20px 6px 20px;padding:10px 14px;font-weight:500;overflow-wrap:anywhere}
+.fix{align-self:flex-end;max-width:88%;background:var(--ok);border-radius:16px;padding:9px 13px;font-size:.93rem}.fix.t{background:var(--tip);color:var(--tip-ink)}.fix .zh{font-weight:700;font-size:1.1rem}.fix button{border:0;background:none;padding:0;text-align:left;min-height:44px}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin:6px 3px;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{transform:translateY(-6px);opacity:.4}}
+.dock{background:var(--surface);border-radius:24px 24px 0 0;padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 0 var(--line)}
+.hint{display:block;width:100%;text-align:left;border:2px dashed var(--mand);background:var(--tip);color:var(--tip-ink);border-radius:16px;padding:8px 12px;margin-bottom:10px}.hint .zh{font-weight:700;font-size:1.15rem}
+.say{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}.say.nomic{grid-template-columns:1fr 56px}
+.say input{border:2px solid var(--line);background:var(--bg);border-radius:16px;min-height:56px;padding:0 14px;width:100%;font-size:16px}
+.say button{border:0;border-radius:16px;min-height:56px;display:grid;place-items:center;background:var(--jade);color:var(--on)}.say .mic{background:var(--mand);color:var(--mand-ink)}.say .mic.rec{background:#D63B40;color:#fff;animation:rec 1s infinite}@keyframes rec{50%{box-shadow:0 0 0 8px #D63B4044}}
+.say svg{width:26px;height:26px}.lnk{border:0;background:none;font-weight:700;color:var(--jade);min-height:44px;padding:0 6px}.msg{min-height:1.4em;font-size:.86rem;color:var(--muted);text-align:center;margin-top:4px}
+/* Kết quả, chụp ảnh */
+.end{text-align:center;padding-top:4vh}.end img.m{width:180px;height:180px;object-fit:contain}.stars{font-size:2.5rem;color:#F5A300;letter-spacing:4px;line-height:1.2}.end h2{font-size:1.7rem}.end p{color:var(--muted);margin:6px 0 14px}
+.card{background:var(--surface);border-radius:22px;padding:14px;margin-bottom:12px;text-align:left}
+.card h3{margin-bottom:6px}.card li{margin:4px 0}.card ul{margin:0;padding-left:20px}
+.shot{width:100%;max-height:44vh;object-fit:cover;border-radius:22px;display:block}
+.word{text-align:center;margin:14px 0}.word .z{font:700 3rem/1.2 var(--fz)}.word .y{color:var(--jade);font-weight:700;font-size:1.15rem}
+.stack{display:grid;gap:12px}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);font-weight:700;border-radius:16px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;z-index:90;max-width:88vw;width:max-content;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden aria-label="Chụp ảnh">
+<div id="toast" role="status"></div>
+<script>
+{
+/* ===== Chơi với Mie: ba trò dùng AI, mỗi ngày một trò =====
+   Lưu riêng ở ha.ai.v1. tt5p.v1 (tiến độ học) CHỈ ĐỌC: XP kiếm ở đây để trong xp, app chính tự cộng khi mở.
+   Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI trả lời, máy chủ không lưu. */
+const SERVER='https://ha-oi-thong-bao.tuanminh270522.workers.dev',KEY='ha.ai.v1';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const st=()=>Object.assign({xp:0,tip:0,guests:{},pics:[],played:{},days:0},rd(KEY));
+function edit(f){const s=st();f(s);try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}}
+const mie=p=>`img/mie/${p}.webp`;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const D0=new Date(2026,11,28),dayNo=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-D0)/864e5)};
+const mod=(n,m)=>((n%m)+m)%m;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ICON={mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+
+/* ---------- Dữ liệu ba trò ---------- */
+const GAMES={
+ guest:{t:'Khách tới quầy',d:'Mie nhờ Hà tiếp một vị khách Trung Quốc. Chừng 2 phút.',s:'Tiếp khách ở quầy golf',img:'mie-letan',b:'Ra quầy thôi'},
+ chat:{t:'Mie nhắn tin',d:'Mie nhắn Hà đúng một câu. Trả lời một câu là xong!',s:'Trả lời Mie một câu',img:'nghe',b:'Đọc tin của Mie'},
+ photo:{t:'Chụp là biết',d:'Chụp đồ vật quanh Hà, Mie nói tiếng Trung gọi là gì.',s:'Chụp đồ vật, học từ',img:'nhay',b:'Chụp một tấm'}};
+const ORDER=['guest','chat','photo'];
+const GUESTS=[
+ {id:'wang',av:'👨‍💼',name:'王先生',who:'Khách VIP hơi khó tính',ctx:'Ông Vương, khách VIP hơi khó tính nhưng dễ vui khi được tiếp lịch sự. Đã đặt trước lúc 8 giờ.',open:['你好！我有预约。','Nǐ hǎo! Wǒ yǒu yùyuē.','Chào cô! Tôi có đặt trước.'],goals:['Chào khách','Hỏi khách họ gì','Mời khách chờ hoặc ngồi'],hint:['欢迎光临！您贵姓？','Huānyíng guānglín! Nín guìxìng?','Chào mừng quý khách! Quý khách họ gì ạ?']},
+ {id:'li',av:'👩‍🦱',name:'李女士',who:'Quên mang giày',ctx:'Chị Lý, vui tính, hay quên, hôm nay quên giày golf. Đi giày cỡ 38. Sân cho thuê giày.',open:['你好！我没有带鞋。','Nǐ hǎo! Wǒ méiyǒu dài xié.','Chào em! Chị không mang giày.'],goals:['Đề nghị giúp khách','Hỏi cỡ giày','Nói giá thuê'],hint:['我帮您。您要几号的鞋？','Wǒ bāng nín. Nín yào jǐ hào de xié?','Để em giúp chị. Chị đi giày cỡ mấy?']},
+ {id:'liu',av:'🧔',name:'刘先生',who:'Muốn đặt sân sáng mai',ctx:'Anh Lưu, đi nhóm 4 người, muốn đặt 7 giờ sáng mai. Nhưng 7 giờ đã kín, 8 giờ còn chỗ.',open:['你好！我想订明天早上七点。','Nǐ hǎo! Wǒ xiǎng dìng míngtiān zǎoshang qī diǎn.','Chào em! Anh muốn đặt 7 giờ sáng mai.'],goals:['Báo 7 giờ kín chỗ','Mời khách chọn 8 giờ','Hỏi đi mấy người'],hint:['七点满了。八点可以吗？','Qī diǎn mǎn le. Bā diǎn kěyǐ ma?','7 giờ kín rồi ạ. 8 giờ được không ạ?']},
+ {id:'zhang',av:'👩‍💼',name:'张女士',who:'Tới tính tiền',ctx:'Chị Trương, chơi xong muốn tính tiền, thích trả bằng WeChat. Tổng cộng 3 triệu đồng (三百万越南盾).',open:['你好！一共多少钱？','Nǐ hǎo! Yígòng duōshao qián?','Chào em! Tổng cộng bao nhiêu tiền?'],goals:['Báo giá 3 triệu','Hỏi trả bằng gì','Cảm ơn khách'],hint:['一共三百万越南盾。','Yígòng sānbǎi wàn Yuènán dùn.','Tổng cộng 3 triệu đồng ạ.']},
+ {id:'chen',av:'🏃',name:'陈先生',who:'Tới trễ, đang cuống',ctx:'Anh Trần, tới trễ, đang cuống vì giờ phát bóng là 7 giờ mà giờ đã 7 giờ rưỡi. 8 giờ còn chỗ.',open:['你好！我七点开球，太晚了！','Nǐ hǎo! Wǒ qī diǎn kāiqiú, tài wǎn le!','Chào em! Anh phát bóng lúc 7 giờ, trễ quá rồi!'],goals:['Nói không sao','Báo giờ mới','Dẫn khách đi'],hint:['没关系！八点可以吗？','Méi guānxi! Bā diǎn kěyǐ ma?','Không sao ạ! 8 giờ được không ạ?']},
+ {id:'zhao',av:'👵',name:'赵女士',who:'Lần đầu tới Việt Nam',ctx:'Bà Triệu, hiền lành, thích trò chuyện, lần đầu tới Việt Nam và tới sân. Muốn thuê xe điện và cần caddie.',open:['你好！我是第一次来。','Nǐ hǎo! Wǒ shì dì yī cì lái.','Chào con! Bà tới lần đầu.'],goals:['Chào mừng tới Việt Nam','Hỏi khách cần gì','Giới thiệu caddie'],hint:['欢迎您来越南！您需要什么？','Huānyíng nín lái Yuènán! Nín xūyào shénme?','Chào mừng bà tới Việt Nam! Bà cần gì ạ?']}];
+const ASK=[
+ ['你今天吃什么了？','Nǐ jīntiān chī shénme le?','Hôm nay bạn ăn gì rồi?',['我吃米饭了。','Wǒ chī mǐfàn le.','Mình ăn cơm rồi.']],
+ ['你今天工作吗？','Nǐ jīntiān gōngzuò ma?','Hôm nay bạn có đi làm không?',['我今天工作。','Wǒ jīntiān gōngzuò.','Hôm nay mình đi làm.']],
+ ['你喜欢喝什么？','Nǐ xǐhuan hē shénme?','Bạn thích uống gì?',['我喜欢喝茶。','Wǒ xǐhuan hē chá.','Mình thích uống trà.']],
+ ['今天天气怎么样？','Jīntiān tiānqì zěnmeyàng?','Hôm nay thời tiết thế nào?',['今天很热。','Jīntiān hěn rè.','Hôm nay nóng lắm.']],
+ ['你几点睡觉？','Nǐ jǐ diǎn shuìjiào?','Mấy giờ bạn ngủ?',['我十一点睡觉。','Wǒ shíyī diǎn shuìjiào.','11 giờ mình ngủ.']],
+ ['明天你做什么？','Míngtiān nǐ zuò shénme?','Mai bạn làm gì?',['明天我去工作。','Míngtiān wǒ qù gōngzuò.','Mai mình đi làm.']],
+ ['你家有几个人？','Nǐ jiā yǒu jǐ ge rén?','Nhà bạn có mấy người?',['我家有四个人。','Wǒ jiā yǒu sì ge rén.','Nhà mình có 4 người.']],
+ ['你喜欢听什么音乐？','Nǐ xǐhuan tīng shénme yīnyuè?','Bạn thích nghe nhạc gì?',['我喜欢听越南音乐。','Wǒ xǐhuan tīng Yuènán yīnyuè.','Mình thích nghe nhạc Việt.']],
+ ['今天有很多客人吗？','Jīntiān yǒu hěn duō kèrén ma?','Hôm nay có đông khách không?',['今天客人很多。','Jīntiān kèrén hěn duō.','Hôm nay khách rất đông.']],
+ ['你想去哪儿？','Nǐ xiǎng qù nǎr?','Bạn muốn đi đâu?',['我想去中国。','Wǒ xiǎng qù Zhōngguó.','Mình muốn đi Trung Quốc.']],
+ ['你喜欢早上还是晚上？','Nǐ xǐhuan zǎoshang háishi wǎnshang?','Bạn thích buổi sáng hay buổi tối?',['我喜欢晚上！','Wǒ xǐhuan wǎnshang!','Mình thích buổi tối!']],
+ ['你现在在哪儿？','Nǐ xiànzài zài nǎr?','Giờ bạn đang ở đâu?',['我在家。','Wǒ zài jiā.','Mình ở nhà.']]];
+
+/* ---------- Gọi AI ---------- */
+async function ai(task,body){
+ if(self.MIE_AI)return self.MIE_AI(task,body);
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{const r=await fetch(SERVER+'/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,...body}),signal:c.signal});
+  const o=await r.json().catch(()=>({}));if(!r.ok||!o.ok)throw Object.assign(new Error('ai'),{cap:o.error==='cap'});return o.data}finally{clearTimeout(t)}}
+const sorry=e=>e&&e.cap?'Hôm nay Mie nói nhiều khan tiếng rồi, mai chơi tiếp nha!':'Mie nghe chưa rõ, Hà thử lại xíu nha!';
+
+/* ---------- Giọng đọc và micro ---------- */
+function speak(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=((rd('tt5p.v1')||{}).settings||{}).rate==='slow'?.6:.9;const v=s.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang));if(v)u.voice=v;setTimeout(()=>s.speak(u),50)}catch(e){}}
+/* App cài ra màn hình chính iPhone không có sẵn nhận giọng nói, nên ghi âm rồi nhờ máy chủ chuyển thành chữ. */
+const MIC=self.MIE_MIC||(navigator.mediaDevices&&self.MediaRecorder?(()=>{let R=null,kill=0;return {
+ async start(done,fail){let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return fail('Micro chưa được phép. Hà gõ cũng được nha!')}
+  const parts=[];R=new MediaRecorder(s);R.ondataavailable=e=>parts.push(e.data);
+  R.onstop=async()=>{clearTimeout(kill);s.getTracks().forEach(t=>t.stop());const b=new Blob(parts,{type:R.mimeType});R=null;
+   try{const u=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});const o=await ai('voice',{audio:u.split(',')[1]});if(!o.text)throw 0;done(o.text)}catch(e){fail(sorry(e))}};
+  R.start();kill=setTimeout(()=>R&&R.stop(),15000)},
+ stop(){R&&R.state!=='inactive'&&R.stop()}}})():null);
+
+/* ---------- Tiện ích ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+/* Tính XP một lần mỗi trò mỗi ngày; trò của ngày hôm nay được thưởng thêm */
+function reward(g,n){const t=today();let got=0;edit(s=>{const p=s.played[t]||{};if(!p[g]){p[g]=1;got=n+(ORDER[mod(dayNo(),3)]===g?20:0);s.xp+=got}s.played={[t]:p}});return got}
+let G=null;
+
+/* ---------- Màn chính ---------- */
+function home(){G=null;if(rec){MIC.stop();rec=false}try{speechSynthesis.cancel()}catch(e){}const s=st(),k=ORDER[mod(dayNo(),3)],g=GAMES[k],nx=GAMES[ORDER[mod(dayNo()+1,3)]],done=(s.played[today()]||{})[k];
+ $('#app').innerHTML=`<div class="top"><a class="ib" href="index.html" aria-label="Về màn hình chính">‹</a><h1>Chơi với Mie</h1></div>
+ <section class="today"><span class="lab">${done?'Hôm nay xong rồi ✓':'Trò của hôm nay'}</span><h2>${g.t}</h2><p>${g.d}</p><img src="${mie(g.img)}" alt="Bé dê Mie"><button class="btn" data-go="${k}">${done?'Chơi thêm lần nữa':g.b}</button></section>
+ <p style="text-align:center;color:var(--muted)">Ngày mai: <b>${nx.t}</b></p>
+ <div class="sec">Thích thì chơi thêm</div><div class="row2">${ORDER.filter(o=>o!==k).map(o=>`<button class="mini" data-go="${o}"><img src="${mie(GAMES[o].img)}" alt=""><b>${GAMES[o].t}</b><small>${GAMES[o].s}</small></button>`).join('')}</div>
+ ${s.tip?`<div class="jar"><span style="font-size:2rem">💰</span><div><b>${s.tip} 万越南盾</b>Tiền tip khách cho Hà (chơi thôi nha)</div></div>`:''}
+ ${s.pics.length?`<div class="sec">Bộ sưu tập của Hà (${s.pics.length})</div><div class="pics">${s.pics.map(p=>`<button class="pic" data-say="${esc(p.zh)}"><img src="${esc(p.img)}" alt=""><span class="zh">${esc(p.zh)}</span><small>${esc(p.py)}<br>${esc(p.vi)}</small></button>`).join('')}</div>`:''}
+ <p class="note">Câu Hà nói và ảnh Hà chụp được gửi cho AI để trả lời. App không lưu lại và không cho ai xem.</p>`;scrollTo(0,0)}
+
+/* ---------- Khung trò chuyện, dùng chung cho Khách tới quầy và Mie nhắn tin ---------- */
+function talk(o){G=Object.assign({hist:[],n:0,done:[],fix:[],busy:false},o);
+ $('#app').innerHTML=`<div id="talk"><div class="hd"><div class="top"><button class="ib" data-do="home" aria-label="Thoát">✕</button><h1>${esc(o.title)}<small>${esc(o.sub)}</small></h1></div><div class="goals" id="goals"></div></div>
+ <div id="log" aria-live="polite"></div>
+ <div class="dock"><button class="hint" id="hint" data-do="use" hidden></button><form class="say${MIC?'':' nomic'}" id="say">${MIC?`<button type="button" class="mic" data-do="mic" aria-label="Bấm để nói">${ICON.mic}</button>`:''}<input id="ans" autocomplete="off" autocapitalize="off" maxlength="80" placeholder="${MIC?'Nói, hoặc gõ pinyin':'Gõ pinyin hoặc chữ Hán'}" aria-label="Câu trả lời"><button aria-label="Gửi">${ICON.send}</button></form><div style="display:flex;justify-content:space-between"><button class="lnk" data-do="hint">Mie nhắc bài với!</button>${o.kind==='chat'?'<button class="lnk" data-do="end" id="fin" hidden>Xong rồi</button>':''}</div><div class="msg" id="msg"></div></div></div>`;
+ goals();them(o.open);$('#say').onsubmit=e=>{e.preventDefault();send($('#ans').value.trim())}}
+function goals(){$('#goals').innerHTML=(G.goals||[]).map((g,i)=>`<span class="${G.done.includes(i)?'on':''}">${G.done.includes(i)?'✓ ':''}${esc(g)}</span>`).join('')}
+function add(h){const l=$('#log');l.insertAdjacentHTML('beforeend',h);const e=l.lastElementChild;requestAnimationFrame(()=>l.scrollTo(0,l.scrollHeight));return e}
+function them(m){G.hist.push({r:'them',t:m[0]});add(`<div class="b"><div class="av">${G.av}</div><div class="bx"><div class="z">${esc(m[0])}</div><div class="y">${esc(m[1])}</div><div class="v" hidden>${esc(m[2])}</div><div class="acts"><button data-say="${esc(m[0])}">Nghe</button><button data-do="mean">Nghĩa?</button></div></div></div>`);speak(m[0])}
+async function send(t){if(!t||G.busy)return;const g=G;g.busy=true;$('#ans').value='';$('#ans').blur();$('#hint').hidden=true;$('#msg').textContent='';
+ const me=add(`<div class="me">${esc(t)}</div>`),dot=add(`<div class="b"><div class="av">${g.av}</div><div class="bx dots"><i></i><i></i><i></i></div></div>`);
+ let r;try{r=await ai(g.kind,{who:g.ctx||'',goals:g.goals||[],done:g.done,hist:g.hist.slice(-9),answer:t,last:g.kind==='guest'&&g.n>=4})}catch(e){if(G!==g)return;dot.remove();me.remove();$('#ans').value=t;$('#msg').textContent=sorry(e);g.busy=false;return}
+ if(G!==g)return;dot.remove();g.n++;g.hist.push({r:'ha',t});g.busy=false;
+ if(!r.ok&&r.better_zh){g.fix.push(r);add(`<div class="fix t">${esc(r.note_vi)}<br><button data-say="${esc(r.better_zh)}"><span class="zh">${esc(r.better_zh)}</span> 🔊<br>${esc(r.better_pinyin)}</button></div>`)}
+ else add(`<div class="fix">${esc(r.note_vi||'Chuẩn luôn!')}</div>`);
+ if(g.kind==='guest'){(r.done||[]).forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<g.goals.length&&!g.done.includes(i))g.done.push(i)});goals()}
+ g.hint=r.hint_zh?[r.hint_zh,r.hint_pinyin,r.hint_vi]:null;them([r.reply_zh,r.reply_pinyin,r.reply_vi]);
+ if(g.kind==='guest'){if(g.done.length>=g.goals.length||g.n>=5)closing(g,'Xem khách chấm mấy sao')}
+ else{$('#fin').hidden=false;if(g.n===1){const x=reward('chat',15);if(x)toast(`+${x} XP, Mie vui quá trời!`)}if(g.n>=4)closing(g,'Mai nói tiếp nha Mie!')}}
+function closing(g,t){$('.dock').innerHTML=`<button class="btn" data-do="end">${t}</button>`}
+function startGuest(){const c=GUESTS[mod(Math.floor(dayNo()/3)+(st().gx||0),GUESTS.length)];edit(s=>{s.gx=(s.gx||0)+1});talk({kind:'guest',id:c.id,title:c.name,sub:c.who,av:c.av,ctx:c.ctx,open:c.open,goals:c.goals,hint:c.hint})}
+function startChat(){const q=ASK[mod(dayNo(),ASK.length)];talk({kind:'chat',title:'Mie nhắn tin',sub:'Trả lời một câu là được',av:`<img src="${mie('nghe')}" alt="">`,open:q,hint:q[3]})}
+function end(){const g=G;if(!g||g.kind==='chat')return home();
+ const n=g.done.length,stars=2+n,tip=n*10,xp=reward('guest',30);edit(s=>{s.tip+=tip;s.guests[g.id]=Math.max(s.guests[g.id]||0,stars)});G=null;
+ const seen=new Set(),fx=g.fix.filter(f=>!seen.has(f.better_zh)&&seen.add(f.better_zh)).slice(0,3);
+ $('#app').innerHTML=`<div class="end"><img class="m" src="${mie(n===3?'mie-xuatsac':'nhay')}" alt="Mie vui mừng"><div class="stars" aria-label="${stars} trên 5 sao">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div><h2>${n===3?'Khách mê Hà rồi đó!':n===2?'Khách ra về vui vẻ!':'Khách cười tươi rồi nè!'}</h2><p>${tip?`Khách tip <b>${tip} 万越南盾</b>`:'Lần sau khách ghé nữa đó'}${xp?` · +${xp} XP`:''}</p>
+ ${fx.length?`<div class="card"><h3>Mang theo đi làm nè</h3>${fx.map(f=>`<button class="hint" data-say="${esc(f.better_zh)}"><span class="zh">${esc(f.better_zh)}</span> 🔊<br>${esc(f.better_pinyin)}<br>${esc(f.better_vi)}</button>`).join('')}</div>`:''}
+ <div class="stack"><button class="btn" data-do="home">Xong, cảm ơn Mie</button><button class="btn alt" data-go="guest">Tiếp khách khác</button></div></div>`;scrollTo(0,0)}
+
+/* ---------- Chụp là biết ---------- */
+function shrink(img,max,q,sq){const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d');if(sq){const m=Math.min(w,h);c.width=c.height=max;x.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,max,max)}else{const k=Math.min(1,max/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);x.drawImage(img,0,0,c.width,c.height)}return c.toDataURL('image/jpeg',q)}
+async function photo(file){const u=URL.createObjectURL(file),img=new Image();img.src=u;try{await img.decode()}catch(e){URL.revokeObjectURL(u);return toast('Ảnh này Mie mở không được, Hà chọn tấm khác nha!')}
+ const big=shrink(img,768,.75),sm=shrink(img,180,.7,true);URL.revokeObjectURL(u);const g=G={kind:'photo'};
+ const top='<div class="top"><button class="ib" data-do="home" aria-label="Thoát">✕</button><h1>Chụp là biết</h1></div>';
+ $('#app').innerHTML=`${top}<img class="shot" src="${big}" alt="Ảnh Hà vừa chụp"><div class="word"><div class="dots"><i></i><i></i><i></i></div>Mie đang nhìn nè…</div>`;
+ let r;try{r=await ai('photo',{image:big.split(',')[1]})}catch(e){if(G!==g)return;toast(sorry(e));return home()}if(G!==g)return;
+ if(!r.found){$('.word').innerHTML=`<p>${esc(r.mie_vi||'Hình hơi khó nhìn, Hà chụp gần xíu nha!')}</p><br><button class="btn" data-go="photo">Chụp lại</button>`;return}
+ const saved=edit(s=>{s.pics=[{zh:r.zh,py:r.pinyin,vi:r.vi,img:sm},...s.pics.filter(p=>p.zh!==r.zh)].slice(0,30)}),xp=reward('photo',15);
+ $('.word').innerHTML=`<div class="z">${esc(r.zh)}</div><div class="y">${esc(r.pinyin)}</div><div>${esc(r.vi)}</div><p style="color:var(--muted);margin:6px 0 12px">${esc(r.mie_vi)}</p>
+ <button class="hint" data-say="${esc(r.ex_zh)}"><span class="zh">${esc(r.ex_zh)}</span> 🔊<br>${esc(r.ex_pinyin)}<br>${esc(r.ex_vi)}</button><div class="stack"><button class="btn" data-go="photo">Chụp tấm nữa</button><button class="btn alt" data-do="home">Xem bộ sưu tập</button></div>`;
+ speak(r.zh);toast((saved?'Cất vô bộ sưu tập rồi!':'Máy hơi đầy nên chưa cất được')+(xp?` +${xp} XP`:''))}
+$('#cam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)photo(f)};
+
+/* ---------- Bấm nút ---------- */
+let rec=false;
+function mic(b){const m=$('#msg');if(rec){MIC.stop();return}rec=true;b.classList.add('rec');b.innerHTML=ICON.stop;m.textContent='Mie đang nghe, nói xong bấm lần nữa';try{speechSynthesis.cancel()}catch(e){}
+ const off=t=>{rec=false;if(b.isConnected){b.classList.remove('rec');b.innerHTML=ICON.mic;m.textContent=t}};
+ MIC.start(t=>{off('Mie nghe vầy đúng chưa? Đúng thì bấm mũi tên.');if($('#ans'))$('#ans').value=t.slice(0,80)},off)}
+const DO={home,end,mic,hint(){if(!G||!G.hint)return;const h=$('#hint');h.innerHTML=`<span class="zh">${esc(G.hint[0])}</span><br>${esc(G.hint[1])}<br><small>${esc(G.hint[2])} · Bấm để dùng câu này</small>`;h.hidden=false;speak(G.hint[0])},use(){if(G&&G.hint){$('#ans').value=G.hint[0];$('#hint').hidden=true}},mean(b){const v=b.closest('.bx').querySelector('.v');v.hidden=!v.hidden}};
+const GO={guest:startGuest,chat:startChat,photo(){$('#cam').click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data-do],[data-go]');if(!b)return;const d=b.dataset;if(d.say)speak(d.say);else if(d.do)DO[d.do](b);else GO[d.go]()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+}
+</script>
+</body>
+</html>
