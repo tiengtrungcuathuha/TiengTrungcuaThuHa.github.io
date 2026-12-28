@@ -98,6 +98,8 @@ const GAMES={
  chat:{t:'Mie nhắn tin',d:'Mie nhắn Hà đúng một câu. Trả lời một câu là xong!',s:'Trả lời Mie một câu',img:'nghe',b:'Đọc tin của Mie'},
  photo:{t:'Chụp là biết',d:'Chụp đồ vật quanh Hà, Mie nói tiếng Trung gọi là gì.',s:'Chụp đồ vật, học từ',img:'nhay',b:'Chụp một tấm'}};
 const ORDER=['guest','chat','photo'];
+// Trò của hôm nay do trang chính chọn (mieGame trong index.html) rồi ghi lại ở đây
+const todayGame=()=>{const n=st().now;return n&&n.day===today()&&ORDER.includes(n.g)?n.g:ORDER[mod(dayNo(),3)]};
 const GUESTS=[
  {id:'wang',av:'👨‍💼',name:'王先生',who:'Khách VIP hơi khó tính',ctx:'Ông Vương, khách VIP hơi khó tính nhưng dễ vui khi được tiếp lịch sự. Đã đặt trước lúc 8 giờ.',open:['你好！我有预约。','Nǐ hǎo! Wǒ yǒu yùyuē.','Chào cô! Tôi có đặt trước.'],goals:['Chào khách','Hỏi khách họ gì','Mời khách chờ hoặc ngồi'],hint:['欢迎光临！您贵姓？','Huānyíng guānglín! Nín guìxìng?','Chào mừng quý khách! Quý khách họ gì ạ?']},
  {id:'li',av:'👩‍🦱',name:'李女士',who:'Quên mang giày',ctx:'Chị Lý, vui tính, hay quên, hôm nay quên giày golf. Đi giày cỡ 38. Sân cho thuê giày.',open:['你好！我没有带鞋。','Nǐ hǎo! Wǒ méiyǒu dài xié.','Chào em! Chị không mang giày.'],goals:['Đề nghị giúp khách','Hỏi cỡ giày','Nói giá thuê'],hint:['我帮您。您要几号的鞋？','Wǒ bāng nín. Nín yào jǐ hào de xié?','Để em giúp chị. Chị đi giày cỡ mấy?']},
@@ -128,7 +130,14 @@ async function ai(task,body){
 const sorry=e=>e&&e.cap?'Hôm nay Mie nói nhiều khan tiếng rồi, mai chơi tiếp nha!':'Mie nghe chưa rõ, Hà thử lại xíu nha!';
 
 /* ---------- Giọng đọc và micro ---------- */
-function speak(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=((rd('tt5p.v1')||{}).settings||{}).rate==='slow'?.6:.9;const v=s.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang));if(v)u.voice=v;setTimeout(()=>s.speak(u),50)}catch(e){}}
+// Đọc tiếng Trung. Máy không có giọng Trung thì nói rõ, đừng im lặng.
+let utt=null,noVoice=false;const zhV=()=>{const v=speechSynthesis.getVoices();return v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^(zh|cmn)/i.test(x.lang))};
+function speak(t){const bad=()=>{if(!noVoice){noVoice=true;toast('Máy này chưa có giọng đọc tiếng Trung. Hà đọc pinyin giúp Mie nha!')}};
+ if(!('speechSynthesis' in self))return bad();
+ try{const s=speechSynthesis;s.cancel();if(s.paused)s.resume();const u=utt=new SpeechSynthesisUtterance(t);let ok=false;u.lang='zh-CN';u.rate=((rd('tt5p.v1')||{}).settings||{}).rate==='slow'?.6:.9;const v=zhV();if(v)u.voice=v;
+  u.onstart=()=>{ok=true;if(s.getVoices().length&&!zhV())bad()};u.onerror=e=>{if(!/interrupted|canceled/.test(e.error))bad()};setTimeout(()=>s.speak(u),50);setTimeout(()=>{if(!ok&&utt===u&&!s.speaking)bad()},2500)}catch(e){bad()}}
+// iPhone chỉ cho đọc tự động sau khi đã phát tiếng trong một lần bấm
+addEventListener('click',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true,capture:true});
 /* App cài ra màn hình chính iPhone không có sẵn nhận giọng nói, nên ghi âm rồi nhờ máy chủ chuyển thành chữ. */
 const MIC=self.MIE_MIC||(navigator.mediaDevices&&self.MediaRecorder?(()=>{let R=null,kill=0;return {
  async start(done,fail){let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return fail('Micro chưa được phép. Hà gõ cũng được nha!')}
@@ -141,14 +150,14 @@ const MIC=self.MIE_MIC||(navigator.mediaDevices&&self.MediaRecorder?(()=>{let R=
 /* ---------- Tiện ích ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
 /* Tính XP một lần mỗi trò mỗi ngày; trò của ngày hôm nay được thưởng thêm */
-function reward(g,n){const t=today();let got=0;edit(s=>{const p=s.played[t]||{};if(!p[g]){p[g]=1;got=n+(ORDER[mod(dayNo(),3)]===g?20:0);s.xp+=got}s.played={[t]:p}});return got}
+function reward(g,n){const t=today();let got=0;edit(s=>{const p=s.played[t]||{};if(!p[g]){p[g]=1;got=n+(todayGame()===g?20:0);s.xp+=got}s.played={[t]:p}});return got}
 let G=null;
 
 /* ---------- Màn chính ---------- */
-function home(){G=null;if(rec){MIC.stop();rec=false}try{speechSynthesis.cancel()}catch(e){}const s=st(),k=ORDER[mod(dayNo(),3)],g=GAMES[k],nx=GAMES[ORDER[mod(dayNo()+1,3)]],done=(s.played[today()]||{})[k];
+function home(){G=null;if(rec){MIC.stop();rec=false}try{speechSynthesis.cancel()}catch(e){}const s=st(),k=todayGame(),g=GAMES[k],done=(s.played[today()]||{})[k];
  $('#app').innerHTML=`<div class="top"><a class="ib" href="index.html" aria-label="Về màn hình chính">‹</a><h1>Chơi với Mie</h1></div>
  <section class="today"><span class="lab">${done?'Hôm nay xong rồi ✓':'Trò của hôm nay'}</span><h2>${g.t}</h2><p>${g.d}</p><img src="${mie(g.img)}" alt="Bé dê Mie"><button class="btn" data-go="${k}">${done?'Chơi thêm lần nữa':g.b}</button></section>
- <p style="text-align:center;color:var(--muted)">Ngày mai: <b>${nx.t}</b></p>
+ <p style="text-align:center;color:var(--muted)">Bữa sau Mie rủ chơi trò khác, bất ngờ nha!</p>
  <div class="sec">Thích thì chơi thêm</div><div class="row2">${ORDER.filter(o=>o!==k).map(o=>`<button class="mini" data-go="${o}"><img src="${mie(GAMES[o].img)}" alt=""><b>${GAMES[o].t}</b><small>${GAMES[o].s}</small></button>`).join('')}</div>
  ${s.tip?`<div class="jar"><span style="font-size:2rem">💰</span><div><b>${s.tip} 万越南盾</b>Tiền tip khách cho Hà (chơi thôi nha)</div></div>`:''}
  ${s.pics.length?`<div class="sec">Bộ sưu tập của Hà (${s.pics.length})</div><div class="pics">${s.pics.map(p=>`<button class="pic" data-say="${esc(p.zh)}"><img src="${esc(p.img)}" alt=""><span class="zh">${esc(p.zh)}</span><small>${esc(p.py)}<br>${esc(p.vi)}</small></button>`).join('')}</div>`:''}
@@ -172,7 +181,7 @@ async function send(t){if(!t||G.busy)return;const g=G;g.busy=true;$('#ans').valu
  if(g.kind==='guest'){(r.done||[]).forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<g.goals.length&&!g.done.includes(i))g.done.push(i)});goals()}
  g.hint=r.hint_zh?[r.hint_zh,r.hint_pinyin,r.hint_vi]:null;them([r.reply_zh,r.reply_pinyin,r.reply_vi]);
  if(g.kind==='guest'){if(g.done.length>=g.goals.length||g.n>=5)closing(g,'Xem khách chấm mấy sao')}
- else{$('#fin').hidden=false;if(g.n===1){const x=reward('chat',15);if(x)toast(`+${x} XP, Mie vui quá trời!`)}if(g.n>=4)closing(g,'Mai nói tiếp nha Mie!')}}
+ else{$('#fin').hidden=false;if(g.n===1){const x=reward('chat',15);if(x)toast(`+${x} XP, Mie vui quá trời!`)}if(g.n>=4)closing(g,'Bữa sau nói tiếp nha Mie!')}}
 function closing(g,t){$('.dock').innerHTML=`<button class="btn" data-do="end">${t}</button>`}
 function startGuest(){const c=GUESTS[mod(Math.floor(dayNo()/3)+(st().gx||0),GUESTS.length)];edit(s=>{s.gx=(s.gx||0)+1});talk({kind:'guest',id:c.id,title:c.name,sub:c.who,av:c.av,ctx:c.ctx,open:c.open,goals:c.goals,hint:c.hint})}
 function startChat(){const q=ASK[mod(dayNo(),ASK.length)];talk({kind:'chat',title:'Mie nhắn tin',sub:'Trả lời một câu là được',av:`<img src="${mie('nghe')}" alt="">`,open:q,hint:q[3]})}
