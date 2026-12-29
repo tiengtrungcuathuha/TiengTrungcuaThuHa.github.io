@@ -279,6 +279,34 @@ a.evbtn{text-align:center;text-decoration:none}
 .bdg.off .bdg-mie,.bdg.off .bdg-ic{filter:grayscale(1);opacity:.45}
 @media (prefers-reduced-motion: reduce){.miepop{transition:none}}
 </style>
+<style>
+/* Giao diện Tết: chỉ bật khi <html> có class tet (30/1–8/2/2027), xem tetSkin() */
+:root.tet{--bg:#FDE9E4;--surface:#FFFBF5;--surface2:#FADFD6;--ink:#3B1A1D;--muted:#7D5553;--line:#F0C9BE;
+ --jade:#B3202F;--jade-ink:#FFF7E8;--jade-deep:#7E121E;--mand:#F6BC3B;--mand-ink:#4A1A08;--mand-deep:#C98A12;--tone:#9A5B00;--tone-bg:#FFEFC9}
+/* Lúc làm bài dùng xanh lá dong, để đỏ chỉ có nghĩa là "chưa đúng" */
+:root.tet #s-play,:root.tet .fb{--jade:#2C6B3C;--jade-ink:#FFFFFF;--jade-deep:#1C4A28}
+:root.tet .combo,:root.tet .stat.fire .n{color:#B3202F}
+@media (prefers-color-scheme: dark){:root.tet:not([data-theme="light"]){--bg:#1E0F12;--surface:#2B171A;--surface2:#402327;--ink:#FBE9E2;--muted:#C9A29B;--line:#573235;
+ --jade:#F08A8F;--jade-ink:#3A0A10;--jade-deep:#A64A50;--mand:#F6BC3B;--mand-ink:#4A1A08;--mand-deep:#A8730F;--tone:#FFC95C;--tone-bg:#43300F}
+ :root.tet:not([data-theme="light"]) #s-play,:root.tet:not([data-theme="light"]) .fb{--jade:#7CC98C;--jade-ink:#0B2412;--jade-deep:#3F7D4D}
+ :root.tet:not([data-theme="light"]) .combo,:root.tet:not([data-theme="light"]) .stat.fire .n{color:#F6BC3B}}
+#tetTop,#tetFall{display:none}
+.tet #s-home{position:relative}
+.tet #s-home>*{position:relative;z-index:1}
+.tet #s-home .top{min-height:104px;align-items:flex-start;padding-top:10px}
+.tet #s-home .top .iconbtn{background:var(--surface);box-shadow:0 2px 0 var(--line)}
+.tet #s-home #tetTop{display:block;position:absolute;z-index:0;right:-16px;top:-120px;width:230px;height:290px;overflow:hidden;pointer-events:none}
+#tetTop .cd{position:absolute;right:-18px;top:14px;width:218px;transform-origin:100% 40%;animation:tetsway 6s ease-in-out infinite alternate}
+.tet #s-home #tetHac{position:absolute;z-index:2;right:74px;top:26px;width:74px;height:74px;padding:0;border:0;background:none;transform-origin:50% 0;animation:tetsway 3.4s ease-in-out infinite alternate}
+#tetHac img{width:100%;display:block;filter:drop-shadow(0 3px 4px rgba(90,30,40,.3))}
+#tetHac.fly img{animation:tetfly .9s ease-in-out}
+@keyframes tetsway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes tetfly{25%{transform:translateY(-14px) rotate(-12deg) scaleY(.82)}50%{transform:translateY(-20px) rotate(8deg) scaleY(1.08)}75%{transform:translateY(-10px) rotate(-6deg) scaleY(.88)}}
+.tet #s-home #tetFall{display:block;position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#tetFall i{position:absolute;top:-20px;width:11px;height:9px;border-radius:70% 20% 70% 30%;background:#F48FA6;opacity:.8;animation:tetfall linear infinite}
+@keyframes tetfall{to{transform:translate(-90px,108vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#tetTop .cd,.tet #s-home #tetHac,#tetHac.fly img{animation:none}.tet #s-home #tetFall{display:none}}
+</style>
 </head>
 <body>
 <script>window.__appVer='v7';window.addEventListener('load',function(){setTimeout(function(){if(window.__appOK)return;var d=document.getElementById('crash');if(d)return;d=document.createElement('div');d.id='crash';d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#D63B40;color:#fff;padding:12px 14px;border-radius:14px;font:600 15px/1.4 system-ui,sans-serif';d.textContent='App chưa chạy được (bản '+window.__appVer+'). Bấm vào đây để tải lại. Nếu vẫn vậy, chụp màn hình này gửi Tuấn Minh nhé. ['+navigator.userAgent+']';d.onclick=function(){location.reload()};document.body.appendChild(d)},2500)});</script>
@@ -1743,10 +1771,18 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
  return [MIE_STAGES[st][1],st===0?'Mie chờ Hà nè. Vô học 5 phút cùng Mie nha!':'Hà ơi, Mie chờ Hà học cùng nè. Vô học 5 phút với Mie nha!']}
-function renderExtras(){try{processGap();newYearRecap();if(nyGo()||tetGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
+/* Giao diện Tết: tự bật 30/1, tự tắt sau 8/2/2027. Con hạc chỉ có mặt sau khi Hà treo lên cành đào ở ngày thứ 3. */
+function tetSkin(){const t=fmt(NOW()),on=t>='2027-01-30'&&t<='2027-02-08',H=document.documentElement,mt=document.querySelector('meta[name=theme-color]');
+ if(on!==H.classList.contains('tet')){H.classList.toggle('tet',on);if(mt)mt.content=on?'#B3202F':'#0B9A6A'}
+ if(!on)return false;
+ if(!$('#tetTop'))home.insertAdjacentHTML('beforeend','<div id="tetTop" aria-hidden="true"><img class="cd" src="img/tet/canh-dao.webp" alt=""></div><div id="tetFall" aria-hidden="true">'+[8,24,41,58,73,90].map((x,i)=>`<i style="left:${x+12}%;animation-duration:${11+i*37%8}s;animation-delay:-${i*5%13}s;scale:${.7+i%3*.2}"></i>`).join('')+'</div>');
+ if(!$('#tetHac')&&(((X.ev['tet-2027']||{}).a||{}).d||{})[3]){home.insertAdjacentHTML('beforeend','<button id="tetHac" aria-label="Con hạc giấy có cỏ bốn lá"><img src="img/tet/con-hac.webp" alt=""></button>');
+  $('#tetHac').onclick=e=>{const b=e.currentTarget;b.classList.remove('fly');void b.offsetWidth;b.classList.add('fly');toast('Con hạc cỏ bốn lá chúc Hà hôm nay gặp may!')}}
+ return true}
+function renderExtras(){try{const tet=tetSkin();processGap();newYearRecap();if(nyGo()||tetGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
- mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
+ mieBox.innerHTML=`<div class="mie">${tet&&pose!=='ngu'&&pose!=='cho'?'<img class="mie-img" src="img/tet/mie-ao-do.webp" alt="Bé dê Mie mặc áo đỏ Tết">':mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
  tk.textContent=X.tickets?`${X.tickets} vé nghỉ`:`${X.studyDays}/3 ngày tới vé nghỉ`;
  evBox.innerHTML=eventBanner();
  const nb=Object.keys(X.badges).length;$('#trophyD').textContent=`${nb}/12 huy hiệu`+(X.certs.length?` · ${X.certs.length} giấy khen`:'');
