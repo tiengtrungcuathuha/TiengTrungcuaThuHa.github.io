@@ -97,6 +97,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .due.clear{background:var(--ok-bg)}
 .due.clear b{color:var(--ok)}
 .hero-btn{width:100%;min-height:92px;font-family:var(--f-display);font-size:1.6rem;font-weight:800;border-radius:24px;flex-direction:column;gap:0;line-height:1.1}
+.aicard{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 14px;border-radius:20px;background:var(--jade);color:var(--jade-ink);text-decoration:none;box-shadow:0 4px 0 var(--jade-deep);position:relative}.aicard img{width:64px;height:64px;object-fit:contain}.aicard small{display:block;font-size:.82rem}.aicard b{font:800 1.3rem/1.2 var(--f-display)}.aicard i{position:absolute;right:12px;top:-9px;background:#D63B40;color:#fff;border-radius:99px;padding:2px 12px;font:700 .8rem var(--f-body)}
 .hero-btn small{font-family:var(--f-body);font-size:.85rem;font-weight:500;opacity:.85}
 .section-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -309,6 +310,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
   <div id="hDue" class="due"></div>
 
   <button class="btn mand hero-btn" id="quickBtn">Học nhanh 5 phút<small>Trộn từ mới, câu phản xạ và lỗi sai</small></button>
+  <a class="aicard" id="aiCard" href="mie.html" hidden><img src="" alt=""><span><small>Chơi với Mie hôm nay</small><b></b></span><i id="aiNew" hidden>Mới</i></a>
   <button class="btn ghost block" data-go="mine" style="margin-top:12px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm từ mới của bạn</button>
 
   <div class="section-label">Chọn bài để học (chọn nhiều bài để trộn)</div>
@@ -324,7 +326,6 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
     <button class="tile" data-go="lib"><span class="ti"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><span class="t">Xem bài học</span><span class="d">Từ vựng, mẫu câu, ngữ pháp</span></button>
   </div>
   <div class="tiles" style="margin-top:10px">
-    <button class="tile soon" id="tutorTile"><span class="ti"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z"/></svg></span><span class="t">Hỏi gia sư</span><span class="d">Sắp có, khi gắn AI</span></button>
     <button class="tile" data-go="mine"><span class="ti"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="t">Từ của tôi</span><span class="d" id="mineTileD">Tự thêm từ muốn học</span></button>
   </div>
   <div class="tiles" style="margin-top:10px">
@@ -380,7 +381,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
   </div>
   <div class="card">
     <h3>Chấm bằng AI</h3>
-    <p class="muted" style="margin:0">Chưa kết nối. Ở phần Trung → Việt, bạn tự bấm "Mình đúng" hoặc "Mình sai" sau khi xem đáp án mẫu. Khi gắn AI, app sẽ tự chấm theo ý nghĩa và giải thích chỗ sai.</p>
+    <p class="muted" style="margin:0" id="aiNote">Chưa kết nối. Ở phần Trung → Việt, bạn tự bấm "Mình đúng" hoặc "Mình sai" sau khi xem đáp án mẫu. Khi gắn AI, app sẽ tự chấm theo ý nghĩa và giải thích chỗ sai.</p>
   </div>
   <div class="card">
     <h3>Chuyển sang máy khác</h3>
@@ -1247,7 +1248,6 @@ document.addEventListener('click',e=>{
   const zw=e.target.closest('.zw');if(zw&&!LOCK&&!getSelection().toString()){openLookupWord(zw.dataset.w);return}
 });
 $('#soundCheck').onclick=()=>{speak('你好！');setTimeout(()=>{if(hasTTS&&zhVoice)toast('Nếu nghe thấy "nǐ hǎo" là âm thanh ổn rồi')},300)};
-$('#tutorTile').onclick=()=>toast('Hỏi gia sư sẽ có khi gắn AI vào app');
 
 /* ================= MÀN HÌNH CHÍNH ================= */
 function renderHome(){
@@ -1377,12 +1377,13 @@ function resolveSentVZ(it,r,typed,timeout){answered=true;LOCK=false;stopTimer();
   if(r&&ok&&r.notone)note='Chuẩn rồi! Lần sau thử gõ thêm số thanh (wo3 hen3 hao3) để luyện thanh điệu nhé.';
   showFb(cls,head+(xp?` <small style="font-size:.9rem">+${xp} XP</small>`:''),(typed?`<div class="note">Bạn gõ: <b>${esc(typed)}</b></div>`:'')+ansBox(s.h,s.p,s.m,pyh)+(note?`<div class="note">${note}</div>`:''));
   setTimeout(()=>speak(s.h),400)}
-/* AI chấm câu: thử tối đa 3 lần, mỗi lần chờ tối đa 12 giây. Lỗi hoặc quá tải thì trả về null để app chuyển sang tự chấm, không bao giờ đứng. */
-const AI_URL=''; // sẽ điền địa chỉ trạm trung gian khi gắn Claude API
+/* AI chấm câu: thử tối đa 2 lần, mỗi lần chờ tối đa 15 giây. Lỗi hoặc quá tải thì trả về null để app chuyển sang tự chấm, không bao giờ đứng. */
+const AI_SERVER='https://ha-oi-thong-bao.tuanminh270522.workers.dev/ai';
+let AI_URL=''; // chỉ bật khi máy chủ báo AI đã sẵn sàng (xem initAI), chưa sẵn sàng thì tự chấm như cũ
 async function askAI(payload){if(!AI_URL)return null;
-  for(let i=0;i<3;i++){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+  for(let i=0;i<2;i++){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);
       const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});clearTimeout(t);
-      if(r.ok)return await r.json();if(r.status<500&&r.status!==429)return null}catch(e){}
+      if(r.ok){const o=await r.json();return o&&o.data}if(r.status<500&&r.status!==429)return null}catch(e){}
     await new Promise(res=>setTimeout(res,800*(i+1)))}return null}
 async function resolveSentZV(it,typed,timeout){const s=SN[it.id];stopTimer();
   const acc=[s.m,...(s.vi||[])].map(normVi);
@@ -1390,12 +1391,12 @@ async function resolveSentZV(it,typed,timeout){const s=SN[it.id];stopTimer();
   if(timeout||!typed)return finishZV(it,false,typed,timeout?'Hết giờ rồi!':'');
   answered=true;
   if(AI_URL){showFb('self','Gia sư đang chấm…','<div class="note">Chờ chút nhé.</div>',true);
-    const ai=await askAI({task:'grade_zh_vi',zh:s.h,pinyin:s.p,model:s.m,answer:typed});
-    if(ai&&typeof ai.correct==='boolean')return finishZV(it,ai.correct,typed,ai.explain||'');
+    const ai=await askAI({task:'grade',zh:s.h,model:s.m,answer:typed});
+    if(ai&&typeof ai.correct==='boolean')return finishZV(it,ai.correct,typed,esc(ai.explain||''));
     toast('Gia sư đang bận, bạn tự chấm giúp nhé')}
   // Tự chấm (khi chưa có AI hoặc AI lỗi)
   LOCK=false;
-  showFb('self','Bạn tự chấm nhé',`<div class="note">Bạn gõ: <b>${esc(typed)}</b></div>`+ansBox(s.h,s.p,s.m)+`<div class="note">Đúng ý là được, không cần giống từng chữ. Khi gắn AI, app sẽ tự chấm và giải thích.</div>
+  showFb('self','Bạn tự chấm nhé',`<div class="note">Bạn gõ: <b>${esc(typed)}</b></div>`+ansBox(s.h,s.p,s.m)+`<div class="note">Đúng ý là được, không cần giống từng chữ.</div>
     <div class="selfbtns"><button class="btn ghost" id="selfBad">Mình sai</button><button class="btn" id="selfOk">Mình đúng</button></div>`,true);
   $('#selfOk').onclick=()=>finishZV(it,true,typed,'');$('#selfBad').onclick=()=>finishZV(it,false,typed,'')}
 function finishZV(it,ok,typed,msg){answered=true;LOCK=false;const s=SN[it.id];const xp=scoreAnswer(it,ok,false);
@@ -1796,11 +1797,30 @@ const _finish=finish;finish=function(early){const s=SES;_finish(early);
   const a=$('#sumArea');const g=document.createElement('div');g.className='sum-mie';g.innerHTML=mieHTML(early?'cho':'nhay');a.insertBefore(g,a.firstChild)}catch(e){}};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cert]');if(c){openCert(+c.dataset.cert)}});
 // Xuất / nhập dữ liệu: gộp thêm phần sự kiện, huy hiệu
-$('#exportBtn').addEventListener('click',()=>{try{const box=$('#exportBox');const o=JSON.parse(box.value);o.extras=X;box.value=JSON.stringify(o)}catch(e){}});
-$('#importBtn').addEventListener('click',function(){try{const o=JSON.parse($('#importBox').value||'null');if(o&&o.extras){X=Object.assign(clone(XDEF),o.extras);saveX()}}catch(e){}},true);
+$('#exportBtn').addEventListener('click',()=>{try{const box=$('#exportBox');const o=JSON.parse(box.value);o.extras=X;o.ai=aiSt();box.value=JSON.stringify(o)}catch(e){}});
+$('#importBtn').addEventListener('click',function(){try{const o=JSON.parse($('#importBox').value||'null');if(o&&o.ai)localStorage.setItem(AIKEY,JSON.stringify(o.ai));if(o&&o.extras){X=Object.assign(clone(XDEF),o.extras);saveX()}}catch(e){}},true);
 if(PREVIEW&&!X.certs.length){X.certs.push({kind:'giay',ev:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',stars:312,date:fmt(NOW()),seen:false});X.badges.first=X.badges.first||fmt(NOW());saveX()}
 // Quay lại từ trang sự kiện bằng nút Back: nạp lại để không ghi đè sao vừa gom
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+/* ---------- AI: thẻ Chơi với Mie, màn Mie khoe chức năng mới, cộng XP kiếm được ở mie.html ---------- */
+const AIKEY='ha.ai.v1',aiSt=()=>{try{return JSON.parse(localStorage.getItem(AIKEY)||'null')||{}}catch(e){return{}}},aiEdit=f=>{try{const s=aiSt();f(s);localStorage.setItem(AIKEY,JSON.stringify(s))}catch(e){}};
+const AIG=[['Khách tới quầy','mie-letan'],['Mie nhắn tin','mie-nhantin'],['Chụp là biết','mie-chuphinh']];
+// Mỗi ngày một trò ngẫu nhiên, không trùng hôm trước. n = số ngày từ 28/12/2026. Giống hệt mieGame trong mie.html, sửa thì sửa cả hai.
+const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)&1))%3}return g};
+// XP từ trò chơi chỉ cộng vào tổng: không tính là đã học, không giữ chuỗi ngày, không tính mục tiêu hôm nay
+function aiXp(){const n=+aiSt().xp||0;if(n>0){aiEdit(s=>{s.xp=0});S.xp+=n;save()}}
+function aiIntro(){if(document.querySelector('.wbk,.upg')||$('#s-home').hidden){setTimeout(aiIntro,2500);return}aiEdit(s=>{s.intro=1}); // màn khác đang mở thì chờ
+ const o=document.createElement('div');o.className='wbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mie khoe trò mới');
+ o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, giờ Mie có ba trò mới: tiếp khách ở quầy, nhắn tin với Mie, chụp hình học chữ. Mỗi ngày Mie rủ một trò bất ngờ, chừng 2 phút. Hôm nào thích thì chơi, chơi là có thêm XP!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
+ document.body.appendChild(o);o.querySelector('a').onclick=()=>aiEdit(s=>{s.opened=1});o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
+// Chưa mở cho Hà: chỉ link có ?thu-ai=1 mới thấy AI. Thử trên iPhone xong thì đổi thành true.
+const AI_OPEN=false;
+async function initAI(){aiXp();if(!AI_OPEN&&!/[?&]thu-ai=1/.test(location.search))return;let o;try{o=await (await fetch(AI_SERVER)).json()}catch(e){return}if(!o||!o.on)return;
+ AI_URL=AI_SERVER;$('#aiNote').textContent='Đang bật. Ở phần Trung → Việt, câu nào Hà gõ khác đáp án mẫu thì AI chấm theo ý. Câu trả lời chỉ gửi đi để chấm, app không lưu lại. Mất mạng thì Hà tự chấm như cũ.';
+ const g=AIG[mieGame(dDiff('2026-12-28',fmt(NOW())))];const c=$('#aiCard');
+ c.querySelector('img').src='img/mie/'+g[1]+'.webp';c.querySelector('b').textContent=g[0];$('#aiNew').hidden=!!aiSt().opened;c.hidden=false;c.onclick=()=>aiEdit(s=>{s.opened=1});
+ if(!aiSt().intro)setTimeout(aiIntro,1200)}
+initAI();
 show('home');window.__extrasOK=1;
 }catch(err){try{console.error('extras',err)}catch(e){}}})();
 </script>
