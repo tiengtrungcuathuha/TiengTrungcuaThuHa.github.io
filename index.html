@@ -1665,7 +1665,7 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
 const EVENTS=[{id:'noel-2026',name:'Mùa Giáng Sinh của Mie',zh:'圣诞快乐',start:'2026-12-15',end:'2026-12-25',demo:5,missions:[],noel:'noel.html'},
  {id:'newyear-2027',name:'Chào năm mới 2027',zh:'新年快乐',start:'2026-12-26',end:'2027-01-01',demo:3,x2:'2027-01-01',count:'2027-01-01',page:'nammoi.html',btn:'Đón năm mới với Mie 🎆',bg:'linear-gradient(135deg,#2B1E78,#B03A8C)',
   missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]},
- {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Bà gọi điện hỏi bao giờ Hà về ăn Tết đấy!',page:'tet.html',btn:'Về nhà ông bà 🌸',bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
+ {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Mie xếp ba lô xong rồi, mình về quê ăn Tết nha!',page:'tet.html',btn:'Về quê với Mie 🌸',bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
   missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:20,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:10,need:'combo10'}]}];
 if(PREVIEW){const t=fmt(NOW());EVENTS.push({id:'thu',name:'Sự kiện chơi thử',zh:'试一试',start:dAdd(t,-1),end:dAdd(t,1),demo:3,missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'},{id:'rev',text:'Ôn lỗi sai 1 lượt',pts:30,need:'review'},{id:'tone',text:'Gõ đúng thanh điệu 8 câu',pts:40,need:'tone8'}]},
  {id:'sap',name:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',start:dAdd(t,2),end:dAdd(t,4),demo:3,missions:[]})}
