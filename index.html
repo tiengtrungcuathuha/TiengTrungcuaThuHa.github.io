@@ -256,6 +256,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 .evb b{font-family:var(--f-display);font-size:1.15rem;line-height:1.2}
 .evb small{font-size:.86rem;line-height:1.4;opacity:.95}
 .evcd{display:flex;gap:6px}.evcd span{flex:1;background:rgba(255,255,255,.22);border-radius:10px;padding:4px 0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.evcd i{display:block;font-style:normal;font-size:.65rem;font-weight:500}
+a.evbtn{text-align:center;text-decoration:none}
 .evbtn{border:0;border-radius:12px;padding:10px;font:inherit;font-weight:700;background:#fff;color:#14302A;min-height:44px}
 .evbar{height:10px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden}.evbar i{display:block;height:100%;background:#fff;border-radius:6px}
 .evtiers{display:flex;justify-content:space-between;font-size:.7rem;opacity:.9}
@@ -277,6 +278,34 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
 .bdg b{font-size:.82rem;line-height:1.25}.bdg small{font-size:.7rem;color:var(--muted);line-height:1.3}
 .bdg.off .bdg-mie,.bdg.off .bdg-ic{filter:grayscale(1);opacity:.45}
 @media (prefers-reduced-motion: reduce){.miepop{transition:none}}
+</style>
+<style>
+/* Giao diện Tết: chỉ bật khi <html> có class tet (30/1–8/2/2027), xem tetSkin() */
+:root.tet{--bg:#FDE9E4;--surface:#FFFBF5;--surface2:#FADFD6;--ink:#3B1A1D;--muted:#7D5553;--line:#F0C9BE;
+ --jade:#B3202F;--jade-ink:#FFF7E8;--jade-deep:#7E121E;--mand:#F6BC3B;--mand-ink:#4A1A08;--mand-deep:#C98A12;--tone:#9A5B00;--tone-bg:#FFEFC9}
+/* Lúc làm bài dùng xanh lá dong, để đỏ chỉ có nghĩa là "chưa đúng" */
+:root.tet #s-play,:root.tet .fb{--jade:#2C6B3C;--jade-ink:#FFFFFF;--jade-deep:#1C4A28}
+:root.tet .combo,:root.tet .stat.fire .n{color:#B3202F}
+@media (prefers-color-scheme: dark){:root.tet:not([data-theme="light"]){--bg:#1E0F12;--surface:#2B171A;--surface2:#402327;--ink:#FBE9E2;--muted:#C9A29B;--line:#573235;
+ --jade:#F08A8F;--jade-ink:#3A0A10;--jade-deep:#A64A50;--mand:#F6BC3B;--mand-ink:#4A1A08;--mand-deep:#A8730F;--tone:#FFC95C;--tone-bg:#43300F}
+ :root.tet:not([data-theme="light"]) #s-play,:root.tet:not([data-theme="light"]) .fb{--jade:#7CC98C;--jade-ink:#0B2412;--jade-deep:#3F7D4D}
+ :root.tet:not([data-theme="light"]) .combo,:root.tet:not([data-theme="light"]) .stat.fire .n{color:#F6BC3B}}
+#tetTop,#tetFall{display:none}
+.tet #s-home{position:relative}
+.tet #s-home>*{position:relative;z-index:1}
+.tet #s-home .top{min-height:104px;align-items:flex-start;padding-top:10px}
+.tet #s-home .top .iconbtn{background:var(--surface);box-shadow:0 2px 0 var(--line)}
+.tet #s-home #tetTop{display:block;position:absolute;z-index:0;right:-16px;top:-120px;width:230px;height:290px;overflow:hidden;pointer-events:none}
+#tetTop .cd{position:absolute;right:-18px;top:14px;width:218px;transform-origin:100% 40%;animation:tetsway 6s ease-in-out infinite alternate}
+.tet #s-home #tetHac{position:absolute;z-index:2;right:74px;top:26px;width:74px;height:74px;padding:0;border:0;background:none;transform-origin:50% 0;animation:tetsway 3.4s ease-in-out infinite alternate}
+#tetHac img{width:100%;display:block;filter:drop-shadow(0 3px 4px rgba(90,30,40,.3))}
+#tetHac.fly img{animation:tetfly .9s ease-in-out}
+@keyframes tetsway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes tetfly{25%{transform:translateY(-14px) rotate(-12deg) scaleY(.82)}50%{transform:translateY(-20px) rotate(8deg) scaleY(1.08)}75%{transform:translateY(-10px) rotate(-6deg) scaleY(.88)}}
+.tet #s-home #tetFall{display:block;position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+#tetFall i{position:absolute;top:-20px;width:11px;height:9px;border-radius:70% 20% 70% 30%;background:#F48FA6;opacity:.8;animation:tetfall linear infinite}
+@keyframes tetfall{to{transform:translate(-90px,108vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#tetTop .cd,.tet #s-home #tetHac,#tetHac.fly img{animation:none}.tet #s-home #tetFall{display:none}}
 </style>
 </head>
 <body>
@@ -1635,7 +1664,9 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
    missions: [{id, text, pts, need}] với need là 'round' | 'combo10' | 'review' | 'tone8' | 'quick'. */
 const EVENTS=[{id:'noel-2026',name:'Mùa Giáng Sinh của Mie',zh:'圣诞快乐',start:'2026-12-15',end:'2026-12-25',demo:5,missions:[],noel:'noel.html'},
  {id:'newyear-2027',name:'Chào năm mới 2027',zh:'新年快乐',start:'2026-12-26',end:'2027-01-01',demo:3,x2:'2027-01-01',count:'2027-01-01',page:'nammoi.html',btn:'Đón năm mới với Mie 🎆',bg:'linear-gradient(135deg,#2B1E78,#B03A8C)',
-  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]}];
+  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]},
+ {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Mie xếp ba lô xong rồi, mình về quê ăn Tết nha!',page:'tet.html',btn:'Về quê với Mie 🌸',cert:{frame:'khung-tet',stroke:'#8E1420',ink:'#5A2A22',muted:'#A0604E',name:'#C4262E',zhc:'#B07A10',seal:'福',by:'Thân tặng bạn nhỏ chăm học nhất làng',giay:['Đã cùng Mie về quê ăn Tết thật vui','và gom được {n} sao chăm học.','Năm mới nói tiếng Trung thật giỏi nha!'],bang:['Đã chăm học suốt mấy ngày Tết ở quê','và gom được tận {n} sao.','Mie tự hào về Hà nhất làng!']},bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
+  missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:20,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:10,need:'combo10'}]}];
 if(PREVIEW){const t=fmt(NOW());EVENTS.push({id:'thu',name:'Sự kiện chơi thử',zh:'试一试',start:dAdd(t,-1),end:dAdd(t,1),demo:3,missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'},{id:'rev',text:'Ôn lỗi sai 1 lượt',pts:30,need:'review'},{id:'tone',text:'Gõ đúng thanh điệu 8 câu',pts:40,need:'tone8'}]},
  {id:'sap',name:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',start:dAdd(t,2),end:dAdd(t,4),demo:3,missions:[]})}
 const TIERS=[[400,'bang','Bằng khen'],[250,'giay','Giấy khen'],[100,'badge','Huy hiệu sự kiện']];
@@ -1658,14 +1689,16 @@ function nyClock(){const s=Math.max(0,Math.floor((new Date(2027,0,1)-NOW())/1000
 /* Vài giây trước giao thừa, hoặc lần đầu vào app trong ngày 1/1: sang trang Năm mới để pháo hoa tự bắn. Chỉ 1 lần, không cắt ngang lúc đang học. */
 /* a.show: 1 = đã xem lúc giao thừa (trước 5 giờ sáng), 2 = đã xem khi mở app ban ngày 1/1. Xem lúc giao thừa rồi thì sáng ra vẫn bắn thêm một lần. */
 function nyGo(){try{const l=new Date(2027,0,1)-NOW(),k=l<=-18e6?2:1;if(home.hidden||l>12000||l<=-864e5||(((X.ev['newyear-2027']||{}).a||{}).show||0)>=k||+sessionStorage.getItem('nyGo')>=k)return false;sessionStorage.setItem('nyGo',k);location.href='nammoi.html';return true}catch(e){return false}}
-setInterval(()=>{if(nyGo())return;const c=document.getElementById('nyClk');if(!c)return;if(fmt(NOW())>='2027-01-01')evBox.innerHTML=eventBanner();else c.innerHTML=nyClock()},1000);
+/* Giao thừa Tết: sát 0 giờ hoặc lần đầu mở app sáng mùng 1 thì tự vào trang xem pháo hoa */
+function tetGo(){try{const l=new Date(2027,1,6)-NOW(),k=l<=-18e6?2:1;if(home.hidden||l>12000||l<=-864e5||(((X.ev['tet-2027']||{}).a||{}).show||0)>=k||+sessionStorage.getItem('tetGo')>=k)return false;sessionStorage.setItem('tetGo',k);location.href='tet.html';return true}catch(e){return false}}
+setInterval(()=>{if(nyGo()||tetGo())return;const c=document.getElementById('nyClk');if(!c)return;if(fmt(NOW())>='2027-01-01')evBox.innerHTML=eventBanner();else c.innerHTML=nyClock()},1000);
 function eventCard(){const t=fmt(NOW());
  const live=activeEvents(t)[0];if(live){const st=evState(live.id);const next=TIERS.slice().reverse().find(x=>st.stars<x[0]);
   const ms=(live.missions||[]).map(m=>{const ok=st.done[m.id+'@'+t];return `<div class="evm${ok?' ok':''}"><span class="grow">${esc(m.text)}</span><b>+${m.pts*(live.x2===t?2:1)} sao</b></div>`}).join('');
   const pg=live.noel||live.page,pgBtn=pg?`<a class="evbtn" href="${pg}">${live.btn||'Vào sự kiện Giáng Sinh 🎄'}</a>`:'';const cd=live.count?dDiff(t,live.count):-1;const cdT=cd>1?`Còn ${cd} ngày nữa là tới năm mới! `:cd===1?'Đồng hồ đang chạy tới 2027 nè, đúng 0 giờ có pháo hoa! ':cd===0?'Năm mới tới rồi, hôm nay sao nhân đôi! ':'';return `<div class="evb live"${live.bg?` style="background:${live.bg}"`:''}><b>${esc(live.name)} ${esc(live.zh||'')}</b><small>${cdT}Hà đang có ${st.stars} sao.${next?` Thêm ${next[0]-st.stars} sao nữa là có ${next[2].toLowerCase()} rồi đó.`:' Đủ bằng khen luôn rồi, quá đỉnh!'}</small>${cd===1?`<div class="evcd" id="nyClk">${nyClock()}</div>`:''}<div class="evbar"><i style="width:${Math.min(100,st.stars/4)}%"></i></div><div class="evtiers"><span>Huy hiệu 100</span><span>Giấy khen 250</span><span>Bằng khen 400</span></div>${pgBtn}${ms}<small>${pg?'Vào trang sự kiện để cùng Mie làm nhiệm vụ mỗi ngày':'Nhiệm vụ làm mới mỗi ngày'}, hết hạn ngày ${live.end.split('-').reverse().join('/')}.</small></div>`}
  const soon=EVENTS.find(e=>t<e.start&&dDiff(t,e.start)<=(e.demo||3));
  if(soon){const ms=dParse(soon.start)-NOW();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-  const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:soon.page?'':`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>Sắp tới rồi! Hà ngó thử cho quen nha.</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
+  const sbtn=soon.noel?`<a class="evbtn" href="${soon.noel}">Ngó thử một chút 🎄</a>`:soon.page?'':`<button class="evbtn" data-mode="quick">Chơi thử</button>`;return `<div class="evb soon"><b>${esc(soon.name)} ${esc(soon.zh||'')}</b><small>${soon.tease||'Sắp tới rồi! Hà ngó thử cho quen nha.'}</small><div class="evcd"><span>${d}<i>ngày</i></span><span>${h}<i>giờ</i></span><span>${m}<i>phút</i></span></div>${sbtn}</div>`}
  return ''}
 
 /* ---------- Giấy khen, bằng khen: vẽ thành ảnh PNG ---------- */
@@ -1675,21 +1708,23 @@ function fitT(x,txt,max,size,font){let s=size;do{x.font=font.replace('{s}',s);s-
 function star(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()}
 function flowerSeal(x,cx,cy,r,text){x.save();x.translate(cx,cy);x.rotate(-.15);x.fillStyle='rgba(214,59,64,.92)';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;x.moveTo(0,0);x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,r*.48,0,Math.PI*2)}x.fill();x.beginPath();x.arc(0,0,r*.72,0,Math.PI*2);x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(0,0,r*.62,0,Math.PI*2);x.stroke();x.fillStyle='#fff';x.font=`900 ${r*.5}px "Noto Serif SC","Noto Sans SC",serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,0,4);x.restore()}
 async function drawCert(cert){const bang=cert.kind==='bang';
- try{if(document.fonts&&document.fonts.load)await Promise.all(['900 44px "Noto Serif SC"','800 80px "Baloo 2"','700 100px "Dancing Script"','500 34px "Be Vietnam Pro"','700 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Giấy khen Bằng Hà 奖状荣誉证书优秀第一咩咩学堂')))}catch(e){}
- const bg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/khung-'+(bang?'bangkhen':'giaykhen')+'.jpg'});
+ try{if(document.fonts&&document.fonts.load)await Promise.all(['900 44px "Noto Serif SC"','800 80px "Baloo 2"','700 100px "Dancing Script"','500 34px "Be Vietnam Pro"','700 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Giấy khen Bằng Hà 奖状荣誉证书优秀第一福咩咩学堂')))}catch(e){}
+ const T=(EVENTS.find(e=>e.name===cert.ev)||{}).cert,own=T?await svgImg('img/'+T.frame+'.jpg'):null,bg=own||await svgImg('img/khung-'+(bang?'bangkhen':'giaykhen')+'.jpg');
  if(!bg)return drawCertCanvas(cert);
  const name=X.name||'Thu Hà',W=1491,H=1055,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(bg,0,0,W,H);
  const o=bang?{rib:225,ribTxt:'BẰNG KHEN',stroke:'#7A2BB0',ink:'#4A2A6A',muted:'#8A6AA8',name:'#B0308A',zh:'荣誉证书',zhc:'#B07A10',seal:[1245,762,66],sealT:'第一',top:340}
   :{rib:192,ribTxt:'GIẤY KHEN',stroke:'#D2557A',ink:'#5A3A45',muted:'#A0707E',name:'#E0507A',zh:'奖  状',zhc:'#E0507A',seal:[1263,768,60],sealT:'优秀',top:330};
+ if(own)Object.assign(o,{rib:192,top:330,stroke:T.stroke,ink:T.ink,muted:T.muted,name:T.name,zhc:T.zhc,seal:[1263,768,78],sealT:T.seal});
  const fit=(t,max,size,font)=>{let z=size;do{x.font=font.replace('{s}',z);z-=2}while(x.measureText(t).width>max&&z>12)};
  x.textAlign='center';x.textBaseline='middle';
  fit(o.ribTxt,560,84,'800 {s}px "Baloo 2",sans-serif');x.lineJoin='round';x.lineWidth=10;x.strokeStyle=o.stroke;x.strokeText(o.ribTxt,745,o.rib+6);x.fillStyle='#fff';x.fillText(o.ribTxt,745,o.rib+6);
  x.textBaseline='alphabetic';x.fillStyle=o.muted;x.font='700 26px "Be Vietnam Pro",sans-serif';x.fillText('咩咩学堂 · LỚP HỌC CỦA BÉ DÊ MIE',745,o.top);
  x.fillStyle=o.zhc;x.font='900 42px "Noto Serif SC","Noto Sans SC",serif';x.fillText(o.zh,745,o.top+52);
- x.fillStyle=o.ink;x.font='500 32px "Be Vietnam Pro",sans-serif';x.fillText('Thân tặng bạn nhỏ chăm học',745,o.top+108);
+ x.fillStyle=o.ink;x.font='500 32px "Be Vietnam Pro",sans-serif';x.fillText(own?T.by:'Thân tặng bạn nhỏ chăm học',745,o.top+108);
  fit(name,600,104,'700 {s}px "Dancing Script",cursive');x.fillStyle=o.name;x.fillText(name,745,o.top+215);
  x.strokeStyle=bang?'#E3B23C':'#F4B63E';x.lineWidth=4;x.beginPath();x.moveTo(545,o.top+240);x.quadraticCurveTo(745,o.top+262,945,o.top+240);x.stroke();
  const L=bang?['Đã xuất sắc vượt qua sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Quá đỉnh luôn, Mie tự hào về Hà lắm!']:['Đã chăm chỉ hoàn thành sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Sắp nói tiếng Trung như gió rồi nha!'];
+ if(own)T[bang?'bang':'giay'].forEach((l,i)=>L[i]=l.replace('{n}',cert.stars));
  x.fillStyle=o.ink;x.textAlign='center';L.forEach((l,i)=>{fit(l,560,32,'500 {s}px "Be Vietnam Pro",sans-serif');x.fillText(l,775,o.top+305+i*46)});
  const [yy,mm,dd]=cert.date.split('-');x.fillStyle=o.muted;x.font='500 25px "Be Vietnam Pro",sans-serif';x.fillText('Ngày '+(+dd)+' tháng '+(+mm)+' năm '+yy,775,o.top+448);
  x.font='700 24px "Be Vietnam Pro",sans-serif';x.fillText('Thầy chủ nhiệm',880,o.top+492);x.fillStyle=o.ink;x.font='700 52px "Dancing Script",cursive';x.fillText('Tuấn Minh',880,o.top+548);
@@ -1738,10 +1773,18 @@ function mieState(){const t=fmt(NOW()),h=NOW().getHours(),st=mieStage();const st
  if(studied)return [st>=2?'gamco':MIE_STAGES[st][1],pick(['Mie ăn no rồi, cảm ơn Hà nha!','Hôm nay Hà chăm ghê, Mie vui quá.','No căng bụng luôn! Mai học tiếp nha Hà.'])];
  if(h>=20)return ['ngu','Mie buồn ngủ rồi mà vẫn chờ Hà. Học 5 phút cho Mie ăn rồi đi ngủ nha.'];
  return [MIE_STAGES[st][1],st===0?'Mie chờ Hà nè. Vô học 5 phút cùng Mie nha!':'Hà ơi, Mie chờ Hà học cùng nè. Vô học 5 phút với Mie nha!']}
-function renderExtras(){try{processGap();newYearRecap();if(nyGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
+/* Giao diện Tết: tự bật 30/1, tự tắt sau 8/2/2027. Con hạc chỉ có mặt sau khi Hà treo lên cành đào ở ngày thứ 3. */
+function tetSkin(){const t=fmt(NOW()),on=t>='2027-01-30'&&t<='2027-02-08',H=document.documentElement,mt=document.querySelector('meta[name=theme-color]');
+ if(on!==H.classList.contains('tet')){H.classList.toggle('tet',on);if(mt)mt.content=on?'#B3202F':'#0B9A6A'}
+ if(!on)return false;
+ if(!$('#tetTop'))home.insertAdjacentHTML('beforeend','<div id="tetTop" aria-hidden="true"><img class="cd" src="img/tet/canh-dao.webp" alt=""></div><div id="tetFall" aria-hidden="true">'+[8,24,41,58,73,90].map((x,i)=>`<i style="left:${x+12}%;animation-duration:${11+i*37%8}s;animation-delay:-${i*5%13}s;scale:${.7+i%3*.2}"></i>`).join('')+'</div>');
+ if(!$('#tetHac')&&(((X.ev['tet-2027']||{}).a||{}).d||{})[3]){home.insertAdjacentHTML('beforeend','<button id="tetHac" aria-label="Con hạc giấy có cỏ bốn lá"><img src="img/tet/con-hac.webp" alt=""></button>');
+  $('#tetHac').onclick=e=>{const b=e.currentTarget;b.classList.remove('fly');void b.offsetWidth;b.classList.add('fly');toast('Con hạc cỏ bốn lá chúc Hà hôm nay gặp may!')}}
+ return true}
+function renderExtras(){try{const tet=tetSkin();processGap();newYearRecap();if(nyGo()||tetGo())return;evAward();if(!X.upg2&&Object.keys(X.badges).length){try{if(!sessionStorage.getItem('upgShown')){sessionStorage.setItem('upgShown','1');setTimeout(trophyUpgrade,400)}}catch(e){}}else if(X.back===fmt(NOW())){try{if(!sessionStorage.getItem('wbShown')){sessionStorage.setItem('wbShown','1');setTimeout(()=>welcomeBack(X.backN||3),500)}}catch(e){}}
  const [pose,msg]=mieState();const st=mieStage();const nx=MIE_STAGES[st+1];
  const note=X.note&&X.note.day===fmt(NOW())?`<div class="mienote ${X.note.kind}">${esc(X.note.text)}</div>`:'';
- mieBox.innerHTML=`<div class="mie">${mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
+ mieBox.innerHTML=`<div class="mie">${tet&&pose!=='ngu'&&pose!=='cho'?'<img class="mie-img" src="img/tet/mie-ao-do.webp" alt="Bé dê Mie mặc áo đỏ Tết">':mieHTML(pose)}<div class="grow"><b>Bé dê Mie · ${MIE_STAGES[st][2]}</b><small>${esc(msg)}</small>${nx?`<div class="miebar"><i style="width:${Math.min(100,(S.xp-MIE_STAGES[st][0])/(nx[0]-MIE_STAGES[st][0])*100)}%"></i></div><small class="muted">Còn ${nx[0]-S.xp} XP nữa là Mie lớn thêm</small>`:''}</div></div>`+note;mieBox.insertAdjacentHTML('beforeend',pushAskHTML());bindPushAsk();
  tk.textContent=X.tickets?`${X.tickets} vé nghỉ`:`${X.studyDays}/3 ngày tới vé nghỉ`;
  evBox.innerHTML=eventBanner();
  const nb=Object.keys(X.badges).length;$('#trophyD').textContent=`${nb}/12 huy hiệu`+(X.certs.length?` · ${X.certs.length} giấy khen`:'');
