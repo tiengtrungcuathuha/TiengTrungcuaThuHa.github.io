@@ -1665,7 +1665,7 @@ function processGap(){const t=fmt(NOW());if(X.lastSeen===t)return;X.lastSeen=t;
 const EVENTS=[{id:'noel-2026',name:'Mùa Giáng Sinh của Mie',zh:'圣诞快乐',start:'2026-12-15',end:'2026-12-25',demo:5,missions:[],noel:'noel.html'},
  {id:'newyear-2027',name:'Chào năm mới 2027',zh:'新年快乐',start:'2026-12-26',end:'2027-01-01',demo:3,x2:'2027-01-01',count:'2027-01-01',page:'nammoi.html',btn:'Đón năm mới với Mie 🎆',bg:'linear-gradient(135deg,#2B1E78,#B03A8C)',
   missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'}]},
- {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Mie xếp ba lô xong rồi, mình về quê ăn Tết nha!',page:'tet.html',btn:'Về quê với Mie 🌸',bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
+ {id:'tet-2027',name:'Về quê ăn Tết',zh:'回家过年',start:'2027-01-30',end:'2027-02-08',demo:3,x2:'2027-02-06',tease:'Mie xếp ba lô xong rồi, mình về quê ăn Tết nha!',page:'tet.html',btn:'Về quê với Mie 🌸',cert:{frame:'khung-tet',stroke:'#8E1420',ink:'#5A2A22',muted:'#A0604E',name:'#C4262E',zhc:'#B07A10',seal:'福',by:'Thân tặng bạn nhỏ chăm học nhất làng',giay:['Đã cùng Mie về quê ăn Tết thật vui','và gom được {n} sao chăm học.','Năm mới nói tiếng Trung thật giỏi nha!'],bang:['Đã chăm học suốt mấy ngày Tết ở quê','và gom được tận {n} sao.','Mie tự hào về Hà nhất làng!']},bg:'linear-gradient(135deg,#A81F3C,#D9577A)',
   missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:20,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:10,need:'combo10'}]}];
 if(PREVIEW){const t=fmt(NOW());EVENTS.push({id:'thu',name:'Sự kiện chơi thử',zh:'试一试',start:dAdd(t,-1),end:dAdd(t,1),demo:3,missions:[{id:'quick',text:'Học nhanh 1 lượt',pts:40,need:'quick'},{id:'combo',text:'Đúng 10 câu liên tiếp',pts:50,need:'combo10'},{id:'rev',text:'Ôn lỗi sai 1 lượt',pts:30,need:'review'},{id:'tone',text:'Gõ đúng thanh điệu 8 câu',pts:40,need:'tone8'}]},
  {id:'sap',name:'Giáng Sinh nói tiếng Trung',zh:'圣诞快乐',start:dAdd(t,2),end:dAdd(t,4),demo:3,missions:[]})}
@@ -1708,21 +1708,23 @@ function fitT(x,txt,max,size,font){let s=size;do{x.font=font.replace('{s}',s);s-
 function star(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()}
 function flowerSeal(x,cx,cy,r,text){x.save();x.translate(cx,cy);x.rotate(-.15);x.fillStyle='rgba(214,59,64,.92)';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;x.moveTo(0,0);x.arc(Math.cos(a)*r*.55,Math.sin(a)*r*.55,r*.48,0,Math.PI*2)}x.fill();x.beginPath();x.arc(0,0,r*.72,0,Math.PI*2);x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(0,0,r*.62,0,Math.PI*2);x.stroke();x.fillStyle='#fff';x.font=`900 ${r*.5}px "Noto Serif SC","Noto Sans SC",serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,0,4);x.restore()}
 async function drawCert(cert){const bang=cert.kind==='bang';
- try{if(document.fonts&&document.fonts.load)await Promise.all(['900 44px "Noto Serif SC"','800 80px "Baloo 2"','700 100px "Dancing Script"','500 34px "Be Vietnam Pro"','700 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Giấy khen Bằng Hà 奖状荣誉证书优秀第一咩咩学堂')))}catch(e){}
- const bg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='img/khung-'+(bang?'bangkhen':'giaykhen')+'.jpg'});
+ try{if(document.fonts&&document.fonts.load)await Promise.all(['900 44px "Noto Serif SC"','800 80px "Baloo 2"','700 100px "Dancing Script"','500 34px "Be Vietnam Pro"','700 30px "Be Vietnam Pro"'].map(f=>document.fonts.load(f,'Giấy khen Bằng Hà 奖状荣誉证书优秀第一福咩咩学堂')))}catch(e){}
+ const T=(EVENTS.find(e=>e.name===cert.ev)||{}).cert,own=T?await svgImg('img/'+T.frame+'.jpg'):null,bg=own||await svgImg('img/khung-'+(bang?'bangkhen':'giaykhen')+'.jpg');
  if(!bg)return drawCertCanvas(cert);
  const name=X.name||'Thu Hà',W=1491,H=1055,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(bg,0,0,W,H);
  const o=bang?{rib:225,ribTxt:'BẰNG KHEN',stroke:'#7A2BB0',ink:'#4A2A6A',muted:'#8A6AA8',name:'#B0308A',zh:'荣誉证书',zhc:'#B07A10',seal:[1245,762,66],sealT:'第一',top:340}
   :{rib:192,ribTxt:'GIẤY KHEN',stroke:'#D2557A',ink:'#5A3A45',muted:'#A0707E',name:'#E0507A',zh:'奖  状',zhc:'#E0507A',seal:[1263,768,60],sealT:'优秀',top:330};
+ if(own)Object.assign(o,{rib:192,top:330,stroke:T.stroke,ink:T.ink,muted:T.muted,name:T.name,zhc:T.zhc,seal:[1263,768,78],sealT:T.seal});
  const fit=(t,max,size,font)=>{let z=size;do{x.font=font.replace('{s}',z);z-=2}while(x.measureText(t).width>max&&z>12)};
  x.textAlign='center';x.textBaseline='middle';
  fit(o.ribTxt,560,84,'800 {s}px "Baloo 2",sans-serif');x.lineJoin='round';x.lineWidth=10;x.strokeStyle=o.stroke;x.strokeText(o.ribTxt,745,o.rib+6);x.fillStyle='#fff';x.fillText(o.ribTxt,745,o.rib+6);
  x.textBaseline='alphabetic';x.fillStyle=o.muted;x.font='700 26px "Be Vietnam Pro",sans-serif';x.fillText('咩咩学堂 · LỚP HỌC CỦA BÉ DÊ MIE',745,o.top);
  x.fillStyle=o.zhc;x.font='900 42px "Noto Serif SC","Noto Sans SC",serif';x.fillText(o.zh,745,o.top+52);
- x.fillStyle=o.ink;x.font='500 32px "Be Vietnam Pro",sans-serif';x.fillText('Thân tặng bạn nhỏ chăm học',745,o.top+108);
+ x.fillStyle=o.ink;x.font='500 32px "Be Vietnam Pro",sans-serif';x.fillText(own?T.by:'Thân tặng bạn nhỏ chăm học',745,o.top+108);
  fit(name,600,104,'700 {s}px "Dancing Script",cursive');x.fillStyle=o.name;x.fillText(name,745,o.top+215);
  x.strokeStyle=bang?'#E3B23C':'#F4B63E';x.lineWidth=4;x.beginPath();x.moveTo(545,o.top+240);x.quadraticCurveTo(745,o.top+262,945,o.top+240);x.stroke();
  const L=bang?['Đã xuất sắc vượt qua sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Quá đỉnh luôn, Mie tự hào về Hà lắm!']:['Đã chăm chỉ hoàn thành sự kiện','"'+cert.ev+'" với '+cert.stars+' sao.','Sắp nói tiếng Trung như gió rồi nha!'];
+ if(own)T[bang?'bang':'giay'].forEach((l,i)=>L[i]=l.replace('{n}',cert.stars));
  x.fillStyle=o.ink;x.textAlign='center';L.forEach((l,i)=>{fit(l,560,32,'500 {s}px "Be Vietnam Pro",sans-serif');x.fillText(l,775,o.top+305+i*46)});
  const [yy,mm,dd]=cert.date.split('-');x.fillStyle=o.muted;x.font='500 25px "Be Vietnam Pro",sans-serif';x.fillText('Ngày '+(+dd)+' tháng '+(+mm)+' năm '+yy,775,o.top+448);
  x.font='700 24px "Be Vietnam Pro",sans-serif';x.fillText('Thầy chủ nhiệm',880,o.top+492);x.fillStyle=o.ink;x.font='700 52px "Dancing Script",cursive';x.fillText('Tuấn Minh',880,o.top+548);
