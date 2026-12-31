@@ -354,6 +354,7 @@ textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.8r
   <p class="muted" style="margin-top:0">Từ hoặc câu trả lời sai sẽ tự vào đây. Đúng 3 lần liên tiếp là tự rời sổ.</p>
   <button class="btn block" id="reviewBtn" style="margin-bottom:14px">Ôn lỗi sai</button>
   <div class="list" id="bookList"></div>
+  <div id="noteArea"></div>
 </section>
 
 <!-- LIBRARY -->
@@ -1804,14 +1805,19 @@ if(PREVIEW&&!X.certs.length){X.certs.push({kind:'giay',ev:'Giáng Sinh nói ti�
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- AI: thẻ Chơi với Mie, màn Mie khoe chức năng mới, cộng XP kiếm được ở mie.html ---------- */
 const AIKEY='ha.ai.v1',aiSt=()=>{try{return JSON.parse(localStorage.getItem(AIKEY)||'null')||{}}catch(e){return{}}},aiEdit=f=>{try{const s=aiSt();f(s);localStorage.setItem(AIKEY,JSON.stringify(s))}catch(e){}};
-const AIG=[['Khách tới quầy','mie-letan'],['Mie nhắn tin','mie-nhantin'],['Chụp là biết','mie-chuphinh']];
+const AIG=[['Dỗ khách giận','mie-letan'],['Mie giấu gì','mie-giaudo'],['Săn đồ 60 giây','mie-chuphinh'],['Mie nhắn tin','mie-nhantin']]; // cùng thứ tự với ORDER trong mie.html
 // Mỗi ngày một trò ngẫu nhiên, không trùng hôm trước. n = số ngày từ 28/12/2026. Giống hệt mieGame trong mie.html, sửa thì sửa cả hai.
-const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)&1))%3}return g};
+const mieGame=n=>{let g=0;for(let i=1;i<=n;i++){let h=Math.imul(i+77,2654435761);h=Math.imul(h^h>>>13,3266489917);g=(g+1+((h^h>>>16)>>>0)%3)%4}return g};
 // XP từ trò chơi chỉ cộng vào tổng: không tính là đã học, không giữ chuỗi ngày, không tính mục tiêu hôm nay
+// Câu Mie sửa trong trò chơi: ôn ngay trong Sổ lỗi sai, nhớ đủ 3 lần thì tự ra khỏi sổ. Chỉ nằm trong máy.
+function renderNotes(){const a=$('#noteArea');if(!a)return;const ns=aiSt().notes||[];a.innerHTML=ns.length?`<div class="section-label" style="margin-top:18px">Câu Mie sửa cho Hà (${ns.length})</div><div class="list">`+ns.map((n,i)=>`<div class="item"><div class="grow"><b>${esc(n.vi)}</b><div class="meta">Câu này nói tiếng Trung sao ta?</div><div data-nz hidden>${zhHTML(n.zh)}<div class="py" style="font-size:.95rem">${esc(n.py)}</div><div class="row" style="gap:8px;margin-top:8px"><button class="btn small" data-nk="${i}">Nhớ rồi</button><button class="btn ghost small" data-nf="${i}">Chưa nhớ</button></div></div><div class="row" style="margin-top:6px"><button class="btn ghost small" data-ns>Xem câu</button><span class="dots">${[0,1,2].map(k=>`<i class="${k<n.ok?'on':''}"></i>`).join('')}</span></div></div><button class="iconbtn speak" data-say="${esc(n.zh)}" aria-label="Nghe">${SPK}</button></div>`).join('')+'</div>':''}
+const _renderBook=renderBook;renderBook=function(){_renderBook();try{renderNotes()}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ns],[data-nk],[data-nf]');if(!b)return;if('ns' in b.dataset){b.closest('.item').querySelector('[data-nz]').hidden=false;b.hidden=true;return}
+ const k=b.dataset.nk;let out=false;aiEdit(s=>{const n=(s.notes||[])[k!=null?k:b.dataset.nf];if(!n)return;if(k!=null){n.ok++;if(n.ok>=3){s.notes=s.notes.filter(m=>m!==n);out=true}}else n.ok=0});if(out)toast('Nhớ luôn rồi, câu này ra khỏi sổ!');renderNotes()});
 function aiXp(){const n=+aiSt().xp||0;if(n>0){aiEdit(s=>{s.xp=0});S.xp+=n;save()}}
 function aiIntro(){if(document.querySelector('.wbk,.upg')||$('#s-home').hidden){setTimeout(aiIntro,2500);return}aiEdit(s=>{s.intro=1}); // màn khác đang mở thì chờ
  const o=document.createElement('div');o.className='wbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mie khoe trò mới');
- o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, giờ Mie có ba trò mới: tiếp khách ở quầy, nhắn tin với Mie, chụp hình học chữ. Mỗi ngày Mie rủ một trò bất ngờ, chừng 2 phút. Hôm nào thích thì chơi, chơi là có thêm XP!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
+ o.innerHTML='<div class="wbx"><img class="wbm" src="img/mie/nhay.webp" alt=""><span class="wbd">Mới</span><div class="wbt">Mie biết nói chuyện rồi!</div><p class="wbp">Hà ơi, Mie có bốn trò mới: dỗ khách giận, đoán món Mie giấu, săn đồ 60 giây, với nhắn tin. Mỗi ngày Mie rủ một trò bất ngờ, chừng 2 phút. Hôm nào thích thì chơi, chơi là có thêm XP!<br><small>Mie dùng AI để trả lời. Câu Hà nói và ảnh Hà chụp chỉ gửi đi để AI đọc, app không lưu lại, không cho ai xem.</small></p><a class="btn mand block wbok" href="mie.html" style="text-decoration:none">Thử liền</a><button class="linkbtn" style="color:#EDE2FF;min-height:44px;margin-top:6px">Để sau nha</button></div>';
  document.body.appendChild(o);o.querySelector('a').onclick=()=>aiEdit(s=>{s.opened=1});o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)}}
 // Chưa mở cho Hà: chỉ link có ?thu-ai=1 mới thấy AI. Thử trên iPhone xong thì đổi thành true.
 const AI_OPEN=false;
